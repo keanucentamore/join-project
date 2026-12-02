@@ -1,6 +1,8 @@
 import { Component, computed, inject } from '@angular/core';
 import { ContactService } from '../../shared/services/contact.service';
 import { MOCK_CONTACTS } from './mock-contacts';
+import { Contact } from '../../interfaces/contact';
+import { ContactGroup } from './contact-group';
 
 /** Page that shows the contact list and the details of one contact. */
 @Component({
@@ -17,4 +19,33 @@ export class Contacts {
         const loadedContacts = this.contactService.contacts();
         return loadedContacts.length > 0 ? loadedContacts : MOCK_CONTACTS;
     });
+    /** Contacts sorted alphabetically by name. */
+    sortedContacts = computed(() =>
+        [...this.contacts()].sort((a, b) => a.name.localeCompare(b.name, 'de')),
+    );
+    /** Sorted contacts grouped by the first letter of their name. */
+    contactGroups = computed(() => this.groupByFirstLetter(this.sortedContacts()));
+
+    /** Splits sorted contacts into groups that share the same first letter. */
+    private groupByFirstLetter(contacts: Contact[]): ContactGroup[] {
+        const groups: ContactGroup[] = [];
+        for (const contact of contacts) {
+            const letter = contact.name.charAt(0).toUpperCase();
+            const lastGroup = groups[groups.length - 1];
+            if (lastGroup?.letter == letter) {
+                lastGroup.contacts.push(contact);
+            } else {
+                groups.push({ letter: letter, contacts: [contact] });
+            }
+        }
+        return groups;
+    }
+
+    /** Returns the uppercase first letters of the first and last name, e.g. "AM". */
+    getInitials(name: string): string {
+        const nameParts = name.trim().split(' ');
+        const firstInitial = nameParts[0].charAt(0);
+        const lastInitial = nameParts.length > 1 ? nameParts[nameParts.length - 1].charAt(0) : '';
+        return (firstInitial + lastInitial).toUpperCase();
+    }
 }
