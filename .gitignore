@@ -46,3 +46,6 @@ Thumbs.db
 # Claude Code (wird separat im Team geteilt)
 CLAUDE.md
 CLAUDE.local.md
+
+# Local Supabase config with URL and key
+/src/environments/environment.ts

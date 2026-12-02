@@ -39,10 +39,11 @@ src/
     services/        data access and shared state
     app.routes.ts    one route per page
     app.config.ts    providers for the whole app
-  styles/            SCSS partials: variables and mixins
+  assets/fonts/      local font files
+  styles/            SCSS partials: variables, fonts and mixins
   styles.scss        global styles
   index.html         page title and favicon
-public/              files served unchanged: favicon, fonts, icons, images
+public/              files served unchanged: favicon, icons, images
 ```
 
 A folder is created together with its first file, so not all of them exist yet. Every further page (summary, add task, board) gets its own folder next to `contacts/`.
