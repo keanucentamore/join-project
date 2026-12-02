@@ -29,4 +29,17 @@ export class ContactService {
         this.contacts.set(data);
         this.status.set('idle');
     }
+
+    /** Saves a new contact in Supabase and reloads the contacts. */
+    async addContact(name: string, email: string, phone: string) {
+        this.status.set('loading');
+        const { error } = await this.supabaseService.client
+            .from('contacts')
+            .insert({ name: name, email: email, phone: phone });
+        if (error) {
+            this.status.set('error');
+            return;
+        }
+        await this.loadContacts();
+    }
 }
