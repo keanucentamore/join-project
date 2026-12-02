@@ -1,3 +1,5 @@
 import { Routes } from '@angular/router';
+import { Contacts } from './contacts/contacts';
 
-export const routes: Routes = [];
+/** Lists every page of the app with its path. */
+export const routes: Routes = [{ path: 'contacts', component: Contacts }];
