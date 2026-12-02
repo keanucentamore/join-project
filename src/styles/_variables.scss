@@ -35,3 +35,26 @@ $color-menu-text: #e7e7e7;
 
 // Hilfe-Icon im Header
 $color-icon: #686868;
+
+// Maße aus dem Figma „Join Version 1“
+
+// Breite der Sidebar am Desktop
+$sidebar-width: 232px;
+
+// Höhe des Headers am Desktop und am Handy
+$header-height: 96px;
+$header-height-mobile: 80px;
+
+// Höhe der Menüleiste am unteren Rand am Handy
+$mobile-menu-height: 80px;
+
+// Abstand des Inhalts zum linken Rand: Titel im Header, Überschriften von Summary und Add Task
+$content-padding: 96px;
+$content-padding-mobile: 16px;
+
+// Schriftgrößen der Figma-Textstile body, t6, t5, t2 und t1
+$font-size-body: 16px;
+$font-size-t6: 20px;
+$font-size-t5: 27px;
+$font-size-t2: 47px;
+$font-size-t1: 61px;
