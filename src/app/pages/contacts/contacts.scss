@@ -1,0 +1,60 @@
+@use '../../join_style/variables' as v;
+
+/* ---------- Liste ---------- */
+
+.contacts-list {
+    width: 100%;
+    max-width: 424px;
+    min-height: 100vh;
+    padding: 0 24px 24px;
+    background-color: v.$color-white;
+}
+
+/* ---------- Buchstaben-Überschrift ---------- */
+
+.contacts-letter {
+    margin-bottom: 8px;
+    padding: 17px 36px;
+    border-bottom: 1px solid v.$color-border;
+    font-size: v.$font-size-t6;
+    font-weight: 400;
+}
+
+/* ---------- Kontakt-Eintrag ---------- */
+
+.contacts-item {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 15px 24px;
+    border-radius: 10px;
+}
+
+.contacts-avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 2px solid v.$color-white;
+    border-radius: 50%;
+    color: v.$color-white;
+    font-size: 12px;
+}
+
+.contacts-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.contacts-name {
+    font-size: v.$font-size-t6;
+}
+
+.contacts-email {
+    color: v.$color-link;
+    overflow-wrap: anywhere;
+}
