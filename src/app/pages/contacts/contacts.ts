@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ContactService } from '../../shared/services/contact.service';
 import { MOCK_CONTACTS } from './mock-contacts';
 import { Contact } from '../../interfaces/contact';
@@ -19,12 +19,29 @@ export class Contacts {
         const loadedContacts = this.contactService.contacts();
         return loadedContacts.length > 0 ? loadedContacts : MOCK_CONTACTS;
     });
+
     /** Contacts sorted alphabetically by name. */
     sortedContacts = computed(() =>
         [...this.contacts()].sort((a, b) => a.name.localeCompare(b.name, 'de')),
     );
+
     /** Sorted contacts grouped by the first letter of their name. */
     contactGroups = computed(() => this.groupByFirstLetter(this.sortedContacts()));
+
+    // NEU: ab hier
+    /** Id of the contact shown in the detail view, or null if none is selected. */
+    selectedContactId = signal<number | null>(null);
+
+    /** The contact that is currently shown in the detail view. */
+    selectedContact = computed(() =>
+        this.contacts().find((contact) => contact.id == this.selectedContactId()),
+    );
+
+    /** Shows the details of the clicked contact. */
+    selectContact(id: number) {
+        this.selectedContactId.set(id);
+    }
+    // NEU: bis hier
 
     /** Splits sorted contacts into groups that share the same first letter. */
     private groupByFirstLetter(contacts: Contact[]): ContactGroup[] {

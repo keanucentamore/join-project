@@ -1,13 +1,145 @@
 @use '../../join_style/variables' as v;
 
+/* ---------- Seite ---------- */
+
+.contacts-page {
+    display: flex;
+    gap: 55px;
+    height: calc(100vh - #{v.$header-height});
+}
+
+.contacts-detail {
+    flex: 1;
+    min-width: 0;
+    padding-top: 110px;
+}
+
+/* ---------- Überschrift ---------- */
+
+.contacts-headline {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.contacts-title {
+    font-size: v.$font-size-t1;
+    font-weight: 700;
+}
+
+// Blauer senkrechter Strich zwischen „Contacts“ und „Better with a team“
+.contacts-divider {
+    width: 3px;
+    height: 59px;
+    background-color: v.$color-accent;
+}
+
+.contacts-subtitle {
+    font-size: v.$font-size-t5;
+}
+
+/* ---------- Kontakt-Kopf ---------- */
+
+.contacts-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 54px;
+    margin-top: 32px;
+}
+
+.contacts-detail-avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    border: 3px solid v.$color-white;
+    border-radius: 50%;
+    box-shadow: v.$shadow-floating;
+    color: v.$color-white;
+    font-size: v.$font-size-t2;
+    font-weight: 500;
+}
+
+.contacts-detail-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.contacts-detail-name {
+    font-size: v.$font-size-t2;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.contacts-detail-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.contacts-detail-action {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: transparent;
+    color: v.$color-primary;
+    transition: color 100ms;
+}
+
+.contacts-detail-action:hover {
+    color: v.$color-accent;
+}
+
+/* ---------- Kontaktdaten ---------- */
+
+.contacts-detail-label {
+    margin: 56px 0 40px;
+    font-size: v.$font-size-t6;
+    font-weight: 400;
+}
+
+.contacts-detail-key {
+    margin-bottom: 16px;
+    font-size: v.$font-size-body;
+    font-weight: 700;
+}
+
+.contacts-detail-email {
+    display: block;
+    margin-bottom: 22px;
+    color: v.$color-link;
+    text-decoration: none;
+}
+
+.contacts-detail-phone {
+    color: inherit;
+    text-decoration: none;
+}
+
 /* ---------- Liste ---------- */
 
 .contacts-list {
     width: 100%;
     max-width: 424px;
-    min-height: 100vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: v.$color-border transparent;
     padding: 0 24px 24px;
     background-color: v.$color-white;
+}
+
+// Schmaler Scrollbalken für Safari (Chrome, Edge und Firefox nutzen scrollbar-width)
+.contacts-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+// Der bewegliche Teil des Scrollbalkens
+.contacts-list::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background-color: v.$color-border;
 }
 
 /* ---------- Buchstaben-Überschrift ---------- */
@@ -26,8 +158,23 @@
     display: flex;
     align-items: center;
     gap: 35px;
+    width: 100%;
     padding: 15px 24px;
     border-radius: 10px;
+    background-color: transparent;
+    color: inherit;
+    text-align: left;
+    transition: background-color 100ms;
+}
+
+.contacts-item:hover {
+    background-color: v.$color-hover-background;
+}
+
+.contacts-item-active,
+.contacts-item-active:hover {
+    background-color: v.$color-primary;
+    color: v.$color-white;
 }
 
 .contacts-avatar {

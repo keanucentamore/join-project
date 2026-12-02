@@ -1,16 +1,62 @@
-<section class="contacts-list">
-    @for (group of contactGroups(); track group.letter) {
-        <h3 class="contacts-letter">{{ group.letter }}</h3>
-        @for (contact of group.contacts; track contact.id) {
-            <div class="contacts-item">
-                <span class="contacts-avatar" [style.background-color]="contact.color">
+<div class="contacts-page">
+    <section class="contacts-list">
+        @for (group of contactGroups(); track group.letter) {
+            <h3 class="contacts-letter">{{ group.letter }}</h3>
+            @for (contact of group.contacts; track contact.id) {
+                <button
+                    class="contacts-item"
+                    type="button"
+                    [class.contacts-item-active]="contact.id == selectedContactId()"
+                    (click)="selectContact(contact.id)"
+                >
+                    <span class="contacts-avatar" [style.background-color]="contact.color">
+                        {{ getInitials(contact.name) }}
+                    </span>
+                    <span class="contacts-info">
+                        <span class="contacts-name">{{ contact.name }}</span>
+                        <span class="contacts-email">{{ contact.email }}</span>
+                    </span>
+                </button>
+            }
+        }
+    </section>
+
+    <section class="contacts-detail">
+        <div class="contacts-headline">
+            <h1 class="contacts-title">Contacts</h1>
+            <span class="contacts-divider"></span>
+            <span class="contacts-subtitle">Better with a team</span>
+        </div>
+
+        @if (selectedContact(); as contact) {
+            <div class="contacts-detail-header">
+                <span class="contacts-detail-avatar" [style.background-color]="contact.color">
                     {{ getInitials(contact.name) }}
                 </span>
-                <div class="contacts-info">
-                    <span class="contacts-name">{{ contact.name }}</span>
-                    <span class="contacts-email">{{ contact.email }}</span>
+                <div class="contacts-detail-heading">
+                    <h2 class="contacts-detail-name">{{ contact.name }}</h2>
+                    <div class="contacts-detail-actions">
+                        <button class="contacts-detail-action" type="button">
+                            <img src="icons/edit.svg" alt="" />
+                            Edit
+                        </button>
+                        <button class="contacts-detail-action" type="button">
+                            <img src="icons/delete.svg" alt="" />
+                            Delete
+                        </button>
+                    </div>
                 </div>
             </div>
+
+            <h3 class="contacts-detail-label">Contact Information</h3>
+
+            <h4 class="contacts-detail-key">Email</h4>
+            <a class="contacts-detail-email" href="mailto:{{ contact.email }}">{{
+                contact.email
+            }}</a>
+
+            <h4 class="contacts-detail-key">Phone</h4>
+            <a class="contacts-detail-phone" href="tel:{{ contact.phone }}">{{ contact.phone }}</a>
         }
-    }
-</section>
+    </section>
+</div>
