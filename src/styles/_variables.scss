@@ -58,3 +58,20 @@ $font-size-t6: 20px;
 $font-size-t5: 27px;
 $font-size-t2: 47px;
 $font-size-t1: 61px;
+
+// Schatten: die fünf Effektstile aus dem Figma „Join Version 1“
+
+// Figma „Barra superior“: Header am Desktop und am Handy
+$shadow-header: 0 4px 4px rgba(0, 0, 0, 0.1);
+
+// Figma „nuevo“: Overlays zum Anlegen und Bearbeiten, Hinweis nach dem Speichern
+$shadow-overlay: 0 0 4px rgba(0, 0, 0, 0.4);
+
+// Figma „stronger“: Optionsmenü eines Kontakts und runde Buttons am Handy
+$shadow-floating: 0 4px 4px rgba(0, 0, 0, 0.25);
+
+// Figma „shadoe backlog box“: Karten bei Log in und Sign up
+$shadow-card: 0 0 14px 3px rgba(0, 0, 0, 0.14);
+
+// Figma „Drop Shadow“: Overlay zum Verschieben einer Task am Handy
+$shadow-soft: 0 0 5px 3px rgba(0, 0, 0, 0.04);
