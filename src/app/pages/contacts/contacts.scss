@@ -5,6 +5,7 @@
 .contacts-page {
     display: flex;
     gap: 55px;
+    height: calc(100vh - #{v.$header-height});
 }
 
 .contacts-detail {
@@ -123,7 +124,7 @@
 .contacts-list {
     width: 100%;
     max-width: 424px;
-    min-height: 100vh;
+    overflow-y: auto;
     padding: 0 24px 24px;
     background-color: v.$color-white;
 }
