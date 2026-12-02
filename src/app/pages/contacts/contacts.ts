@@ -17,4 +17,8 @@ export class Contacts {
         const loadedContacts = this.contactService.contacts();
         return loadedContacts.length > 0 ? loadedContacts : MOCK_CONTACTS;
     });
+    /** Contacts sorted alphabetically by name. */
+    sortedContacts = computed(() =>
+        [...this.contacts()].sort((a, b) => a.name.localeCompare(b.name, 'de')),
+    );
 }
