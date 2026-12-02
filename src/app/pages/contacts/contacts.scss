@@ -125,8 +125,21 @@
     width: 100%;
     max-width: 424px;
     overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: v.$color-border transparent;
     padding: 0 24px 24px;
     background-color: v.$color-white;
+}
+
+// Schmaler Scrollbalken für Safari (Chrome, Edge und Firefox nutzen scrollbar-width)
+.contacts-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+// Der bewegliche Teil des Scrollbalkens
+.contacts-list::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background-color: v.$color-border;
 }
 
 /* ---------- Buchstaben-Überschrift ---------- */
