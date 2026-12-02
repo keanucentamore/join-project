@@ -2,15 +2,20 @@
     @for (group of contactGroups(); track group.letter) {
         <h3 class="contacts-letter">{{ group.letter }}</h3>
         @for (contact of group.contacts; track contact.id) {
-            <div class="contacts-item">
+            <button
+                class="contacts-item"
+                type="button"
+                [class.contacts-item-active]="contact.id == selectedContactId()"
+                (click)="selectContact(contact.id)"
+            >
                 <span class="contacts-avatar" [style.background-color]="contact.color">
                     {{ getInitials(contact.name) }}
                 </span>
-                <div class="contacts-info">
+                <span class="contacts-info">
                     <span class="contacts-name">{{ contact.name }}</span>
                     <span class="contacts-email">{{ contact.email }}</span>
-                </div>
-            </div>
+                </span>
+            </button>
         }
     }
 </section>

@@ -26,8 +26,23 @@
     display: flex;
     align-items: center;
     gap: 35px;
+    width: 100%;
     padding: 15px 24px;
     border-radius: 10px;
+    background-color: transparent;
+    color: inherit;
+    text-align: left;
+    transition: background-color 100ms;
+}
+
+.contacts-item:hover {
+    background-color: v.$color-hover-background;
+}
+
+.contacts-item-active,
+.contacts-item-active:hover {
+    background-color: v.$color-primary;
+    color: v.$color-white;
 }
 
 .contacts-avatar {
