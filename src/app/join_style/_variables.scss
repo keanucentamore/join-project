@@ -1,4 +1,4 @@
-// Farben aus dem Figma „Join Version 1“
+/* ---------- Farben ---------- */
 
 // Hauptfarbe: Sidebar, Buttons, Rahmen des Initialen-Kreises
 $color-primary: #2a3647;
@@ -36,7 +36,7 @@ $color-menu-text: #e7e7e7;
 // Hilfe-Icon im Header
 $color-icon: #686868;
 
-// Maße aus dem Figma „Join Version 1“
+/* ---------- Maße ---------- */
 
 // Breite der Sidebar am Desktop
 $sidebar-width: 232px;
@@ -57,14 +57,16 @@ $content-padding-mobile: 16px;
 // (Sidebar 232 + Liste 424 + Abstand 55 + Überschrift 569)
 $breakpoint-mobile: 1279px;
 
-// Schriftgrößen der Figma-Textstile body, t6, t5, t2 und t1
+/* ---------- Schriftgrößen ---------- */
+
+// Figma-Textstile body, t6, t5, t2 und t1
 $font-size-body: 16px;
 $font-size-t6: 20px;
 $font-size-t5: 27px;
 $font-size-t2: 47px;
 $font-size-t1: 61px;
 
-// Schatten: die fünf Effektstile aus dem Figma „Join Version 1“
+/* ---------- Schatten ---------- */
 
 // Figma „Barra superior“: Header am Desktop und am Handy
 $shadow-header: 0 4px 4px rgba(0, 0, 0, 0.1);
