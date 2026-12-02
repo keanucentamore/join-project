@@ -1,1 +1,31 @@
-/* You can add global styles to this file, and also import other style files */
+@use './styles/fonts';
+@use './styles/variables';
+
+// Reset für alle Elemente
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+// Hintergrund und Grundschrift der Seite
+body {
+    background-color: variables.$color-background;
+    font-family: 'Inter', sans-serif;
+    font-size: variables.$font-size-body;
+    line-height: 1.2;
+    color: variables.$color-black;
+}
+
+// Buttons und Eingabefelder: kein Standard-Rahmen, Schrift der Seite
+button,
+input {
+    border: unset;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+button {
+    cursor: pointer;
+}

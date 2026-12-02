@@ -1,0 +1,82 @@
+// Farben aus dem Figma „Join Version 1“
+
+// Hauptfarbe: Sidebar, Buttons, Rahmen des Initialen-Kreises
+$color-primary: #2a3647;
+
+// Menüpunkt beim Hover
+$color-primary-hover: #2a3d59;
+
+// Aktiver Menüpunkt und Button beim Klick
+$color-primary-pressed: #091931;
+
+// Hellblau: Logo, Trennstriche neben Überschriften, Hover von „Add new contact“
+$color-accent: #29abe2;
+
+// Figma-Stil „Ligth blue“: Initialen im Header, Hover der übrigen Buttons und der Rechtslinks
+$color-accent-dark: #124658;
+
+// E-Mail-Adressen in der Kontaktliste
+$color-link: #007cee;
+
+$color-white: #ffffff;
+$color-black: #000000;
+
+// Hintergrund der Seite
+$color-background: #f6f7f8;
+
+// Fläche hinter Icon-Buttons beim Hover
+$color-hover-background: #eeeeee;
+
+// Trennlinien der Kontaktliste
+$color-border: #d1d1d1;
+
+// Text und Icons auf der dunklen Sidebar
+$color-menu-text: #e7e7e7;
+
+// Hilfe-Icon im Header
+$color-icon: #686868;
+
+// Maße aus dem Figma „Join Version 1“
+
+// Breite der Sidebar am Desktop
+$sidebar-width: 232px;
+
+// Höhe des Headers am Desktop und am Handy
+$header-height: 96px;
+$header-height-mobile: 80px;
+
+// Höhe der Menüleiste am unteren Rand am Handy
+$mobile-menu-height: 80px;
+
+// Abstand des Inhalts zum linken Rand: Titel im Header, Überschriften von Summary und Add Task
+$content-padding: 96px;
+$content-padding-mobile: 16px;
+
+// Umschaltpunkt: bis zu dieser Breite gilt das Handy-Layout, ab 1280px das Desktop-Layout
+// Abgeleitet, steht nicht im Figma: Die Kontaktseite braucht am Desktop 1280px
+// (Sidebar 232 + Liste 424 + Abstand 55 + Überschrift 569)
+$breakpoint-mobile: 1279px;
+
+// Schriftgrößen der Figma-Textstile body, t6, t5, t2 und t1
+$font-size-body: 16px;
+$font-size-t6: 20px;
+$font-size-t5: 27px;
+$font-size-t2: 47px;
+$font-size-t1: 61px;
+
+// Schatten: die fünf Effektstile aus dem Figma „Join Version 1“
+
+// Figma „Barra superior“: Header am Desktop und am Handy
+$shadow-header: 0 4px 4px rgba(0, 0, 0, 0.1);
+
+// Figma „nuevo“: Overlays zum Anlegen und Bearbeiten, Hinweis nach dem Speichern
+$shadow-overlay: 0 0 4px rgba(0, 0, 0, 0.4);
+
+// Figma „stronger“: Optionsmenü eines Kontakts und runde Buttons am Handy
+$shadow-floating: 0 4px 4px rgba(0, 0, 0, 0.25);
+
+// Figma „shadoe backlog box“: Karten bei Log in und Sign up
+$shadow-card: 0 0 14px 3px rgba(0, 0, 0, 0.14);
+
+// Figma „Drop Shadow“: Overlay zum Verschieben einer Task am Handy
+$shadow-soft: 0 0 5px 3px rgba(0, 0, 0, 0.04);

@@ -1,0 +1,8 @@
+@use 'variables';
+
+// Regeln für das Handy-Layout: gelten bis zum Umschaltpunkt
+@mixin mobile {
+    @media (max-width: variables.$breakpoint-mobile) {
+        @content;
+    }
+}
