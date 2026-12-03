@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ContactService } from '../../shared/services/contact.service';
-import { MOCK_CONTACTS } from './mock-contacts';
+
 import { Contact } from '../../interfaces/contact';
 import { ContactGroup } from './contact-group';
 
@@ -14,11 +14,11 @@ import { ContactGroup } from './contact-group';
 export class Contacts {
     private contactService = inject(ContactService);
 
-    /** Contacts from Supabase, or the mock contacts while the table is still empty. */
-    contacts = computed(() => {
-        const loadedContacts = this.contactService.contacts();
-        return loadedContacts.length > 0 ? loadedContacts : MOCK_CONTACTS;
-    });
+    /** All contacts loaded from Supabase by the contact service. */
+    contacts = this.contactService.contacts;
+
+    /** Loading state of the contacts, used to show feedback in the list. */
+    status = this.contactService.status;
 
     /** Contacts sorted alphabetically by name. */
     sortedContacts = computed(() =>

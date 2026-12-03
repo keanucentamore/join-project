@@ -1,5 +1,12 @@
 <div class="contacts-page">
     <section class="contacts-list">
+        @if (status() == 'loading' && contacts().length == 0) {
+            <p class="contacts-message">Loading contacts …</p>
+        } @else if (status() == 'error') {
+            <p class="contacts-message">Contacts could not be loaded. Please try again later.</p>
+        } @else if (contacts().length == 0) {
+            <p class="contacts-message">No contacts yet.</p>
+        }
         @for (group of contactGroups(); track group.letter) {
             <h3 class="contacts-letter">{{ group.letter }}</h3>
             @for (contact of group.contacts; track contact.id) {
