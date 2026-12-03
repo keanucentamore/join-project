@@ -23,6 +23,22 @@
                 <img class="contact-form-avatar-icon" src="icons/person.svg" alt="" />
             </span>
             }
+
+            <form class="contact-form-fields" novalidate>
+            <label class="contact-form-field">
+                <input type="text" name="name" placeholder="Name" [(ngModel)]="formData.name" />
+                <img src="icons/person.svg" alt="" />
+            </label>
+            <label class="contact-form-field">
+                <input type="email" name="email" placeholder="Email" [(ngModel)]="formData.email" />
+                <img src="icons/mail.svg" alt="" />
+            </label>
+            <label class="contact-form-field">
+                <input type="tel" name="phone" placeholder="Phone" [(ngModel)]="formData.phone" />
+                <img src="icons/call.svg" alt="" />
+            </label>
+        </form>
         </div>
+        
     </section>
 </div>

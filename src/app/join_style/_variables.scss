@@ -33,6 +33,9 @@ $color-border: #d1d1d1;
 // Abgedunkelter Hintergrund hinter Overlays (Kontakt-Formular, Task-Details)
 $color-backdrop: rgba(0, 0, 0, 0.2);
 
+// Rand der Eingabefelder (Figma: #6B6B6B mit 71 % Deckkraft)
+$color-input-border: rgba(107, 107, 107, 0.71);
+
 // Text und Icons auf der dunklen Sidebar
 $color-menu-text: #e7e7e7;
 
