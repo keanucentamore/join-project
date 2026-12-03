@@ -137,6 +137,39 @@
     color: v.$color-border;
 }
 
+/* ---------- Buttons ---------- */
+
+.contact-form-buttons {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+}
+
+.contact-form-button-primary,
+.contact-form-button-secondary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 56px;
+    padding: 0 16px;
+    border: 1px solid v.$color-primary;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: v.$font-size-t6;
+    line-height: 1.2;
+}
+
+.contact-form-button-primary {
+    background-color: v.$color-primary;
+    color: v.$color-white;
+    font-weight: 700;
+}
+
+.contact-form-button-secondary {
+    background-color: v.$color-white;
+    color: v.$color-primary;
+}
+
 /* ---------- Schließen ---------- */
 
 .contact-form-close {
