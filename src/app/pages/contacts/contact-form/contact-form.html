@@ -1,7 +1,8 @@
 <div class="contact-form-backdrop" (click)="closed.emit()">
     <section class="contact-form-card" (click)="$event.stopPropagation()">
         <button class="contact-form-close" type="button" (click)="closed.emit()">
-            <img src="icons/close.svg" alt="Close" />
+            <img class="contact-form-close-dark" src="icons/close.svg" alt="Close" />
+            <img class="contact-form-close-light" src="icons/close-white.svg" alt="Close" />
         </button>
         <div class="contact-form-aside">
             <img class="contact-form-logo" src="icons/logo-white.svg" alt="Join" />
@@ -39,7 +40,7 @@
                 </label>
                 <div class="contact-form-buttons">
                     @if (mode() == 'add') {
-                    <button class="contact-form-button-secondary" type="button" (click)="closed.emit()">
+                    <button class="contact-form-button-secondary contact-form-button-cancel" type="button" (click)="closed.emit()">
                         Cancel
                         <img src="icons/close.svg" alt="" />
                     </button>
