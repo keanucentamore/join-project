@@ -1,5 +1,8 @@
 <div class="contacts-page">
     <section class="contacts-list">
+        <button class="contacts-add-button" type="button" (click)="openAddForm()">Add new contact
+            <img src="icons/person-add.svg" alt="" />
+        </button>
         @if (status() == 'loading' && contacts().length == 0) {
             <p class="contacts-message">Loading contacts …</p>
         } @else if (status() == 'error') {
@@ -43,7 +46,7 @@
                 <div class="contacts-detail-heading">
                     <h2 class="contacts-detail-name">{{ contact.name }}</h2>
                     <div class="contacts-detail-actions">
-                        <button class="contacts-detail-action" type="button">
+                        <button class="contacts-detail-action" type="button" (click)="openEditForm()">
                             <img src="icons/edit.svg" alt="" />
                             Edit
                         </button>
@@ -67,3 +70,6 @@
         }
     </section>
 </div>
+@if (formMode(); as mode) {
+            <app-contact-form [mode]="mode" [contact]="selectedContact()" (closed)="closeForm()" />
+            }

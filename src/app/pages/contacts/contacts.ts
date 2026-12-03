@@ -1,12 +1,12 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ContactService } from '../../shared/services/contact.service';
-
+import { ContactForm } from './contact-form/contact-form';
 import { Contact } from '../../interfaces/contact';
 import { ContactGroup } from './contact-group';
 
 /** Page that shows the contact list and the details of one contact. */
 @Component({
-    imports: [],
+    imports: [ContactForm],
     selector: 'app-contacts',
     styleUrl: './contacts.scss',
     templateUrl: './contacts.html',
@@ -64,5 +64,23 @@ export class Contacts {
         const firstInitial = nameParts[0].charAt(0);
         const lastInitial = nameParts.length > 1 ? nameParts[nameParts.length - 1].charAt(0) : '';
         return (firstInitial + lastInitial).toUpperCase();
+    }
+
+    /** Mode of the contact form, or null while the form is closed. */
+    formMode = signal<'add' | 'edit' | null>(null);
+
+    /** Opens the empty form to add a new contact. */
+    openAddForm() {
+        this.formMode.set('add');
+    }
+
+    /** Opens the form to edit the selected contact. */
+    openEditForm() {
+        this.formMode.set('edit');
+    }
+
+    /** Closes the contact form. */
+    closeForm() {
+        this.formMode.set(null);
     }
 }
