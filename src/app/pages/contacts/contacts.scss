@@ -142,6 +142,31 @@
     background-color: v.$color-border;
 }
 
+/* ---------- Button „Add new contact“ ---------- */
+
+.contacts-add-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    height: 56px;
+    margin: 24px 0 16px;
+    padding: 0 16px;
+    border: unset;
+    border-radius: 10px;
+    background-color: v.$color-primary;
+    color: v.$color-white;
+    font-family: inherit;
+    font-size: v.$font-size-t6;
+    font-weight: 700;
+    transition: background-color 100ms;
+}
+
+.contacts-add-button:hover {
+    background-color: v.$color-accent;
+}
+
 /* ---------- Meldungen ---------- */
 
 .contacts-message {

@@ -1,6 +1,7 @@
 <div class="contacts-page">
     <section class="contacts-list">
-        <button class="contacts-add-button" type="button" (click)="openAddForm()">Add new contact
+        <button class="contacts-add-button" type="button" (click)="openAddForm()">
+            Add new contact
             <img src="icons/person-add.svg" alt="" />
         </button>
         @if (status() == 'loading' && contacts().length == 0) {
