@@ -1,5 +1,6 @@
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { Contact } from '../../../interfaces/contact';
+import { ContactService } from '../../../shared/services/contact.service';
 
 /** Overlay with the form to add a new contact or edit an existing one. */
 @Component({
@@ -9,6 +10,8 @@ import { Contact } from '../../../interfaces/contact';
     templateUrl: './contact-form.html',
 })
 export class ContactForm {
+    contactService = inject(ContactService);
+
     /** Decides whether the form adds a new contact or edits an existing one. */
     mode = input<'add' | 'edit'>('add');
 

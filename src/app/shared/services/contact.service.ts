@@ -86,6 +86,14 @@ export class ContactService {
         }
         await this.loadContacts();
     }
+    
+    /** Returns the uppercase first letters of the first and last name, e.g. "AM". */
+    getInitials(name: string): string {
+        const nameParts = name.trim().split(' ');
+        const firstInitial = nameParts[0].charAt(0);
+        const lastInitial = nameParts.length > 1 ? nameParts[nameParts.length - 1].charAt(0) : '';
+        return (firstInitial + lastInitial).toUpperCase();
+    }
 
     /** Returns the avatar color for the next new contact. */
     private getNextColor() {

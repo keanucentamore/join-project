@@ -12,7 +12,7 @@ import { ContactGroup } from './contact-group';
     templateUrl: './contacts.html',
 })
 export class Contacts {
-    private contactService = inject(ContactService);
+    contactService = inject(ContactService);
 
     /** All contacts loaded from Supabase by the contact service. */
     contacts = this.contactService.contacts;
@@ -56,14 +56,6 @@ export class Contacts {
             }
         }
         return groups;
-    }
-
-    /** Returns the uppercase first letters of the first and last name, e.g. "AM". */
-    getInitials(name: string): string {
-        const nameParts = name.trim().split(' ');
-        const firstInitial = nameParts[0].charAt(0);
-        const lastInitial = nameParts.length > 1 ? nameParts[nameParts.length - 1].charAt(0) : '';
-        return (firstInitial + lastInitial).toUpperCase();
     }
 
     /** Mode of the contact form, or null while the form is closed. */

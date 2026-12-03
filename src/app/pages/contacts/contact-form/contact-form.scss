@@ -62,6 +62,43 @@
     background-color: v.$color-accent;
 }
 
+/* ---------- Rechter Bereich ---------- */
+
+.contact-form-content {
+    display: flex;
+    align-items: center;
+    gap: 72px;
+    flex-grow: 1;
+    padding: 0 48px 0 80px;
+}
+
+/* ---------- Avatar ---------- */
+
+.contact-form-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    color: v.$color-white;
+    font-size: v.$font-size-t2;
+    font-weight: 500;
+    /* weißer Rand außen, wie die 3px-Kontur im Figma */
+    box-shadow: 0 0 0 3px v.$color-white;
+}
+
+.contact-form-avatar-empty {
+    background-color: v.$color-border;
+}
+
+.contact-form-avatar-icon {
+    width: 42px;
+    /* macht das graue Personen-Icon weiß */
+    filter: brightness(0) invert(1);
+}
+
 /* ---------- Schließen ---------- */
 
 .contact-form-close {

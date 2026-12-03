@@ -13,5 +13,16 @@
             }
             <span class="contact-form-line"></span>
         </div>
+        <div class="contact-form-content">
+            @if (mode() == 'edit' && contact(); as editedContact) {
+            <span class="contact-form-avatar" [style.background-color]="editedContact.color">
+                {{ contactService.getInitials(editedContact.name) }}
+            </span>
+            } @else {
+            <span class="contact-form-avatar contact-form-avatar-empty">
+                <img class="contact-form-avatar-icon" src="icons/person.svg" alt="" />
+            </span>
+            }
+        </div>
     </section>
 </div>

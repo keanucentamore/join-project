@@ -20,7 +20,7 @@
                     (click)="selectContact(contact.id)"
                 >
                     <span class="contacts-avatar" [style.background-color]="contact.color">
-                        {{ getInitials(contact.name) }}
+                        {{ contactService.getInitials(contact.name) }}
                     </span>
                     <span class="contacts-info">
                         <span class="contacts-name">{{ contact.name }}</span>
@@ -41,7 +41,7 @@
         @if (selectedContact(); as contact) {
             <div class="contacts-detail-header">
                 <span class="contacts-detail-avatar" [style.background-color]="contact.color">
-                    {{ getInitials(contact.name) }}
+                    {{ contactService.getInitials(contact.name) }}
                 </span>
                 <div class="contacts-detail-heading">
                     <h2 class="contacts-detail-name">{{ contact.name }}</h2>
