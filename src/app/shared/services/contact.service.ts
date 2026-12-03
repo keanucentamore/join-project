@@ -32,9 +32,10 @@ export class ContactService {
         '#ffbb2b',
     ];
 
-    /** Loads the contacts as soon as the service is created. */
+    /** Loads the contacts and listens for changes as soon as the service is created. */
     constructor() {
         this.loadContacts();
+        this.subscribeToChanges();
     }
 
     /** Loads all contacts from Supabase and stores them in the contacts signal. */
@@ -86,13 +87,23 @@ export class ContactService {
         }
         await this.loadContacts();
     }
-    
+
     /** Returns the uppercase first letters of the first and last name, e.g. "AM". */
     getInitials(name: string): string {
         const nameParts = name.trim().split(' ');
         const firstInitial = nameParts[0].charAt(0);
         const lastInitial = nameParts.length > 1 ? nameParts[nameParts.length - 1].charAt(0) : '';
         return (firstInitial + lastInitial).toUpperCase();
+    }
+
+    /** Reloads the contacts whenever a contact is added, changed or deleted in Supabase. */
+    private subscribeToChanges() {
+        this.supabaseService.client
+            .channel('contacts-changes')
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'contacts' }, () => {
+                this.loadContacts();
+            })
+            .subscribe();
     }
 
     /** Returns the avatar color for the next new contact. */
