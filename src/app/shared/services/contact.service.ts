@@ -62,6 +62,20 @@ export class ContactService {
         await this.loadContacts();
     }
 
+    /** Saves the changed data of a contact in Supabase and reloads the contacts. */
+    async updateContact(id: number, name: string, email: string, phone: string) {
+        this.status.set('loading');
+        const { error } = await this.supabaseService.client
+            .from('contacts')
+            .update({ name: name, email: email, phone: phone })
+            .eq('id', id);
+        if (error) {
+            this.status.set('error');
+            return;
+        }
+        await this.loadContacts();
+    }
+
     /** Returns the avatar color for the next new contact. */
     private getNextColor() {
         const index = this.contacts().length % this.avatarColors.length;
