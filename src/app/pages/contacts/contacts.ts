@@ -17,6 +17,9 @@ export class Contacts {
     /** All contacts loaded from Supabase by the contact service. */
     contacts = this.contactService.contacts;
 
+    /** Loading state of the contacts, used to show feedback in the list. */
+    status = this.contactService.status;
+
     /** Contacts sorted alphabetically by name. */
     sortedContacts = computed(() =>
         [...this.contacts()].sort((a, b) => a.name.localeCompare(b.name, 'de')),
