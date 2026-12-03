@@ -184,6 +184,12 @@
     padding: 0;
     border: unset;
     background-color: transparent;
+    border-radius: 50%;
+    transition: background-color 100ms;
+}
+
+.contact-form-close:hover {
+    background-color: v.$color-input-icon;
 }
 
 .contact-form-close-light {
@@ -248,6 +254,10 @@
     .contact-form-close {
         top: 24px;
         right: 24px;
+    }
+
+    .contact-form-close:hover {
+        background-color: v.$color-primary-hover;
     }
 
     .contact-form-close-dark {
