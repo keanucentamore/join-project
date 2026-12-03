@@ -3,5 +3,15 @@
         <button class="contact-form-close" type="button" (click)="closed.emit()">
             <img src="icons/close.svg" alt="Close" />
         </button>
+        <div class="contact-form-aside">
+            <img class="contact-form-logo" src="icons/logo-white.svg" alt="Join" />
+            @if (mode() == 'add') {
+            <h2 class="contact-form-title">Add contact</h2>
+            <p class="contact-form-subtitle">Tasks are better with a team!</p>
+            } @else {
+            <h2 class="contact-form-title">Edit contact</h2>
+            }
+            <span class="contact-form-line"></span>
+        </div>
     </section>
 </div>

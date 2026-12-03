@@ -25,6 +25,43 @@
     overflow: hidden;
 }
 
+/* ---------- Linker Bereich ---------- */
+
+.contact-form-aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    flex-shrink: 0;
+    width: 467px;
+    padding: 66px 48px;
+    background-color: v.$color-primary;
+    color: v.$color-white;
+}
+
+.contact-form-logo {
+    width: 55px;
+    margin-bottom: 4px;
+}
+
+.contact-form-title {
+    font-size: v.$font-size-t1;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.contact-form-subtitle {
+    font-size: v.$font-size-t5;
+    line-height: 1.2;
+}
+
+/* blauer Strich unter Titel bzw. Untertitel */
+.contact-form-line {
+    width: 90px;
+    height: 3px;
+    background-color: v.$color-accent;
+}
+
 /* ---------- Schließen ---------- */
 
 .contact-form-close {
