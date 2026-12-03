@@ -76,6 +76,17 @@ export class ContactService {
         await this.loadContacts();
     }
 
+    /** Deletes a contact in Supabase and reloads the contacts. */
+    async deleteContact(id: number) {
+        this.status.set('loading');
+        const { error } = await this.supabaseService.client.from('contacts').delete().eq('id', id);
+        if (error) {
+            this.status.set('error');
+            return;
+        }
+        await this.loadContacts();
+    }
+
     /** Returns the avatar color for the next new contact. */
     private getNextColor() {
         const index = this.contacts().length % this.avatarColors.length;
