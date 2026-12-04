@@ -88,4 +88,20 @@ export class Contacts {
         this.toastMessage.set(message);
         this.toastTimer = setTimeout(() => this.toastMessage.set(''), 3000);
     }
+   
+    /** Deletes the selected contact in Supabase, closes the form and shows a toast. */
+    async deleteSelectedContact() {
+        const id = this.selectedContactId();
+        if (id == null) {
+            return;
+        }
+        await this.contactService.deleteContact(id);
+        if (this.contactService.status() == 'error') {
+            this.showToast('The contact could not be deleted');
+            return;
+        }
+        this.selectedContactId.set(null);
+        this.closeForm();
+        this.showToast('Contact successfully deleted');
+    }
 }

@@ -57,6 +57,9 @@ export class ContactForm implements OnInit {
     /** Tells the contacts page which success message it should show. */
     saved = output<string>();
 
+    /** Tells the contacts page that the edited contact should be deleted. */
+    deleted = output();
+
     /** Fills the fields with the data of the edited contact when the form opens. */
     ngOnInit() {
         const editedContact = this.contact();
