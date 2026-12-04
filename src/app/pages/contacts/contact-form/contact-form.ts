@@ -1,4 +1,4 @@
-import { Component, inject, input, output } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { Contact } from '../../../interfaces/contact';
 import { ContactService } from '../../../shared/services/contact.service';
 import { FormsModule } from '@angular/forms';
@@ -29,6 +29,13 @@ export class ContactForm {
         phone: '',
     };
 
+    /** Error message of each field, empty while the field is valid. */
+    errors = signal({
+        name: '',
+        email: '',
+        phone: '',
+    });
+
     /** First and last name: at least two words, only letters, hyphens and apostrophes. */
     private namePattern = /^[a-zA-ZÀ-ÖØ-öø-ÿ'-]+(\s+[a-zA-ZÀ-ÖØ-öø-ÿ'-]+)+$/;
 
@@ -41,21 +48,27 @@ export class ContactForm {
     /** Tells the contacts page that the overlay should close. */
     closed = output();
 
+    /** Checks one field and stores its error message in the errors signal. */
+    validateField(field: ContactFormField) {
+        const message = this.getErrorMessage(field);
+        this.errors.update((errors) => ({ ...errors, [field]: message }));
+    }
+
     /** Returns the error message for one field, or an empty string if the value is valid. */
-private getErrorMessage(field: ContactFormField): string {
-    const value = this.formData[field].trim();
-    if (value == '') {
-        return 'This field is required';
+    private getErrorMessage(field: ContactFormField): string {
+        const value = this.formData[field].trim();
+        if (value == '') {
+            return 'This field is required';
+        }
+        if (field == 'name' && !this.namePattern.test(value)) {
+            return 'Please enter first and last name without numbers';
+        }
+        if (field == 'email' && !this.emailPattern.test(value)) {
+            return 'Please enter a valid email address';
+        }
+        if (field == 'phone' && !this.phonePattern.test(value)) {
+            return 'Please enter only numbers, optionally starting with +';
+        }
+        return '';
     }
-    if (field == 'name' && !this.namePattern.test(value)) {
-        return 'Please enter first and last name without numbers';
-    }
-    if (field == 'email' && !this.emailPattern.test(value)) {
-        return 'Please enter a valid email address';
-    }
-    if (field == 'phone' && !this.phonePattern.test(value)) {
-        return 'Please enter only numbers, optionally starting with +';
-    }
-    return '';
-}
 }
