@@ -54,6 +54,30 @@ export class ContactForm {
         this.errors.update((errors) => ({ ...errors, [field]: message }));
     }
 
+    /** Checks all fields and returns true if the whole form is valid. */
+    validateAll(): boolean {
+        this.validateField('name');
+        this.validateField('email');
+        this.validateField('phone');
+        const errors = this.errors();
+        return errors.name == '' && errors.email == '' && errors.phone == '';
+    }
+
+    /** Checks a field again while typing, but only if it already shows an error. */
+    revalidateField(field: ContactFormField) {
+        if (this.errors()[field]) {
+            this.validateField(field);
+        }
+    }
+
+    /** Validates the form and stops if any field is invalid. */
+    onSubmit() {
+        if (!this.validateAll()) {
+            return;
+        }
+        // Saving to Supabase follows in the next task.
+    }
+
     /** Returns the error message for one field, or an empty string if the value is valid. */
     private getErrorMessage(field: ContactFormField): string {
         const value = this.formData[field].trim();

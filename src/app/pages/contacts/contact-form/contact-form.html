@@ -25,10 +25,10 @@
             </span>
             }
 
-            <form class="contact-form-fields" novalidate>
+            <form class="contact-form-fields" novalidate (ngSubmit)="onSubmit()">
                 <label class="contact-form-field" [class.contact-form-field-error]="errors().name">
                     <input type="text" name="name" placeholder="Name" [(ngModel)]="formData.name"
-                        (blur)="validateField('name')" />
+                        (ngModelChange)="revalidateField('name')" (blur)="validateField('name')" />
                     <img src="icons/person.svg" alt="" />
                     @if (errors().name) {
                     <span class="contact-form-error">{{ errors().name }}</span>
@@ -36,7 +36,7 @@
                 </label>
                 <label class="contact-form-field" [class.contact-form-field-error]="errors().email">
                     <input type="email" name="email" placeholder="Email" [(ngModel)]="formData.email"
-                        (blur)="validateField('email')" />
+                        (ngModelChange)="revalidateField('email')" (blur)="validateField('email')" />
                     <img src="icons/mail.svg" alt="" />
                     @if (errors().email) {
                     <span class="contact-form-error">{{ errors().email }}</span>
@@ -44,7 +44,7 @@
                 </label>
                 <label class="contact-form-field" [class.contact-form-field-error]="errors().phone">
                     <input type="tel" name="phone" placeholder="Phone" [(ngModel)]="formData.phone"
-                        (blur)="validateField('phone')" />
+                        (ngModelChange)="revalidateField('phone')" (blur)="validateField('phone')" />
                     <img src="icons/call.svg" alt="" />
                     @if (errors().phone) {
                     <span class="contact-form-error">{{ errors().phone }}</span>
