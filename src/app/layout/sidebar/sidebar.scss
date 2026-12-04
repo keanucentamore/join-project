@@ -4,6 +4,8 @@
 
 // Dunkle Spalte am linken Rand über die ganze Fensterhöhe
 .sidebar {
+    display: flex;
+    flex-direction: column;
     width: v.$sidebar-width;
     height: 100vh;
     padding: 64px 0;
@@ -30,5 +32,21 @@
     align-items: center;
     gap: 8px;
     padding: 8px 56px;
+    color: v.$color-menu-text;
+}
+
+/* ---------- Rechtslinks ---------- */
+
+// Sitzt am unteren Rand der Sidebar
+.sidebar-legal {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: auto;
+    padding-left: 52px;
+}
+
+.sidebar-legal-link {
+    padding: 8px;
     color: v.$color-menu-text;
 }
