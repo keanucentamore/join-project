@@ -57,18 +57,21 @@
                         Cancel
                         <img src="icons/close.svg" alt="" />
                     </button>
-                    <button class="contact-form-button-primary" type="submit">
+                    <button class="contact-form-button-primary" type="submit" [disabled]="isSaving()">
                         Create contact
                         <img src="icons/check.svg" alt="" />
                     </button>
                     } @else {
-                    <button class="contact-form-button-secondary" type="button">Delete</button>
-                    <button class="contact-form-button-primary" type="submit">
+                    <button class="contact-form-button-secondary" type="button" [disabled]="isSaving()">Delete</button>
+                    <button class="contact-form-button-primary" type="submit" [disabled]="isSaving()">
                         Save
                         <img src="icons/check.svg" alt="" />
                     </button>
                     }
                 </div>
+                @if (saveError()) {
+                <p class="contact-form-save-error">{{ saveError() }}</p>
+                }
             </form>
         </div>
 

@@ -36,6 +36,12 @@ export class ContactForm {
         phone: '',
     });
 
+    /** Message shown when Supabase could not save the contact. */
+    saveError = signal('');
+
+    /** True while the contact is being saved, disables the save button. */
+    isSaving = signal(false);
+
     /** First and last name: at least two words, only letters, hyphens and apostrophes. */
     private namePattern = /^[a-zA-ZÀ-ÖØ-öø-ÿ'-]+(\s+[a-zA-ZÀ-ÖØ-öø-ÿ'-]+)+$/;
 
@@ -70,13 +76,33 @@ export class ContactForm {
         }
     }
 
-    /** Validates the form and stops if any field is invalid. */
-    onSubmit() {
+    /** Validates the form, saves the contact in Supabase and closes the overlay on success. */
+    async onSubmit() {
+        if (this.isSaving()) {
+            return;
+        }
         if (!this.validateAll()) {
             return;
         }
-        // Saving to Supabase follows in the next task.
+        this.saveError.set('');
+        const name = this.formData.name.trim();
+        const email = this.formData.email.trim();
+        const phone = this.formData.phone.trim();
+        const editedContact = this.contact();
+        this.isSaving.set(true);
+        if (this.mode() == 'edit' && editedContact) {
+            await this.contactService.updateContact(editedContact.id, name, email, phone);
+        } else {
+            await this.contactService.addContact(name, email, phone);
+        }
+        this.isSaving.set(false);
+        if (this.contactService.status() == 'error') {
+            this.saveError.set('The contact could not be saved. Please try again.');
+            return;
+        }
+        this.closed.emit();
     }
+
 
     /** Returns the error message for one field, or an empty string if the value is valid. */
     private getErrorMessage(field: ContactFormField): string {

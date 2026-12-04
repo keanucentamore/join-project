@@ -181,9 +181,20 @@
     font-weight: 700;
 }
 
+.contact-form-button-primary:disabled,
+.contact-form-button-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 .contact-form-button-secondary {
     background-color: v.$color-white;
     color: v.$color-primary;
+}
+
+.contact-form-save-error {
+    color: v.$color-error;
+    font-size: v.$font-size-hint;
 }
 
 /* ---------- Schließen ---------- */
