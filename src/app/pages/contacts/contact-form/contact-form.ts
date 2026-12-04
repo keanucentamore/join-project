@@ -3,6 +3,9 @@ import { Contact } from '../../../interfaces/contact';
 import { ContactService } from '../../../shared/services/contact.service';
 import { FormsModule } from '@angular/forms';
 
+/** Names of the three input fields of the contact form. */
+type ContactFormField = 'name' | 'email' | 'phone';
+
 /** Overlay with the form to add a new contact or edit an existing one. */
 @Component({
     imports: [FormsModule],
@@ -37,4 +40,22 @@ export class ContactForm {
 
     /** Tells the contacts page that the overlay should close. */
     closed = output();
+
+    /** Returns the error message for one field, or an empty string if the value is valid. */
+private getErrorMessage(field: ContactFormField): string {
+    const value = this.formData[field].trim();
+    if (value == '') {
+        return 'This field is required';
+    }
+    if (field == 'name' && !this.namePattern.test(value)) {
+        return 'Please enter first and last name without numbers';
+    }
+    if (field == 'email' && !this.emailPattern.test(value)) {
+        return 'Please enter a valid email address';
+    }
+    if (field == 'phone' && !this.phonePattern.test(value)) {
+        return 'Please enter only numbers, optionally starting with +';
+    }
+    return '';
+}
 }
