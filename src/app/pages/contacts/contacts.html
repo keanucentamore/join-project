@@ -72,5 +72,8 @@
     </section>
 </div>
 @if (formMode(); as mode) {
-            <app-contact-form [mode]="mode" [contact]="selectedContact()" (closed)="closeForm()" />
+            <app-contact-form [mode]="mode" [contact]="selectedContact()" (closed)="closeForm()" (saved)="showToast($event)" />
             }
+@if (toastMessage()) {
+    <div class="contacts-toast" role="status">{{ toastMessage() }}</div>
+}

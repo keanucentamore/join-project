@@ -61,6 +61,12 @@ export class Contacts {
     /** Mode of the contact form, or null while the form is closed. */
     formMode = signal<'add' | 'edit' | null>(null);
 
+    /** Text of the toast message, empty while no toast is shown. */
+    toastMessage = signal('');
+
+    /** Timer that hides the toast, kept to restart it when a new toast comes. */
+    private toastTimer?: ReturnType<typeof setTimeout>;
+
     /** Opens the empty form to add a new contact. */
     openAddForm() {
         this.formMode.set('add');
@@ -74,5 +80,12 @@ export class Contacts {
     /** Closes the contact form. */
     closeForm() {
         this.formMode.set(null);
+    }
+
+    /** Shows a short success message for three seconds. */
+    showToast(message: string) {
+        clearTimeout(this.toastTimer);
+        this.toastMessage.set(message);
+        this.toastTimer = setTimeout(() => this.toastMessage.set(''), 3000);
     }
 }

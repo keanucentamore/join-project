@@ -237,3 +237,28 @@
     color: v.$color-link;
     overflow-wrap: anywhere;
 }
+
+/* ---------- Toast ---------- */
+
+.contacts-toast {
+    position: fixed;
+    bottom: 64px;
+    left: 50%;
+    z-index: 200;
+    padding: 24px 32px;
+    border-radius: 20px;
+    background-color: v.$color-primary;
+    color: v.$color-white;
+    font-size: v.$font-size-t6;
+    box-shadow: v.$shadow-floating;
+    transform: translateX(-50%);
+    animation: contacts-toast-in 200ms ease-out;
+}
+
+/* schiebt den Toast von unten herein */
+@keyframes contacts-toast-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 100%);
+    }
+}

@@ -54,6 +54,9 @@ export class ContactForm {
     /** Tells the contacts page that the overlay should close. */
     closed = output();
 
+    /** Tells the contacts page which success message it should show. */
+    saved = output<string>();
+
     /** Checks one field and stores its error message in the errors signal. */
     validateField(field: ContactFormField) {
         const message = this.getErrorMessage(field);
@@ -100,6 +103,8 @@ export class ContactForm {
             this.saveError.set('The contact could not be saved. Please try again.');
             return;
         }
+        const message = this.mode() == 'add' ? 'Contact successfully created' : 'Contact successfully updated';
+        this.saved.emit(message);
         this.closed.emit();
     }
 
