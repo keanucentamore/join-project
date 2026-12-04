@@ -117,6 +117,7 @@
     border: 1px solid v.$color-input-border;
     border-radius: 10px;
     background-color: v.$color-white;
+    transition: border-color 100ms;
 }
 
 .contact-form-field:focus-within {
@@ -173,6 +174,7 @@
     font-family: inherit;
     font-size: v.$font-size-t6;
     line-height: 1.2;
+    transition: background-color 100ms, border-color 100ms, color 100ms;
 }
 
 .contact-form-button-primary {
@@ -197,6 +199,17 @@
     font-size: v.$font-size-hint;
 }
 
+.contact-form-button-primary:hover:not(:disabled) {
+    border-color: v.$color-accent-dark;
+    background-color: v.$color-accent-dark;
+}
+
+.contact-form-button-secondary:hover:not(:disabled) {
+    border-color: v.$color-accent-dark;
+    color: v.$color-accent-dark;
+    box-shadow: inset 0 0 0 1px v.$color-accent-dark;
+}
+
 /* ---------- Schließen ---------- */
 
 .contact-form-close {
@@ -216,7 +229,7 @@
 }
 
 .contact-form-close:hover {
-    background-color: v.$color-input-icon;
+    background-color: v.$color-border;
 }
 
 .contact-form-close-light {
