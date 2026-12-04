@@ -1,0 +1,13 @@
+@use './join_style/variables' as v;
+
+/* ---------- Grundlayout ---------- */
+
+// Sidebar links, rechts daneben der Bereich mit Header und Seite
+.app-layout {
+    display: flex;
+}
+
+// Nimmt die Breite ein, die neben der Sidebar frei bleibt
+.app-content {
+    flex: 1;
+}
