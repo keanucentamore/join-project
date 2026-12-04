@@ -1,4 +1,4 @@
-import { Component, inject, input, output, signal } from '@angular/core';
+import { Component, OnInit, inject, input, output, signal } from '@angular/core';
 import { Contact } from '../../../interfaces/contact';
 import { ContactService } from '../../../shared/services/contact.service';
 import { FormsModule } from '@angular/forms';
@@ -13,7 +13,7 @@ type ContactFormField = 'name' | 'email' | 'phone';
     styleUrl: './contact-form.scss',
     templateUrl: './contact-form.html',
 })
-export class ContactForm {
+export class ContactForm implements OnInit {
     contactService = inject(ContactService);
 
     /** Decides whether the form adds a new contact or edits an existing one. */
@@ -56,6 +56,18 @@ export class ContactForm {
 
     /** Tells the contacts page which success message it should show. */
     saved = output<string>();
+
+    /** Fills the fields with the data of the edited contact when the form opens. */
+    ngOnInit() {
+        const editedContact = this.contact();
+        if (this.mode() == 'edit' && editedContact) {
+            this.formData = {
+                name: editedContact.name,
+                email: editedContact.email,
+                phone: editedContact.phone,
+            };
+        }
+    }
 
     /** Checks one field and stores its error message in the errors signal. */
     validateField(field: ContactFormField) {
