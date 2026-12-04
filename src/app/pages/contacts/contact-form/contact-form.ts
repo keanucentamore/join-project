@@ -26,6 +26,15 @@ export class ContactForm {
         phone: '',
     };
 
+    /** First and last name: at least two words, only letters, hyphens and apostrophes. */
+    private namePattern = /^[a-zA-ZÀ-ÖØ-öø-ÿ'-]+(\s+[a-zA-ZÀ-ÖØ-öø-ÿ'-]+)+$/;
+
+    /** Email address with text before and after the @ and a domain ending like .de. */
+    private emailPattern = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+
+    /** Phone number: optional + at the start, then at least six digits, spaces allowed. */
+    private phonePattern = /^\+?\d[\d ]{5,}$/;
+
     /** Tells the contacts page that the overlay should close. */
     closed = output();
 }
