@@ -11,3 +11,9 @@
 .app-content {
     flex: 1;
 }
+
+// Seiteninhalt bleibt auf breiten Bildschirmen linksbündig und wird nicht breiter als im Figma
+// (1440px abzüglich der Sidebar); Header und Sidebar wachsen weiter mit
+.app-content>main {
+    max-width: calc(1440px - #{v.$sidebar-width});
+}
