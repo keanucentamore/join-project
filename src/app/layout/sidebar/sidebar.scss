@@ -33,6 +33,12 @@
     gap: 8px;
     padding: 8px 56px;
     color: v.$color-menu-text;
+    border-radius: 8px;
+    transition: background-color 100ms;
+}
+
+.sidebar-link:hover {
+    background-color: v.$color-primary-hover;
 }
 
 /* ---------- Rechtslinks ---------- */
@@ -49,4 +55,9 @@
 .sidebar-legal-link {
     padding: 8px;
     color: v.$color-menu-text;
+    transition: color 100ms;
+}
+
+.sidebar-legal-link:hover {
+    color: v.$color-accent-dark;
 }
