@@ -13,6 +13,13 @@
     box-shadow: v.$shadow-header;
 }
 
+// Logo erscheint nur am Handy, am Desktop steht es in der Sidebar
+.header-logo {
+    display: none;
+    width: 32px;
+    height: 39px;
+}
+
 .header-title {
     font-size: v.$font-size-t6;
 }
@@ -36,4 +43,33 @@
     border-radius: 50%;
     color: v.$color-accent-dark;
     font-size: v.$font-size-t6;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-mobile) {
+    // Am Handy: flacher, links das Logo statt des Titels, rechts nur die Initialen
+    .header {
+        height: v.$header-height-mobile;
+        padding: 0 v.$content-padding-mobile;
+    }
+
+    .header-logo {
+        display: block;
+    }
+
+    .header-title {
+        display: none;
+    }
+
+    .header-help {
+        display: none;
+    }
+
+    .header-initials {
+        width: 40px;
+        height: 40px;
+        border-width: 2px;
+        font-size: v.$font-size-body;
+    }
 }
