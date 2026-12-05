@@ -61,3 +61,52 @@
 .sidebar-legal-link:hover {
     color: v.$color-accent-dark;
 }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-mobile) {
+    // Am Handy: Menüleiste fest am unteren Rand über die ganze Breite
+    .sidebar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+        height: v.$mobile-menu-height;
+        padding: 0 v.$content-padding-mobile;
+    }
+
+    .sidebar-logo {
+        display: none;
+    }
+
+    // Die vier Menüpunkte nebeneinander, gleichmäßig verteilt;
+    // min-width erlaubt, dass sie auf schmalen Handys schmaler als 80px werden
+    .sidebar-nav {
+        flex: 1;
+        min-width: 0;
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    // Menüpunkt: Icon oben, Text darunter
+    .sidebar-link {
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        width: 80px;
+        height: 76px;
+        padding: 0;
+    }
+
+    .sidebar-link>img {
+        width: 24px;
+        height: 24px;
+    }
+
+    .sidebar-legal {
+        display: none;
+    }
+}

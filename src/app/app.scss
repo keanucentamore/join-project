@@ -17,3 +17,14 @@
 .app-content>main {
     max-width: calc(1440px - #{v.$sidebar-width});
 }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-mobile) {
+    // Platz am unteren Rand, damit die Menüleiste keinen Inhalt verdeckt;
+    // min-width hält den Header auf Fensterbreite, auch wenn eine Seite breiter ist
+    .app-content {
+        min-width: 0;
+        padding-bottom: v.$mobile-menu-height;
+    }
+}
