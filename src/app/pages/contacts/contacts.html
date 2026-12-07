@@ -1,34 +1,44 @@
-<div class="contacts-page">
+<div class="contacts-page" [class.contacts-page-detail-open]="selectedContact()">
     <section class="contacts-list">
         <button class="contacts-add-button" type="button" (click)="openAddForm()">
             Add new contact
             <img src="icons/person-add.svg" alt="" />
         </button>
         @if (status() == 'loading' && contacts().length == 0) {
-        <p class="contacts-message">Loading contacts …</p>
+            <p class="contacts-message">Loading contacts …</p>
         } @else if (status() == 'error') {
-        <p class="contacts-message">Contacts could not be loaded. Please try again later.</p>
+            <p class="contacts-message">Contacts could not be loaded. Please try again later.</p>
         } @else if (contacts().length == 0) {
-        <p class="contacts-message">No contacts yet.</p>
+            <p class="contacts-message">No contacts yet.</p>
         }
         @for (group of contactGroups(); track group.letter) {
-        <h3 class="contacts-letter">{{ group.letter }}</h3>
-        @for (contact of group.contacts; track contact.id) {
-        <button class="contacts-item" type="button" [class.contacts-item-active]="contact.id == selectedContactId()"
-            (click)="selectContact(contact.id)">
-            <span class="contacts-avatar" [style.background-color]="contact.color">
-                {{ contactService.getInitials(contact.name) }}
-            </span>
-            <span class="contacts-info">
-                <span class="contacts-name">{{ contact.name }}</span>
-                <span class="contacts-email">{{ contact.email }}</span>
-            </span>
+            <h3 class="contacts-letter">{{ group.letter }}</h3>
+            @for (contact of group.contacts; track contact.id) {
+                <button
+                    class="contacts-item"
+                    type="button"
+                    [class.contacts-item-active]="contact.id == selectedContactId()"
+                    (click)="selectContact(contact.id)"
+                >
+                    <span class="contacts-avatar" [style.background-color]="contact.color">
+                        {{ contactService.getInitials(contact.name) }}
+                    </span>
+                    <span class="contacts-info">
+                        <span class="contacts-name">{{ contact.name }}</span>
+                        <span class="contacts-email">{{ contact.email }}</span>
+                    </span>
+                </button>
+            }
+        }
+        <button class="contacts-add-fab" type="button" (click)="openAddForm()">
+            <img src="icons/person-add.svg" alt="Add new contact" />
         </button>
-        }
-        }
     </section>
 
     <section class="contacts-detail">
+        <button class="contacts-back" type="button" (click)="closeDetail()">
+            <img src="icons/arrow-left.svg" alt="Back to contact list" />
+        </button>
         <div class="contacts-headline">
             <h1 class="contacts-title">Contacts</h1>
             <span class="contacts-divider"></span>
@@ -36,41 +46,54 @@
         </div>
 
         @if (selectedContact(); as contact) {
-        <div class="contacts-detail-header">
-            <span class="contacts-detail-avatar" [style.background-color]="contact.color">
-                {{ contactService.getInitials(contact.name) }}
-            </span>
-            <div class="contacts-detail-heading">
-                <h2 class="contacts-detail-name">{{ contact.name }}</h2>
-                <div class="contacts-detail-actions">
-                    <button class="contacts-detail-action" type="button" (click)="openEditForm()">
-                        <img src="icons/edit.svg" alt="" />
-                        Edit
-                    </button>
-                    <button class="contacts-detail-action" type="button" (click)="deleteSelectedContact()">
-                        <img src="icons/delete.svg" alt="" />
-                        Delete
-                    </button>
+            <div class="contacts-detail-header">
+                <span class="contacts-detail-avatar" [style.background-color]="contact.color">
+                    {{ contactService.getInitials(contact.name) }}
+                </span>
+                <div class="contacts-detail-heading">
+                    <h2 class="contacts-detail-name">{{ contact.name }}</h2>
+                    <div class="contacts-detail-actions">
+                        <button
+                            class="contacts-detail-action"
+                            type="button"
+                            (click)="openEditForm()"
+                        >
+                            <img src="icons/edit.svg" alt="" />
+                            Edit
+                        </button>
+                        <button
+                            class="contacts-detail-action"
+                            type="button"
+                            (click)="deleteSelectedContact()"
+                        >
+                            <img src="icons/delete.svg" alt="" />
+                            Delete
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <h3 class="contacts-detail-label">Contact Information</h3>
+            <h3 class="contacts-detail-label">Contact Information</h3>
 
-        <h4 class="contacts-detail-key">Email</h4>
-        <a class="contacts-detail-email" href="mailto:{{ contact.email }}">{{
-            contact.email
+            <h4 class="contacts-detail-key">Email</h4>
+            <a class="contacts-detail-email" href="mailto:{{ contact.email }}">{{
+                contact.email
             }}</a>
 
-        <h4 class="contacts-detail-key">Phone</h4>
-        <a class="contacts-detail-phone" href="tel:{{ contact.phone }}">{{ contact.phone }}</a>
+            <h4 class="contacts-detail-key">Phone</h4>
+            <a class="contacts-detail-phone" href="tel:{{ contact.phone }}">{{ contact.phone }}</a>
         }
     </section>
 </div>
 @if (formMode(); as mode) {
-<app-contact-form [mode]="mode" [contact]="selectedContact()" (closed)="closeForm()" (saved)="showToast($event)"
-    (deleted)="deleteSelectedContact()" />
+    <app-contact-form
+        [mode]="mode"
+        [contact]="selectedContact()"
+        (closed)="closeForm()"
+        (saved)="showToast($event)"
+        (deleted)="deleteSelectedContact()"
+    />
 }
 @if (toastMessage()) {
-<div class="contacts-toast" role="status">{{ toastMessage() }}</div>
+    <div class="contacts-toast" role="status">{{ toastMessage() }}</div>
 }

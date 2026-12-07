@@ -173,6 +173,11 @@
     background-color: v.$color-accent;
 }
 
+// Runder Add-Button erscheint nur am Handy
+.contacts-add-fab {
+    display: none;
+}
+
 /* ---------- Meldungen ---------- */
 
 .contacts-message {
@@ -280,6 +285,7 @@
     // Liste über die volle Breite
     .contacts-list {
         max-width: none;
+        padding-top: 16px;
     }
 
     // Detail bleibt versteckt, bis ein Kontakt ausgewählt ist
@@ -359,5 +365,31 @@
 
     .contacts-detail-label {
         margin: 24px 0;
+    }
+
+    // Am Handy kein breiter Button, sondern der runde unten rechts
+    .contacts-add-button {
+        display: none;
+    }
+
+    // Schwebt über der Liste, knapp oberhalb der Menüleiste
+    .contacts-add-fab {
+        display: flex;
+        position: fixed;
+        right: v.$content-padding-mobile;
+        bottom: calc(#{v.$mobile-menu-height} + 24px);
+        z-index: 10;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background-color: v.$color-primary;
+        box-shadow: v.$shadow-floating;
+        transition: background-color 100ms;
+    }
+
+    .contacts-add-fab:hover {
+        background-color: v.$color-accent;
     }
 }
