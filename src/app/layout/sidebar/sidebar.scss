@@ -4,6 +4,8 @@
 
 // Dunkle Spalte am linken Rand über die ganze Fensterhöhe
 .sidebar {
+    display: flex;
+    flex-direction: column;
     width: v.$sidebar-width;
     height: 100vh;
     padding: 64px 0;
@@ -31,4 +33,80 @@
     gap: 8px;
     padding: 8px 56px;
     color: v.$color-menu-text;
+    border-radius: 8px;
+    transition: background-color 100ms;
+}
+
+.sidebar-link:hover {
+    background-color: v.$color-primary-hover;
+}
+
+/* ---------- Rechtslinks ---------- */
+
+// Sitzt am unteren Rand der Sidebar
+.sidebar-legal {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: auto;
+    padding-left: 52px;
+}
+
+.sidebar-legal-link {
+    padding: 8px;
+    color: v.$color-menu-text;
+    transition: color 100ms;
+}
+
+.sidebar-legal-link:hover {
+    color: v.$color-accent-dark;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-mobile) {
+    // Am Handy: Menüleiste fest am unteren Rand über die ganze Breite
+    .sidebar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+        height: v.$mobile-menu-height;
+        padding: 0 v.$content-padding-mobile;
+    }
+
+    .sidebar-logo {
+        display: none;
+    }
+
+    // Die vier Menüpunkte nebeneinander, gleichmäßig verteilt;
+    // min-width erlaubt, dass sie auf schmalen Handys schmaler als 80px werden
+    .sidebar-nav {
+        flex: 1;
+        min-width: 0;
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    // Menüpunkt: Icon oben, Text darunter
+    .sidebar-link {
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        width: 80px;
+        height: 76px;
+        padding: 0;
+    }
+
+    .sidebar-link>img {
+        width: 24px;
+        height: 24px;
+    }
+
+    .sidebar-legal {
+        display: none;
+    }
 }
