@@ -82,6 +82,32 @@
 
             <h4 class="contacts-detail-key">Phone</h4>
             <a class="contacts-detail-phone" href="tel:{{ contact.phone }}">{{ contact.phone }}</a>
+
+            <button class="contacts-options-fab" type="button" (click)="openOptionsMenu()">
+                <img src="icons/more.svg" alt="More options" />
+            </button>
+
+            @if (isOptionsMenuOpen()) {
+                <div class="contacts-options-backdrop" (click)="closeOptionsMenu()"></div>
+                <div class="contacts-options-menu">
+                    <button
+                        class="contacts-options-item"
+                        type="button"
+                        (click)="closeOptionsMenu(); openEditForm()"
+                    >
+                        <img src="icons/edit.svg" alt="" />
+                        Edit
+                    </button>
+                    <button
+                        class="contacts-options-item"
+                        type="button"
+                        (click)="closeOptionsMenu(); deleteSelectedContact()"
+                    >
+                        <img src="icons/delete.svg" alt="" />
+                        Delete
+                    </button>
+                </div>
+            }
         }
     </section>
 </div>

@@ -28,7 +28,6 @@ export class Contacts {
     /** Sorted contacts grouped by the first letter of their name. */
     contactGroups = computed(() => this.groupByFirstLetter(this.sortedContacts()));
 
-    // NEU: ab hier
     /** Id of the contact shown in the detail view, or null if none is selected. */
     selectedContactId = signal<number | null>(null);
 
@@ -41,7 +40,25 @@ export class Contacts {
     selectContact(id: number) {
         this.selectedContactId.set(id);
     }
-    // NEU: bis hier
+
+    /** Closes the detail view and shows the contact list again (used on mobile). */
+    closeDetail() {
+        this.selectedContactId.set(null);
+        this.closeOptionsMenu();
+    }
+
+    /** True while the options menu with edit and delete is open (mobile only). */
+    isOptionsMenuOpen = signal(false);
+
+    /** Opens the options menu of the selected contact (mobile only). */
+    openOptionsMenu() {
+        this.isOptionsMenuOpen.set(true);
+    }
+
+    /** Closes the options menu of the selected contact (mobile only). */
+    closeOptionsMenu() {
+        this.isOptionsMenuOpen.set(false);
+    }
 
     /** Splits sorted contacts into groups that share the same first letter. */
     private groupByFirstLetter(contacts: Contact[]): ContactGroup[] {
@@ -88,7 +105,7 @@ export class Contacts {
         this.toastMessage.set(message);
         this.toastTimer = setTimeout(() => this.toastMessage.set(''), 3000);
     }
-   
+
     /** Deletes the selected contact in Supabase, closes the form and shows a toast. */
     async deleteSelectedContact() {
         const id = this.selectedContactId();
