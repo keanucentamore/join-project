@@ -86,7 +86,7 @@ export class ContactService {
         }
         await this.loadContacts();
     }
-    
+
     /** Returns the uppercase first letters of the first and last name, e.g. "AM". */
     getInitials(name: string): string {
         const nameParts = name.trim().split(' ');
