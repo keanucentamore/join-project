@@ -119,6 +119,12 @@
     text-decoration: none;
 }
 
+/* ---------- Zurück-Pfeil (nur am Handy) ---------- */
+
+.contacts-back {
+    display: none;
+}
+
 /* ---------- Liste ---------- */
 
 .contacts-list {
@@ -165,6 +171,18 @@
 
 .contacts-add-button:hover {
     background-color: v.$color-accent;
+}
+
+// Runder Add-Button erscheint nur am Handy
+.contacts-add-fab {
+    display: none;
+}
+
+// ⋮-Button und Optionsmenü gibt es nur am Handy
+.contacts-options-fab,
+.contacts-options-backdrop,
+.contacts-options-menu {
+    display: none;
 }
 
 /* ---------- Meldungen ---------- */
@@ -260,5 +278,182 @@
     from {
         opacity: 0;
         transform: translate(-50%, 100%);
+    }
+}
+
+/* schiebt das Optionsmenü von rechts herein */
+@keyframes contacts-options-in {
+    from {
+        transform: translateX(100%);
+    }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-mobile) {
+    // Seite füllt den Platz zwischen Header und Menüleiste
+    .contacts-page {
+        height: calc(100vh - #{v.$header-height-mobile} - #{v.$mobile-menu-height});
+    }
+
+    // Liste über die volle Breite
+    .contacts-list {
+        max-width: none;
+        padding-top: 16px;
+    }
+
+    // Detail bleibt versteckt, bis ein Kontakt ausgewählt ist
+    .contacts-detail {
+        display: none;
+        position: relative;
+        padding: 32px v.$content-padding-mobile;
+        overflow-y: auto;
+    }
+
+    // Kontakt ausgewählt: Liste ausblenden, Detail zeigen
+    .contacts-page-detail-open > .contacts-list {
+        display: none;
+    }
+
+    .contacts-page-detail-open > .contacts-detail {
+        display: block;
+    }
+
+    .contacts-back {
+        display: flex;
+        position: absolute;
+        top: 40px;
+        right: v.$content-padding-mobile;
+        padding: 4px;
+        border-radius: 50%;
+        background-color: transparent;
+        transition: background-color 100ms;
+    }
+
+    .contacts-back:hover {
+        background-color: v.$color-hover-background;
+    }
+
+    // Überschrift untereinander, blauer Strich waagerecht darunter
+    .contacts-headline {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .contacts-title {
+        font-size: v.$font-size-t2;
+    }
+
+    .contacts-subtitle {
+        font-size: v.$font-size-t6;
+    }
+
+    // order: 1 schiebt den Strich hinter den Untertitel, ohne das HTML zu ändern
+    .contacts-divider {
+        order: 1;
+        width: 90px;
+        height: 3px;
+    }
+
+    .contacts-detail-header {
+        gap: 16px;
+        margin-top: 40px;
+    }
+
+    .contacts-detail-avatar {
+        width: 80px;
+        height: 80px;
+        font-size: v.$font-size-t5;
+    }
+
+    .contacts-detail-name {
+        font-size: v.$font-size-t3;
+        font-weight: 700;
+    }
+
+    // Edit und Delete sind am Handy im ⋮-Menü (Schritt 25)
+    .contacts-detail-actions {
+        display: none;
+    }
+
+    .contacts-detail-label {
+        margin: 24px 0;
+    }
+
+    // Am Handy kein breiter Button, sondern der runde unten rechts
+    .contacts-add-button {
+        display: none;
+    }
+
+    // Runde Buttons unten rechts, knapp oberhalb der Menüleiste
+    .contacts-add-fab,
+    .contacts-options-fab {
+        display: flex;
+        position: fixed;
+        right: v.$content-padding-mobile;
+        bottom: calc(#{v.$mobile-menu-height} + 24px);
+        z-index: 10;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background-color: v.$color-primary;
+        box-shadow: v.$shadow-floating;
+        transition: background-color 100ms;
+    }
+
+    .contacts-add-fab:hover,
+    .contacts-options-fab:hover {
+        background-color: v.$color-accent;
+    }
+
+    // Unsichtbare Fläche hinter dem Menü: Klick daneben schließt es
+    .contacts-options-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+    }
+
+    // Gleitet von rechts herein und überdeckt den ⋮-Button
+    .contacts-options-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        position: fixed;
+        right: 0;
+        bottom: calc(#{v.$mobile-menu-height} + 24px);
+        z-index: 30;
+        padding: 10px;
+        border-radius: 20px 20px 0 20px;
+        background-color: v.$color-white;
+        box-shadow: v.$shadow-floating;
+        animation: contacts-options-in 100ms ease-out;
+    }
+
+    .contacts-options-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        background-color: transparent;
+        color: v.$color-primary;
+        transition: color 100ms;
+    }
+
+    .contacts-options-item:hover {
+        color: v.$color-accent;
+    }
+
+    // Toast über der Menüleiste und so breit wie sein Text, höchstens bildschirmbreit
+    .contacts-toast {
+        bottom: calc(#{v.$mobile-menu-height} + 16px);
+        width: max-content;
+        max-width: calc(100% - #{2 * v.$content-padding-mobile});
+        padding: 16px 24px;
+        font-size: v.$font-size-body;
+        text-align: center;
     }
 }
