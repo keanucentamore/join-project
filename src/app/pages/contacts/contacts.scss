@@ -446,4 +446,14 @@
     .contacts-options-item:hover {
         color: v.$color-accent;
     }
+
+    // Toast über der Menüleiste und so breit wie sein Text, höchstens bildschirmbreit
+    .contacts-toast {
+        bottom: calc(#{v.$mobile-menu-height} + 16px);
+        width: max-content;
+        max-width: calc(100% - #{2 * v.$content-padding-mobile});
+        padding: 16px 24px;
+        font-size: v.$font-size-body;
+        text-align: center;
+    }
 }
