@@ -119,6 +119,12 @@
     text-decoration: none;
 }
 
+/* ---------- Zurück-Pfeil (nur am Handy) ---------- */
+
+.contacts-back {
+    display: none;
+}
+
 /* ---------- Liste ---------- */
 
 .contacts-list {
@@ -260,5 +266,98 @@
     from {
         opacity: 0;
         transform: translate(-50%, 100%);
+    }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-mobile) {
+    // Seite füllt den Platz zwischen Header und Menüleiste
+    .contacts-page {
+        height: calc(100vh - #{v.$header-height-mobile} - #{v.$mobile-menu-height});
+    }
+
+    // Liste über die volle Breite
+    .contacts-list {
+        max-width: none;
+    }
+
+    // Detail bleibt versteckt, bis ein Kontakt ausgewählt ist
+    .contacts-detail {
+        display: none;
+        position: relative;
+        padding: 32px v.$content-padding-mobile;
+        overflow-y: auto;
+    }
+
+    // Kontakt ausgewählt: Liste ausblenden, Detail zeigen
+    .contacts-page-detail-open > .contacts-list {
+        display: none;
+    }
+
+    .contacts-page-detail-open > .contacts-detail {
+        display: block;
+    }
+
+    .contacts-back {
+        display: flex;
+        position: absolute;
+        top: 40px;
+        right: v.$content-padding-mobile;
+        padding: 4px;
+        border-radius: 50%;
+        background-color: transparent;
+        transition: background-color 100ms;
+    }
+
+    .contacts-back:hover {
+        background-color: v.$color-hover-background;
+    }
+
+    // Überschrift untereinander, blauer Strich waagerecht darunter
+    .contacts-headline {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .contacts-title {
+        font-size: v.$font-size-t2;
+    }
+
+    .contacts-subtitle {
+        font-size: v.$font-size-t6;
+    }
+
+    // order: 1 schiebt den Strich hinter den Untertitel, ohne das HTML zu ändern
+    .contacts-divider {
+        order: 1;
+        width: 90px;
+        height: 3px;
+    }
+
+    .contacts-detail-header {
+        gap: 16px;
+        margin-top: 40px;
+    }
+
+    .contacts-detail-avatar {
+        width: 80px;
+        height: 80px;
+        font-size: v.$font-size-t5;
+    }
+
+    .contacts-detail-name {
+        font-size: v.$font-size-t3;
+        font-weight: 700;
+    }
+
+    // Edit und Delete sind am Handy im ⋮-Menü (Schritt 25)
+    .contacts-detail-actions {
+        display: none;
+    }
+
+    .contacts-detail-label {
+        margin: 24px 0;
     }
 }
