@@ -1,8 +1,8 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withHashLocation } from '@angular/router';
 import { routes } from './app.routes';
 
-/** Provides the router and the global error listeners for the whole app. */
+/** Provides the global error listeners and the router with hash URLs that work on any server. */
 export const appConfig: ApplicationConfig = {
-    providers: [provideBrowserGlobalErrorListeners(), provideRouter(routes)],
+    providers: [provideBrowserGlobalErrorListeners(), provideRouter(routes, withHashLocation())],
 };
