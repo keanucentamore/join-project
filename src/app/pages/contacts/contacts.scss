@@ -302,6 +302,16 @@
         padding-top: 16px;
     }
 
+    // Kompaktere Einträge, damit Name und E-Mail auf schmalen Handys Platz haben
+    .contacts-letter {
+        padding: 17px 16px;
+    }
+
+    .contacts-item {
+        gap: 16px;
+        padding: 15px 16px;
+    }
+
     // Detail bleibt versteckt, bis ein Kontakt ausgewählt ist
     .contacts-detail {
         display: none;
