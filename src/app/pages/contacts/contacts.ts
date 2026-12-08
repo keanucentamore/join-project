@@ -28,8 +28,7 @@ export class Contacts {
     /** Sortierte Kontakte, gruppiert nach dem Anfangsbuchstaben ihres Namens. */
     contactGroups = computed(() => this.groupByFirstLetter(this.sortedContacts()));
 
-    // NEU: ab hier
-    /** Id des Kontakts in der Detailansicht, oder null, wenn keiner ausgewählt ist. */
+    /** Id of the contact shown in the detail view, or null if none is selected. */
     selectedContactId = signal<number | null>(null);
 
     /** Der Kontakt, der gerade in der Detailansicht gezeigt wird. */
@@ -41,7 +40,25 @@ export class Contacts {
     selectContact(id: number) {
         this.selectedContactId.set(id);
     }
-    // NEU: bis hier
+
+    /** Closes the detail view and shows the contact list again (used on mobile). */
+    closeDetail() {
+        this.selectedContactId.set(null);
+        this.closeOptionsMenu();
+    }
+
+    /** True while the options menu with edit and delete is open (mobile only). */
+    isOptionsMenuOpen = signal(false);
+
+    /** Opens the options menu of the selected contact (mobile only). */
+    openOptionsMenu() {
+        this.isOptionsMenuOpen.set(true);
+    }
+
+    /** Closes the options menu of the selected contact (mobile only). */
+    closeOptionsMenu() {
+        this.isOptionsMenuOpen.set(false);
+    }
 
     /** Teilt sortierte Kontakte in Gruppen mit gleichem Anfangsbuchstaben auf. */
     private groupByFirstLetter(contacts: Contact[]): ContactGroup[] {
@@ -88,8 +105,8 @@ export class Contacts {
         this.toastMessage.set(message);
         this.toastTimer = setTimeout(() => this.toastMessage.set(''), 3000);
     }
-   
-    /** Löscht den ausgewählten Kontakt in Supabase, schließt das Formular und zeigt einen Toast. */
+
+    /** Deletes the selected contact in Supabase, closes the form and shows a toast. */
     async deleteSelectedContact() {
         const id = this.selectedContactId();
         if (id == null) {
