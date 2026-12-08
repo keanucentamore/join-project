@@ -28,7 +28,7 @@ export class Contacts {
     /** Sortierte Kontakte, gruppiert nach dem Anfangsbuchstaben ihres Namens. */
     contactGroups = computed(() => this.groupByFirstLetter(this.sortedContacts()));
 
-    /** Id of the contact shown in the detail view, or null if none is selected. */
+    /** Id des Kontakts in der Detailansicht, oder null, wenn keiner ausgewählt ist. */
     selectedContactId = signal<number | null>(null);
 
     /** Der Kontakt, der gerade in der Detailansicht gezeigt wird. */
@@ -41,21 +41,21 @@ export class Contacts {
         this.selectedContactId.set(id);
     }
 
-    /** Closes the detail view and shows the contact list again (used on mobile). */
+    /** Schließt die Detailansicht und zeigt wieder die Kontaktliste (nur am Handy). */
     closeDetail() {
         this.selectedContactId.set(null);
         this.closeOptionsMenu();
     }
 
-    /** True while the options menu with edit and delete is open (mobile only). */
+    /** True, solange das Optionsmenü mit Bearbeiten und Löschen offen ist (nur am Handy). */
     isOptionsMenuOpen = signal(false);
 
-    /** Opens the options menu of the selected contact (mobile only). */
+    /** Öffnet das Optionsmenü des ausgewählten Kontakts (nur am Handy). */
     openOptionsMenu() {
         this.isOptionsMenuOpen.set(true);
     }
 
-    /** Closes the options menu of the selected contact (mobile only). */
+    /** Schließt das Optionsmenü des ausgewählten Kontakts (nur am Handy). */
     closeOptionsMenu() {
         this.isOptionsMenuOpen.set(false);
     }
@@ -106,7 +106,7 @@ export class Contacts {
         this.toastTimer = setTimeout(() => this.toastMessage.set(''), 3000);
     }
 
-    /** Deletes the selected contact in Supabase, closes the form and shows a toast. */
+    /** Löscht den ausgewählten Kontakt in Supabase, schließt das Formular und zeigt einen Toast. */
     async deleteSelectedContact() {
         const id = this.selectedContactId();
         if (id == null) {
