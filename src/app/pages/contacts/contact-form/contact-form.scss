@@ -10,6 +10,28 @@
     align-items: center;
     justify-content: center;
     background-color: v.$color-backdrop;
+    animation: contact-form-fade-in 300ms ease-out;
+}
+
+/* blendet den abgedunkelten Hintergrund weich ein */
+@keyframes contact-form-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+/* schiebt die Karte am Desktop von rechts nach links herein */
+@keyframes contact-form-slide-in-right {
+    from {
+        transform: translateX(100vw);
+    }
+}
+
+/* schiebt die Karte am Handy von unten nach oben herein */
+@keyframes contact-form-slide-in-up {
+    from {
+        transform: translateY(100vh);
+    }
 }
 
 /* ---------- Karte ---------- */
@@ -23,6 +45,7 @@
     background-color: v.$color-white;
     box-shadow: v.$shadow-overlay;
     overflow: hidden;
+    animation: contact-form-slide-in-right 300ms ease-out;
 }
 
 /* ---------- Linker Bereich ---------- */
@@ -245,6 +268,7 @@
         max-width: 396px;
         height: 760px;
         max-height: calc(100dvh - 32px);
+        animation-name: contact-form-slide-in-up;
     }
 
     /* wird auf niedrigen Bildschirmen kleiner, damit die Karte nie scrollt */

@@ -84,6 +84,9 @@ $font-size-t1: 61px;
 // Figma „Barra superior“: Header am Desktop und am Handy
 $shadow-header: 0 4px 4px rgba(0, 0, 0, 0.1);
 
+// Wie der Header-Schatten, nur nach rechts: rechter Rand der Kontaktliste
+$shadow-list: 4px 0 4px rgba(0, 0, 0, 0.1);
+
 // Figma „nuevo“: Overlays zum Anlegen und Bearbeiten, Hinweis nach dem Speichern
 $shadow-overlay: 0 0 4px rgba(0, 0, 0, 0.4);
 

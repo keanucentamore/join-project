@@ -36,6 +36,12 @@ export class Contacts {
         this.contacts().find((contact) => contact.id == this.selectedContactId()),
     );
 
+    /** Ausgewählter Kontakt als Liste, damit die Details bei jedem Kontaktwechsel neu einfahren. */
+    selectedContactAsList = computed(() => {
+        const contact = this.selectedContact();
+        return contact ? [contact] : [];
+    });
+
     /** Zeigt die Details des angeklickten Kontakts. */
     selectContact(id: number) {
         this.selectedContactId.set(id);

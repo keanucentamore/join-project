@@ -8,10 +8,17 @@
     height: calc(100vh - #{v.$header-height});
 }
 
+// overflow: hidden versteckt die Kontaktdaten, solange sie rechts außerhalb stehen
 .contacts-detail {
     flex: 1;
     min-width: 0;
     padding-top: 110px;
+    overflow: hidden;
+}
+
+// Kontaktdaten fahren bei jedem Kontaktwechsel von rechts ein
+.contacts-detail-content {
+    animation: contacts-detail-in 300ms ease-out;
 }
 
 /* ---------- Überschrift ---------- */
@@ -135,6 +142,7 @@
     scrollbar-color: v.$color-border transparent;
     padding: 0 24px 24px;
     background-color: v.$color-white;
+    box-shadow: v.$shadow-list;
 }
 
 // Schmaler Scrollbalken für Safari (Chrome, Edge und Firefox nutzen scrollbar-width)
@@ -281,6 +289,13 @@
     }
 }
 
+/* schiebt die Kontaktdaten von rechts herein */
+@keyframes contacts-detail-in {
+    from {
+        transform: translateX(100%);
+    }
+}
+
 /* schiebt das Optionsmenü von rechts herein */
 @keyframes contacts-options-in {
     from {
@@ -296,10 +311,16 @@
         height: calc(100vh - #{v.$header-height-mobile} - #{v.$mobile-menu-height});
     }
 
-    // Liste über die volle Breite
+    // Liste über die volle Breite, ohne Schatten nach rechts
     .contacts-list {
         max-width: none;
         padding-top: 16px;
+        box-shadow: none;
+    }
+
+    // Am Handy öffnet sich der Kontakt sofort, ohne Einfahren
+    .contacts-detail-content {
+        animation: none;
     }
 
     // Kompaktere Einträge, damit Name und E-Mail auf schmalen Handys Platz haben
