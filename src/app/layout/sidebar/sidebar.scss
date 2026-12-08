@@ -101,7 +101,7 @@
         min-width: 0;
         flex-direction: row;
         justify-content: space-between;
-        gap: 0;
+        gap: 4px;
     }
 
     // Menüpunkt: Icon oben, Text darunter
@@ -109,12 +109,14 @@
         flex-direction: column;
         justify-content: center;
         gap: 4px;
-        width: 80px;
+        flex: 1 1 0;
+        max-width: 80px;
         height: 76px;
         padding: 0;
+        font-size: min(#{v.$font-size-body}, 4vw);
     }
 
-    .sidebar-link>img {
+    .sidebar-link > img {
         width: 24px;
         height: 24px;
     }
