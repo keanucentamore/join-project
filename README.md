@@ -56,13 +56,13 @@ src/
       _standard.scss     reset and basic elements
       _components.scss   global classes such as .btn and .input
       fonts/             local font files (.woff2)
-public/                  files served unchanged: favicon, icons/, images/
+public/                  files served unchanged: favicon, assets/icons/, assets/images/
 ```
 
 A folder is created together with its first file, so not all of them exist yet.
 
 - A component that only one page uses lives in the folder of that page, for example `pages/board/board-column/`.
-- Icons and images are referenced without `public/`: `src="icons/add.svg"`.
+- Icons and images are referenced without `public/`: `src="assets/icons/add.svg"`.
 - Components are named after the Angular CLI: file `board.ts` without a `.component` suffix, class `Board`, selector `app-board`.
 - Services are named `name.service.ts` with the class `NameService`.
 

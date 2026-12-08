@@ -1,11 +1,11 @@
 <div class="contact-form-backdrop" (click)="closed.emit()">
     <section class="contact-form-card" (click)="$event.stopPropagation()">
         <button class="contact-form-close" type="button" (click)="closed.emit()">
-            <img class="contact-form-close-dark" src="icons/close.svg" alt="Close" />
-            <img class="contact-form-close-light" src="icons/close-white.svg" alt="Close" />
+            <img class="contact-form-close-dark" src="assets/icons/close.svg" alt="Close" />
+            <img class="contact-form-close-light" src="assets/icons/close-white.svg" alt="Close" />
         </button>
         <div class="contact-form-aside">
-            <img class="contact-form-logo" src="icons/logo-white.svg" alt="Join" />
+            <img class="contact-form-logo" src="assets/icons/logo-white.svg" alt="Join" />
             @if (mode() == 'add') {
             <h2 class="contact-form-title">Add contact</h2>
             <p class="contact-form-subtitle">Tasks are better with a team!</p>
@@ -21,7 +21,7 @@
             </span>
             } @else {
             <span class="contact-form-avatar contact-form-avatar-empty">
-                <img class="contact-form-avatar-icon" src="icons/person.svg" alt="" />
+                <img class="contact-form-avatar-icon" src="assets/icons/person.svg" alt="" />
             </span>
             }
 
@@ -29,7 +29,7 @@
                 <label class="contact-form-field" [class.contact-form-field-error]="errors().name">
                     <input type="text" name="name" placeholder="Name" [(ngModel)]="formData.name"
                         (ngModelChange)="revalidateField('name')" (blur)="validateField('name')" />
-                    <img src="icons/person.svg" alt="" />
+                    <img src="assets/icons/person.svg" alt="" />
                     @if (errors().name) {
                     <span class="contact-form-error">{{ errors().name }}</span>
                     }
@@ -37,7 +37,7 @@
                 <label class="contact-form-field" [class.contact-form-field-error]="errors().email">
                     <input type="email" name="email" placeholder="Email" [(ngModel)]="formData.email"
                         (ngModelChange)="revalidateField('email')" (blur)="validateField('email')" />
-                    <img src="icons/mail.svg" alt="" />
+                    <img src="assets/icons/mail.svg" alt="" />
                     @if (errors().email) {
                     <span class="contact-form-error">{{ errors().email }}</span>
                     }
@@ -45,7 +45,7 @@
                 <label class="contact-form-field" [class.contact-form-field-error]="errors().phone">
                     <input type="tel" name="phone" placeholder="Phone" [(ngModel)]="formData.phone"
                         (ngModelChange)="revalidateField('phone')" (blur)="validateField('phone')" />
-                    <img src="icons/call.svg" alt="" />
+                    <img src="assets/icons/call.svg" alt="" />
                     @if (errors().phone) {
                     <span class="contact-form-error">{{ errors().phone }}</span>
                     }
@@ -55,11 +55,11 @@
                     <button class="contact-form-button-secondary contact-form-button-cancel" type="button"
                         (click)="closed.emit()">
                         Cancel
-                        <img src="icons/close.svg" alt="" />
+                        <img src="assets/icons/close.svg" alt="" />
                     </button>
                     <button class="contact-form-button-primary" type="submit" [disabled]="isSaving()">
                         Create contact
-                        <img src="icons/check.svg" alt="" />
+                        <img src="assets/icons/check.svg" alt="" />
                     </button>
                     } @else {
                     <button class="contact-form-button-secondary" type="button" [disabled]="isSaving()"
@@ -68,7 +68,7 @@
                     </button>
                     <button class="contact-form-button-primary" type="submit" [disabled]="isSaving()">
                         Save
-                        <img src="icons/check.svg" alt="" />
+                        <img src="assets/icons/check.svg" alt="" />
                     </button>
                     }
                 </div>

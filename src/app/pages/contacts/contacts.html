@@ -2,7 +2,7 @@
     <section class="contacts-list">
         <button class="contacts-add-button" type="button" (click)="openAddForm()">
             Add new contact
-            <img src="icons/person-add.svg" alt="" />
+            <img src="assets/icons/person-add.svg" alt="" />
         </button>
         @if (status() == 'loading' && contacts().length == 0) {
             <p class="contacts-message">Loading contacts …</p>
@@ -31,13 +31,13 @@
             }
         }
         <button class="contacts-add-fab" type="button" (click)="openAddForm()">
-            <img src="icons/person-add.svg" alt="Add new contact" />
+            <img src="assets/icons/person-add.svg" alt="Add new contact" />
         </button>
     </section>
 
     <section class="contacts-detail">
         <button class="contacts-back" type="button" (click)="closeDetail()">
-            <img src="icons/arrow-left.svg" alt="Back to contact list" />
+            <img src="assets/icons/arrow-left.svg" alt="Back to contact list" />
         </button>
         <div class="contacts-headline">
             <h1 class="contacts-title">Contacts</h1>
@@ -58,7 +58,7 @@
                             type="button"
                             (click)="openEditForm()"
                         >
-                            <img src="icons/edit.svg" alt="" />
+                            <img src="assets/icons/edit.svg" alt="" />
                             Edit
                         </button>
                         <button
@@ -66,7 +66,7 @@
                             type="button"
                             (click)="deleteSelectedContact()"
                         >
-                            <img src="icons/delete.svg" alt="" />
+                            <img src="assets/icons/delete.svg" alt="" />
                             Delete
                         </button>
                     </div>
@@ -84,7 +84,7 @@
             <a class="contacts-detail-phone" href="tel:{{ contact.phone }}">{{ contact.phone }}</a>
 
             <button class="contacts-options-fab" type="button" (click)="openOptionsMenu()">
-                <img src="icons/more.svg" alt="More options" />
+                <img src="assets/icons/more.svg" alt="More options" />
             </button>
 
             @if (isOptionsMenuOpen()) {
@@ -95,7 +95,7 @@
                         type="button"
                         (click)="closeOptionsMenu(); openEditForm()"
                     >
-                        <img src="icons/edit.svg" alt="" />
+                        <img src="assets/icons/edit.svg" alt="" />
                         Edit
                     </button>
                     <button
@@ -103,7 +103,7 @@
                         type="button"
                         (click)="closeOptionsMenu(); deleteSelectedContact()"
                     >
-                        <img src="icons/delete.svg" alt="" />
+                        <img src="assets/icons/delete.svg" alt="" />
                         Delete
                     </button>
                 </div>
