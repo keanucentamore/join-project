@@ -1,9 +1,9 @@
 import { Contact } from '../../interfaces/contact';
 
-/** A letter of the alphabet together with all contacts whose name starts with it. */
+/** Ein Buchstabe des Alphabets mit allen Kontakten, deren Name damit beginnt. */
 export interface ContactGroup {
-    /** Uppercase first letter shared by all contacts in this group. */
+    /** Großer Anfangsbuchstabe, den alle Kontakte dieser Gruppe teilen. */
     letter: string;
-    /** Contacts of this group, already sorted by name. */
+    /** Kontakte dieser Gruppe, bereits nach Namen sortiert. */
     contacts: Contact[];
 }
