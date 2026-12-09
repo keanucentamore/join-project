@@ -3,7 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { Header } from './layout/header/header';
 import { Sidebar } from './layout/sidebar/sidebar';
 
-/** Root component that shows the sidebar, the header and the current route. */
+/** Hauptkomponente, die Sidebar, Header und die aktuelle Seite zeigt. */
 @Component({
     imports: [Header, RouterOutlet, Sidebar],
     selector: 'app-root',

@@ -1,4 +1,4 @@
-/** Holds the URL and the public key of the Supabase project. */
+/** Enthält die URL und den öffentlichen Schlüssel des Supabase-Projekts. */
 export const environment = {
     supabaseUrl: '',
     supabaseKey: '',

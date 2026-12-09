@@ -2,18 +2,18 @@ import { Service, inject, signal } from '@angular/core';
 import { Contact } from '../../interfaces/contact';
 import { SupabaseService } from './supabase.service';
 
-/** Reads and writes contacts in Supabase. */
+/** Liest und speichert Kontakte in Supabase. */
 @Service()
 export class ContactService {
     private supabaseService = inject(SupabaseService);
 
-    /** All contacts that the app currently shows. */
+    /** Alle Kontakte, die die App gerade zeigt. */
     contacts = signal<Contact[]>([]);
 
-    /** Tells whether a request is running or the last request has failed. */
+    /** Zeigt an, ob gerade eine Anfrage läuft oder die letzte Anfrage fehlgeschlagen ist. */
     status = signal<'idle' | 'loading' | 'error'>('idle');
 
-    /** Avatar colors from the Figma design that new contacts get in turn. */
+    /** Avatar-Farben aus dem Figma, die neue Kontakte der Reihe nach bekommen. */
     private avatarColors = [
         '#ff7a00',
         '#ff5eb3',
@@ -32,12 +32,12 @@ export class ContactService {
         '#ffbb2b',
     ];
 
-    /** Loads the contacts as soon as the service is created. */
+    /** Lädt die Kontakte, sobald der Service erstellt wird. */
     constructor() {
         this.loadContacts();
     }
 
-    /** Loads all contacts from Supabase and stores them in the contacts signal. */
+    /** Lädt alle Kontakte aus Supabase und speichert sie im contacts-Signal. */
     async loadContacts() {
         this.status.set('loading');
         const { data, error } = await this.supabaseService.client.from('contacts').select('*');
@@ -49,7 +49,7 @@ export class ContactService {
         this.status.set('idle');
     }
 
-    /** Saves a new contact in Supabase and reloads the contacts. */
+    /** Speichert einen neuen Kontakt in Supabase und lädt die Kontakte neu. */
     async addContact(name: string, email: string, phone: string) {
         this.status.set('loading');
         const { error } = await this.supabaseService.client
@@ -62,7 +62,7 @@ export class ContactService {
         await this.loadContacts();
     }
 
-    /** Saves the changed data of a contact in Supabase and reloads the contacts. */
+    /** Speichert die geänderten Daten eines Kontakts in Supabase und lädt die Kontakte neu. */
     async updateContact(id: number, name: string, email: string, phone: string) {
         this.status.set('loading');
         const { error } = await this.supabaseService.client
@@ -76,7 +76,7 @@ export class ContactService {
         await this.loadContacts();
     }
 
-    /** Deletes a contact in Supabase and reloads the contacts. */
+    /** Löscht einen Kontakt in Supabase und lädt die Kontakte neu. */
     async deleteContact(id: number) {
         this.status.set('loading');
         const { error } = await this.supabaseService.client.from('contacts').delete().eq('id', id);
@@ -87,7 +87,7 @@ export class ContactService {
         await this.loadContacts();
     }
 
-    /** Returns the uppercase first letters of the first and last name, e.g. "AM". */
+    /** Gibt die großen Anfangsbuchstaben von Vor- und Nachname zurück, z. B. „AM“. */
     getInitials(name: string): string {
         const nameParts = name.trim().split(' ');
         const firstInitial = nameParts[0].charAt(0);
@@ -95,7 +95,7 @@ export class ContactService {
         return (firstInitial + lastInitial).toUpperCase();
     }
 
-    /** Returns the avatar color for the next new contact. */
+    /** Gibt die Avatar-Farbe für den nächsten neuen Kontakt zurück. */
     private getNextColor() {
         const index = this.contacts().length % this.avatarColors.length;
         return this.avatarColors[index];

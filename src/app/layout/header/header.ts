@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 
-/** Header that every page shows above its content. */
+/** Header, den jede Seite über ihrem Inhalt zeigt. */
 @Component({
     imports: [],
     selector: 'app-header',

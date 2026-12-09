@@ -2,9 +2,9 @@ import { Service } from '@angular/core';
 import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../environments/environment';
 
-/** Creates the Supabase client once and shares it with the whole app. */
+/** Erstellt den Supabase-Client einmal und stellt ihn der ganzen App bereit. */
 @Service()
 export class SupabaseService {
-    /** Client that sends requests to the Supabase project. */
+    /** Client, der die Anfragen an das Supabase-Projekt schickt. */
     client = createClient(environment.supabaseUrl, environment.supabaseKey);
 }
