@@ -55,6 +55,20 @@ export class TaskService {
         await this.loadTasks();
     }
 
+    /** Saves the changed data of a task in Supabase and reloads the tasks. */
+    async updateTask(task: Task) {
+        this.status.set('loading');
+        const { error } = await this.supabaseService.client
+            .from('tasks')
+            .update(this.toRow(task))
+            .eq('id', task.id);
+        if (error) {
+            this.status.set('error');
+            return;
+        }
+        await this.loadTasks();
+    }
+
     /** Turns a task into a row for the tasks table, without the id. */
     private toRow(task: Task) {
         return {
