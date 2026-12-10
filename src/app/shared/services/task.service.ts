@@ -69,6 +69,17 @@ export class TaskService {
         await this.loadTasks();
     }
 
+    /** Deletes a task in Supabase and reloads the tasks. */
+    async deleteTask(id: number) {
+        this.status.set('loading');
+        const { error } = await this.supabaseService.client.from('tasks').delete().eq('id', id);
+        if (error) {
+            this.status.set('error');
+            return;
+        }
+        await this.loadTasks();
+    }
+
     /** Turns a task into a row for the tasks table, without the id. */
     private toRow(task: Task) {
         return {
