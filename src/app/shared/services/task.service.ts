@@ -44,6 +44,31 @@ export class TaskService {
         this.status.set('idle');
     }
 
+    /** Saves a new task in Supabase, which assigns its id, and reloads the tasks. */
+    async addTask(task: Task) {
+        this.status.set('loading');
+        const { error } = await this.supabaseService.client.from('tasks').insert(this.toRow(task));
+        if (error) {
+            this.status.set('error');
+            return;
+        }
+        await this.loadTasks();
+    }
+
+    /** Turns a task into a row for the tasks table, without the id. */
+    private toRow(task: Task) {
+        return {
+            title: task.title,
+            description: task.description,
+            due_date: task.dueDate,
+            priority: task.priority,
+            category: task.category,
+            status: task.status,
+            assigned_to: task.assignedTo,
+            subtasks: task.subtasks,
+        };
+    }
+
     /** Turns a row of the tasks table into a task with camelCase names. */
     private toTask(row: TaskRow): Task {
         return {
