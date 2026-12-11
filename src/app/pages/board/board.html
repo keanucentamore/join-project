@@ -47,5 +47,9 @@
 </section>
 
 @if (selectedTask(); as task) {
-    <app-task-detail [task]="task" (closed)="closeTask()" />
+    <app-task-detail [task]="task" (closed)="closeTask()" (deleted)="deleteSelectedTask()" />
+}
+
+@if (toastMessage()) {
+    <div class="board-toast" role="status">{{ toastMessage() }}</div>
 }
