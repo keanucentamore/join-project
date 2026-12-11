@@ -74,6 +74,118 @@
     overflow-wrap: anywhere;
 }
 
+/* ---------- Text und Zeilen ---------- */
+
+.task-detail-description {
+    font-size: v.$font-size-t6;
+    overflow-wrap: anywhere;
+}
+
+.task-detail-row {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    font-size: v.$font-size-t6;
+}
+
+.task-detail-label {
+    color: v.$color-primary;
+    font-size: v.$font-size-t6;
+}
+
+.task-detail-priority {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.task-detail-priority > img {
+    width: 17px;
+}
+
+/* ---------- Assigned To und Subtasks ---------- */
+
+.task-detail-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.task-detail-contact {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 7px 16px;
+}
+
+.task-detail-avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 2px solid v.$color-white;
+    border-radius: 50%;
+    color: v.$color-white;
+}
+
+.task-detail-contact-name {
+    font-size: v.$font-size-t6;
+    overflow-wrap: anywhere;
+}
+
+.task-detail-empty {
+    padding: 0 16px;
+    color: v.$color-icon;
+}
+
+.task-detail-subtask {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 6px 16px;
+    overflow-wrap: anywhere;
+}
+
+.task-detail-subtask > img {
+    flex-shrink: 0;
+    width: 24px;
+}
+
+/* ---------- Delete und Edit ---------- */
+
+.task-detail-actions {
+    display: flex;
+    align-items: center;
+    align-self: flex-end;
+    gap: 8px;
+}
+
+.task-detail-action {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: unset;
+    background-color: transparent;
+    color: v.$color-primary;
+    font-family: inherit;
+    font-size: v.$font-size-body;
+    transition: color 100ms;
+}
+
+.task-detail-action:hover {
+    color: v.$color-accent;
+}
+
+// Senkrechter Strich zwischen Delete und Edit
+.task-detail-divider {
+    width: 1px;
+    height: 24px;
+    background-color: v.$color-border;
+}
+
 /* ---------- Animation ---------- */
 
 /* schiebt das Overlay beim Öffnen von rechts herein */
