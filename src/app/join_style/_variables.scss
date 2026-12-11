@@ -45,6 +45,25 @@ $color-menu-text: #e7e7e7;
 // Hilfe-Icon im Header
 $color-icon: #686868;
 
+// Board: Spaltentitel (Figma „menu color“)
+$color-column-title: #42526e;
+
+// Board: Hintergrund der Box „No tasks …“ in leeren Spalten
+$color-no-tasks-background: #e7e7e7;
+
+// Board: Kategorie-Label auf Karten und in der Detailansicht
+$color-category-user-story: #0038ff;
+$color-category-technical-task: #1fd7c1;
+
+// Priorität: Farbe der Icons und Buttons
+$color-priority-urgent: #ff3d00;
+$color-priority-medium: #ffa800;
+$color-priority-low: #7ae229;
+
+// Fortschrittsbalken der Subtasks: Füllung und Hintergrund
+$color-progress: #4589ff;
+$color-progress-track: #f4f4f4;
+
 /* ---------- Maße ---------- */
 
 // Breite der Sidebar am Desktop
@@ -98,3 +117,9 @@ $shadow-card: 0 0 14px 3px rgba(0, 0, 0, 0.14);
 
 // Figma „Drop Shadow“: Overlay zum Verschieben einer Task am Handy
 $shadow-soft: 0 0 5px 3px rgba(0, 0, 0, 0.04);
+
+// Figma: Task-Karten auf dem Board
+$shadow-task-card: 0 0 5px rgba(0, 0, 0, 0.08);
+
+// Figma: Box „No tasks …“ in leeren Spalten
+$shadow-no-tasks: 0 0 2px rgba(0, 0, 0, 0.16);
