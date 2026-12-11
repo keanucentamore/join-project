@@ -1,0 +1,133 @@
+@use '../../join_style/variables' as v;
+
+/* ---------- Seite ---------- */
+
+.board {
+    padding: 80px 64px 32px;
+}
+
+/* ---------- Kopfzeile ---------- */
+
+.board-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 48px;
+}
+
+.board-title {
+    font-size: v.$font-size-t1;
+    font-weight: 700;
+}
+
+.board-actions {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.board-search {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 312px;
+    padding: 8px 16px;
+    border: 1px solid v.$color-icon;
+    border-radius: 10px;
+    background-color: v.$color-white;
+    cursor: text;
+}
+
+.board-search-input {
+    flex: 1;
+    min-width: 0;
+    border: unset;
+    outline: none;
+    background-color: transparent;
+    font-family: inherit;
+    font-size: v.$font-size-t6;
+}
+
+// Senkrechter Strich zwischen Eingabefeld und Lupe
+.board-search-divider {
+    width: 1px;
+    height: 31px;
+    background-color: v.$color-border;
+}
+
+.board-add-button {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 16px;
+    border: unset;
+    border-radius: 10px;
+    background-color: v.$color-primary;
+    color: v.$color-white;
+    font-family: inherit;
+    font-size: v.$font-size-t6;
+    font-weight: 700;
+    transition: background-color 100ms;
+}
+
+.board-add-button:hover {
+    background-color: v.$color-accent;
+}
+
+/* ---------- Spalten ---------- */
+
+.board-columns {
+    display: flex;
+    align-items: flex-start;
+    gap: 26px;
+}
+
+.board-column {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.board-column-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.board-column-title {
+    color: v.$color-column-title;
+    font-size: v.$font-size-t6;
+    font-weight: 700;
+}
+
+.board-column-add {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 2px solid v.$color-primary;
+    border-radius: 8px;
+    background-color: transparent;
+    transition: border-color 100ms;
+}
+
+.board-column-add:hover {
+    border-color: v.$color-accent;
+}
+
+.board-column-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    border: 1px dashed v.$color-icon;
+    border-radius: 10px;
+    background-color: v.$color-no-tasks-background;
+    box-shadow: v.$shadow-no-tasks;
+    color: v.$color-icon;
+}
