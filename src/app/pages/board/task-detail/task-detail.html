@@ -1,0 +1,21 @@
+<div class="task-detail-backdrop" (click)="closed.emit()">
+    <article class="task-detail" (click)="$event.stopPropagation()">
+        <div class="task-detail-head">
+            <span
+                class="task-detail-category"
+                [class.task-detail-category-technical]="task().category == 'technical-task'"
+            >
+                {{ categoryLabel() }}
+            </span>
+            <button
+                class="task-detail-close"
+                type="button"
+                aria-label="Close"
+                (click)="closed.emit()"
+            >
+                <img src="assets/icons/close.svg" alt="" />
+            </button>
+        </div>
+        <h2 class="task-detail-title">{{ task().title }}</h2>
+    </article>
+</div>
