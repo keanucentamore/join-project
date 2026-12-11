@@ -145,7 +145,18 @@
     align-items: center;
     gap: 16px;
     padding: 6px 16px;
+    border: unset;
+    border-radius: 10px;
+    background-color: transparent;
+    font-family: inherit;
+    font-size: v.$font-size-body;
+    text-align: left;
     overflow-wrap: anywhere;
+    transition: background-color 100ms;
+}
+
+.task-detail-subtask:hover {
+    background-color: v.$color-hover-background;
 }
 
 .task-detail-subtask > img {

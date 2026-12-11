@@ -54,17 +54,22 @@
             <div class="task-detail-section">
                 <span class="task-detail-label">Subtasks</span>
                 @for (subtask of task().subtasks; track $index) {
-                    <div class="task-detail-subtask">
+                    <button
+                        class="task-detail-subtask"
+                        type="button"
+                        [attr.aria-pressed]="subtask.done"
+                        (click)="toggleSubtask($index)"
+                    >
                         <img
                             [src]="
                                 subtask.done
                                     ? 'assets/icons/checkbox-checked.svg'
                                     : 'assets/icons/checkbox.svg'
                             "
-                            [alt]="subtask.done ? 'Done' : 'Open'"
+                            alt=""
                         />
                         <span>{{ subtask.title }}</span>
-                    </div>
+                    </button>
                 }
             </div>
         }
