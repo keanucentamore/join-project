@@ -2,6 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input, output } from '@angular/core';
 import { Task } from '../../../interfaces/task';
 import { ContactService } from '../../../shared/services/contact.service';
+import { TaskService } from '../../../shared/services/task.service';
 import { findContacts } from '../../../shared/utils/find-contacts';
 import {
     getCategoryLabel,
@@ -17,6 +18,8 @@ import {
     templateUrl: './task-detail.html',
 })
 export class TaskDetail {
+    private taskService = inject(TaskService);
+
     /** The task whose details are shown. */
     task = input.required<Task>();
 
@@ -39,4 +42,13 @@ export class TaskDetail {
     assignedContacts = computed(() =>
         findContacts(this.contactService.contacts(), this.task().assignedTo),
     );
+
+    /** Checks or unchecks the subtask at the given position and saves the task. */
+    toggleSubtask(index: number) {
+        const task = this.task();
+        const subtasks = task.subtasks.map((subtask, position) =>
+            position == index ? { ...subtask, done: !subtask.done } : subtask,
+        );
+        this.taskService.updateTask({ ...task, subtasks: subtasks });
+    }
 }
