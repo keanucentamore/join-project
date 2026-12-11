@@ -54,6 +54,56 @@
     -webkit-box-orient: vertical;
 }
 
+/* ---------- Fortschritt ---------- */
+
+.task-card-progress {
+    display: flex;
+    position: relative;
+    align-items: center;
+    gap: 12px;
+}
+
+.task-card-progress-bar {
+    flex: 1;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: v.$color-progress-track;
+}
+
+.task-card-progress-fill {
+    height: 100%;
+    border-radius: 16px;
+    background-color: v.$color-progress;
+    transition: width 125ms;
+}
+
+.task-card-progress-text {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+// Hinweis beim Hover: zeigt „x of y subtasks done“ aus dem data-tooltip-Attribut
+.task-card-progress::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background-color: v.$color-primary;
+    color: v.$color-white;
+    font-size: v.$font-size-hint;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 100ms;
+}
+
+.task-card-progress:hover::after {
+    opacity: 1;
+}
+
 /* ---------- Fußzeile ---------- */
 
 .task-card-footer {

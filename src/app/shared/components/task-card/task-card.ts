@@ -28,4 +28,13 @@ export class TaskCard {
 
     /** Path of the icon that shows the priority of the task. */
     priorityIcon = computed(() => getPriorityIcon(this.task().priority));
+
+    /** Number of finished subtasks of the task. */
+    doneSubtasks = computed(() => this.task().subtasks.filter((subtask) => subtask.done).length);
+
+    /** Width of the filled part of the progress bar in percent. */
+    progressPercent = computed(() => {
+        const total = this.task().subtasks.length;
+        return total == 0 ? 0 : (this.doneSubtasks() / total) * 100;
+    });
 }
