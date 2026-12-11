@@ -9,6 +9,21 @@
         <h3 class="task-card-title">{{ task().title }}</h3>
         <p class="task-card-description">{{ task().description }}</p>
     </div>
+    @if (task().subtasks.length > 0) {
+        <div
+            class="task-card-progress"
+            [attr.data-tooltip]="
+                doneSubtasks() + ' of ' + task().subtasks.length + ' subtasks done'
+            "
+        >
+            <div class="task-card-progress-bar">
+                <div class="task-card-progress-fill" [style.width.%]="progressPercent()"></div>
+            </div>
+            <span class="task-card-progress-text">
+                {{ doneSubtasks() }}/{{ task().subtasks.length }} Subtasks
+            </span>
+        </div>
+    }
     <div class="task-card-footer">
         <div class="task-card-contacts">
             @for (contact of assignedContacts(); track contact.id) {
