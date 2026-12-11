@@ -1,6 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Task, TaskStatus } from '../../interfaces/task';
-import { MOCK_TASKS } from './mock-tasks';
+import { TaskService } from '../../shared/services/task.service';
 import { TaskCard } from '../../shared/components/task-card/task-card';
 
 /** Kanban board that shows all tasks in four columns. */
@@ -19,8 +19,10 @@ export class Board {
         { status: 'done', title: 'Done' },
     ];
 
-    /** All tasks on the board, mock data until the task service is ready. */
-    tasks = signal<Task[]>(MOCK_TASKS);
+    private taskService = inject(TaskService);
+
+    /** All tasks loaded from Supabase by the task service. */
+    tasks = this.taskService.tasks;
 
     /** Returns the tasks that belong in the column with the given status. */
     getTasksByStatus(status: TaskStatus): Task[] {
