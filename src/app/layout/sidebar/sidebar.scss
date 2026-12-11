@@ -78,11 +78,13 @@
 /* ---------- Responsive ---------- */
 
 @media (max-width: v.$breakpoint-mobile) {
-    // Am Handy: Menüleiste fest am unteren Rand über die ganze Breite
+    // Am Handy: Menüleiste fest am unteren Rand über die ganze Breite;
+    // z-index hält sie über dem Seiteninhalt, aber unter Overlays (100) und Toasts (200)
     .sidebar {
         position: fixed;
         bottom: 0;
         left: 0;
+        z-index: 50;
         flex-direction: row;
         align-items: center;
         width: 100%;

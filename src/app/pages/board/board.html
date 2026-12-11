@@ -7,8 +7,8 @@
                 <span class="board-search-divider"></span>
                 <img src="assets/icons/search.svg" alt="" />
             </label>
-            <button class="board-add-button" type="button">
-                Add task
+            <button class="board-add-button" type="button" aria-label="Add task">
+                <span class="board-add-text">Add task</span>
                 <img src="assets/icons/add-white.svg" alt="" />
             </button>
         </div>
@@ -47,5 +47,9 @@
 </section>
 
 @if (selectedTask(); as task) {
-    <app-task-detail [task]="task" (closed)="closeTask()" />
+    <app-task-detail [task]="task" (closed)="closeTask()" (deleted)="deleteSelectedTask()" />
+}
+
+@if (toastMessage()) {
+    <div class="board-toast" role="status">{{ toastMessage() }}</div>
 }
