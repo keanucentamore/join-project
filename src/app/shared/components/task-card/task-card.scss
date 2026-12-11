@@ -1,0 +1,55 @@
+@use '../../../join_style/variables' as v;
+
+/* ---------- Karte ---------- */
+
+.task-card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 16px;
+    border-radius: 24px;
+    background-color: v.$color-white;
+    box-shadow: v.$shadow-task-card;
+    cursor: pointer;
+}
+
+/* ---------- Kategorie ---------- */
+
+.task-card-category {
+    align-self: flex-start;
+    padding: 4px 16px;
+    border-radius: 8px;
+    background-color: v.$color-category-user-story;
+    color: v.$color-white;
+}
+
+.task-card-category-technical {
+    background-color: v.$color-category-technical-task;
+}
+
+/* ---------- Titel und Beschreibung ---------- */
+
+.task-card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.task-card-title {
+    color: v.$color-primary;
+    font-size: v.$font-size-body;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+// Zeigt höchstens zwei Zeilen und endet dann mit „…“
+.task-card-description {
+    display: -webkit-box;
+    overflow: hidden;
+    color: v.$color-icon;
+    overflow-wrap: anywhere;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
