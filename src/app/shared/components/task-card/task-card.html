@@ -9,4 +9,18 @@
         <h3 class="task-card-title">{{ task().title }}</h3>
         <p class="task-card-description">{{ task().description }}</p>
     </div>
+    <div class="task-card-footer">
+        <div class="task-card-contacts">
+            @for (contact of assignedContacts(); track contact.id) {
+                <span class="task-card-avatar" [style.background-color]="contact.color">
+                    {{ contactService.getInitials(contact.name) }}
+                </span>
+            }
+        </div>
+        <img
+            class="task-card-priority"
+            [src]="getPriorityIcon()"
+            [alt]="'Priority ' + task().priority"
+        />
+    </div>
 </article>

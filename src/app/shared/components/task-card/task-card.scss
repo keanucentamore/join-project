@@ -53,3 +53,35 @@
     line-clamp: 2;
     -webkit-box-orient: vertical;
 }
+
+/* ---------- Fußzeile ---------- */
+
+.task-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.task-card-contacts {
+    display: flex;
+}
+
+// Die Kreise überlappen sich um 8px, der weiße Rand trennt sie optisch
+.task-card-avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-right: -8px;
+    border: 1px solid v.$color-white;
+    border-radius: 50%;
+    color: v.$color-white;
+    font-size: v.$font-size-hint;
+}
+
+.task-card-priority {
+    flex-shrink: 0;
+    width: 17px;
+}
