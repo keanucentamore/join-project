@@ -162,3 +162,91 @@
         transform: translate(-50%, 100%);
     }
 }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-mobile) {
+    .board {
+        padding: 32px v.$content-padding-mobile;
+    }
+
+    // Raster: „Board“ und Plus-Button in Zeile 1, Suchfeld über die volle Breite in Zeile 2
+    .board-head {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 24px 16px;
+        margin-bottom: 24px;
+    }
+
+    .board-title {
+        font-size: v.$font-size-t2;
+    }
+
+    // Suchfeld und Button werden direkt Teil des Rasters
+    .board-actions {
+        display: contents;
+    }
+
+    .board-search {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        width: auto;
+    }
+
+    .board-add-button {
+        grid-row: 1;
+        grid-column: 2;
+        padding: 8px;
+    }
+
+    .board-add-text {
+        display: none;
+    }
+
+    // Spalten untereinander
+    .board-columns {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+    }
+
+    .board-column {
+        flex: none;
+    }
+
+    .board-column-title {
+        font-size: v.$font-size-t5;
+    }
+
+    .board-column-add {
+        width: 32px;
+        height: 32px;
+    }
+
+    // Karten einer Spalte nebeneinander, seitlich wischbar; der Innenabstand hält den Schatten sichtbar
+    .board-column-tasks {
+        flex-direction: row;
+        margin: -4px;
+        padding: 4px 4px 8px;
+        overflow-x: auto;
+    }
+
+    .board-column-tasks > app-task-card {
+        flex: 0 0 252px;
+    }
+
+    .board-column-empty {
+        flex: 1;
+    }
+
+    // Toast über der Menüleiste und höchstens bildschirmbreit
+    .board-toast {
+        bottom: calc(#{v.$mobile-menu-height} + 16px);
+        width: max-content;
+        max-width: calc(100% - #{2 * v.$content-padding-mobile});
+        padding: 16px 24px;
+        font-size: v.$font-size-body;
+        text-align: center;
+    }
+}
