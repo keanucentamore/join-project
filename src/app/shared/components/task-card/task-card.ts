@@ -1,7 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { Contact } from '../../../interfaces/contact';
 import { Task } from '../../../interfaces/task';
 import { ContactService } from '../../services/contact.service';
+import { findContacts } from '../../utils/find-contacts';
 import { getCategoryLabel, getPriorityIcon } from '../../utils/task-labels';
 
 /** Small card that shows the most important facts of one task on the board. */
@@ -19,12 +19,9 @@ export class TaskCard {
     contactService = inject(ContactService);
 
     /** Contacts the task is assigned to, in the order they were assigned. */
-    assignedContacts = computed(() => {
-        const contacts = this.contactService.contacts();
-        return this.task()
-            .assignedTo.map((id) => contacts.find((contact) => contact.id == id))
-            .filter((contact): contact is Contact => contact != undefined);
-    });
+    assignedContacts = computed(() =>
+        findContacts(this.contactService.contacts(), this.task().assignedTo),
+    );
 
     /** Readable label of the task category. */
     categoryLabel = computed(() => getCategoryLabel(this.task().category));
