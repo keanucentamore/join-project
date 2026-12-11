@@ -3,7 +3,7 @@
         class="task-card-category"
         [class.task-card-category-technical]="task().category == 'technical-task'"
     >
-        {{ getCategoryLabel() }}
+        {{ categoryLabel() }}
     </span>
     <div class="task-card-text">
         <h3 class="task-card-title">{{ task().title }}</h3>
@@ -19,7 +19,7 @@
         </div>
         <img
             class="task-card-priority"
-            [src]="getPriorityIcon()"
+            [src]="priorityIcon()"
             [alt]="'Priority ' + task().priority"
         />
     </div>

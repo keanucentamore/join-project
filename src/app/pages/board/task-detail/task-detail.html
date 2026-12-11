@@ -1,0 +1,84 @@
+<div class="task-detail-backdrop" (click)="closed.emit()">
+    <article class="task-detail" (click)="$event.stopPropagation()">
+        <div class="task-detail-head">
+            <span
+                class="task-detail-category"
+                [class.task-detail-category-technical]="task().category == 'technical-task'"
+            >
+                {{ categoryLabel() }}
+            </span>
+            <button
+                class="task-detail-close"
+                type="button"
+                aria-label="Close"
+                (click)="closed.emit()"
+            >
+                <img src="assets/icons/close.svg" alt="" />
+            </button>
+        </div>
+
+        <h2 class="task-detail-title">{{ task().title }}</h2>
+
+        @if (task().description) {
+            <p class="task-detail-description">{{ task().description }}</p>
+        }
+
+        <div class="task-detail-row">
+            <span class="task-detail-label">Due date:</span>
+            <span>{{ task().dueDate | date: 'dd/MM/yyyy' }}</span>
+        </div>
+
+        <div class="task-detail-row">
+            <span class="task-detail-label">Priority:</span>
+            <span class="task-detail-priority">
+                {{ priorityLabel() }}
+                <img [src]="priorityIcon()" alt="" />
+            </span>
+        </div>
+
+        <div class="task-detail-section">
+            <span class="task-detail-label">Assigned To:</span>
+            @for (contact of assignedContacts(); track contact.id) {
+                <div class="task-detail-contact">
+                    <span class="task-detail-avatar" [style.background-color]="contact.color">
+                        {{ contactService.getInitials(contact.name) }}
+                    </span>
+                    <span class="task-detail-contact-name">{{ contact.name }}</span>
+                </div>
+            } @empty {
+                <span class="task-detail-empty">No one assigned yet</span>
+            }
+        </div>
+
+        @if (task().subtasks.length > 0) {
+            <div class="task-detail-section">
+                <span class="task-detail-label">Subtasks</span>
+                @for (subtask of task().subtasks; track $index) {
+                    <div class="task-detail-subtask">
+                        <img
+                            [src]="
+                                subtask.done
+                                    ? 'assets/icons/checkbox-checked.svg'
+                                    : 'assets/icons/checkbox.svg'
+                            "
+                            [alt]="subtask.done ? 'Done' : 'Open'"
+                        />
+                        <span>{{ subtask.title }}</span>
+                    </div>
+                }
+            </div>
+        }
+
+        <div class="task-detail-actions">
+            <button class="task-detail-action" type="button">
+                <img src="assets/icons/delete.svg" alt="" />
+                Delete
+            </button>
+            <span class="task-detail-divider"></span>
+            <button class="task-detail-action" type="button">
+                <img src="assets/icons/edit.svg" alt="" />
+                Edit
+            </button>
+        </div>
+    </article>
+</div>

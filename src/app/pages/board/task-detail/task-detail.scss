@@ -1,0 +1,197 @@
+@use '../../../join_style/variables' as v;
+
+/* ---------- Hintergrund ---------- */
+
+.task-detail-backdrop {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background-color: v.$color-backdrop;
+}
+
+/* ---------- Overlay ---------- */
+
+.task-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 525px;
+    max-width: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 48px 40px;
+    border-radius: 30px;
+    background-color: v.$color-white;
+    box-shadow: v.$shadow-overlay;
+    cursor: default;
+    animation: task-detail-in 100ms ease-out;
+}
+
+/* ---------- Kopf ---------- */
+
+.task-detail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.task-detail-category {
+    padding: 4px 24px;
+    border-radius: 8px;
+    background-color: v.$color-category-user-story;
+    color: v.$color-white;
+    font-size: v.$font-size-t6;
+}
+
+.task-detail-category-technical {
+    background-color: v.$color-category-technical-task;
+}
+
+.task-detail-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: unset;
+    border-radius: 50%;
+    background-color: transparent;
+    transition: background-color 100ms;
+}
+
+.task-detail-close:hover {
+    background-color: v.$color-hover-background;
+}
+
+.task-detail-title {
+    font-size: v.$font-size-t1;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Text und Zeilen ---------- */
+
+.task-detail-description {
+    font-size: v.$font-size-t6;
+    overflow-wrap: anywhere;
+}
+
+.task-detail-row {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    font-size: v.$font-size-t6;
+}
+
+.task-detail-label {
+    color: v.$color-primary;
+    font-size: v.$font-size-t6;
+}
+
+.task-detail-priority {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.task-detail-priority > img {
+    width: 17px;
+}
+
+/* ---------- Assigned To und Subtasks ---------- */
+
+.task-detail-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.task-detail-contact {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 7px 16px;
+}
+
+.task-detail-avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 2px solid v.$color-white;
+    border-radius: 50%;
+    color: v.$color-white;
+}
+
+.task-detail-contact-name {
+    font-size: v.$font-size-t6;
+    overflow-wrap: anywhere;
+}
+
+.task-detail-empty {
+    padding: 0 16px;
+    color: v.$color-icon;
+}
+
+.task-detail-subtask {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 6px 16px;
+    overflow-wrap: anywhere;
+}
+
+.task-detail-subtask > img {
+    flex-shrink: 0;
+    width: 24px;
+}
+
+/* ---------- Delete und Edit ---------- */
+
+.task-detail-actions {
+    display: flex;
+    align-items: center;
+    align-self: flex-end;
+    gap: 8px;
+}
+
+.task-detail-action {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: unset;
+    background-color: transparent;
+    color: v.$color-primary;
+    font-family: inherit;
+    font-size: v.$font-size-body;
+    transition: color 100ms;
+}
+
+.task-detail-action:hover {
+    color: v.$color-accent;
+}
+
+// Senkrechter Strich zwischen Delete und Edit
+.task-detail-divider {
+    width: 1px;
+    height: 24px;
+    background-color: v.$color-border;
+}
+
+/* ---------- Animation ---------- */
+
+/* schiebt das Overlay beim Öffnen von rechts herein */
+@keyframes task-detail-in {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
