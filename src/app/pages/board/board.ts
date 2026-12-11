@@ -1,10 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { Task, TaskStatus } from '../../interfaces/task';
 import { MOCK_TASKS } from './mock-tasks';
+import { TaskCard } from '../../shared/components/task-card/task-card';
 
 /** Kanban board that shows all tasks in four columns. */
 @Component({
-    imports: [],
+    imports: [TaskCard],
     selector: 'app-board',
     styleUrl: './board.scss',
     templateUrl: './board.html',

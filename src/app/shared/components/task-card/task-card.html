@@ -1,0 +1,12 @@
+<article class="task-card">
+    <span
+        class="task-card-category"
+        [class.task-card-category-technical]="task().category == 'technical-task'"
+    >
+        {{ getCategoryLabel() }}
+    </span>
+    <div class="task-card-text">
+        <h3 class="task-card-title">{{ task().title }}</h3>
+        <p class="task-card-description">{{ task().description }}</p>
+    </div>
+</article>

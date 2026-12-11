@@ -29,11 +29,13 @@
                         </button>
                     }
                 </div>
-                @for (task of getTasksByStatus(column.status); track task.id) {
-                    <div>{{ task.title }}</div>
-                } @empty {
-                    <div class="board-column-empty">No tasks {{ column.title }}</div>
-                }
+                <div class="board-column-tasks">
+                    @for (task of getTasksByStatus(column.status); track task.id) {
+                        <app-task-card [task]="task" />
+                    } @empty {
+                        <div class="board-column-empty">No tasks {{ column.title }}</div>
+                    }
+                </div>
             </div>
         }
     </div>

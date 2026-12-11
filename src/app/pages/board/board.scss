@@ -97,6 +97,12 @@
     justify-content: space-between;
 }
 
+.board-column-tasks {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
 .board-column-title {
     color: v.$color-column-title;
     font-size: v.$font-size-t6;
