@@ -17,5 +17,10 @@
                 </span>
             }
         </div>
+        <img
+            class="task-card-priority"
+            [src]="getPriorityIcon()"
+            [alt]="'Priority ' + task().priority"
+        />
     </div>
 </article>

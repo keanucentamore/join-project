@@ -29,4 +29,9 @@ export class TaskCard {
     getCategoryLabel(): string {
         return this.task().category == 'user-story' ? 'User Story' : 'Technical Task';
     }
+
+    /** Returns the path of the icon that shows the priority of the task. */
+    getPriorityIcon(): string {
+        return `assets/icons/priority-${this.task().priority}.svg`;
+    }
 }

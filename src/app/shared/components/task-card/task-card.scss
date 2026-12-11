@@ -80,3 +80,8 @@
     color: v.$color-white;
     font-size: v.$font-size-hint;
 }
+
+.task-card-priority {
+    flex-shrink: 0;
+    width: 17px;
+}
