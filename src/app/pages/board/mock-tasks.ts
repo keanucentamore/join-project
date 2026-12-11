@@ -1,0 +1,66 @@
+import { Task } from '../../interfaces/task';
+
+/** Example tasks from the Figma design, used until the task service is ready. */
+export const MOCK_TASKS: Task[] = [
+    {
+        id: 7,
+        title: 'Kochwelt Page & Recipe Recommender',
+        description: 'Build start page with recipe recommendation.',
+        dueDate: '2027-05-10',
+        priority: 'medium',
+        category: 'user-story',
+        status: 'in-progress',
+        assignedTo: [11, 16, 17],
+        subtasks: [
+            { title: 'Implement Recipe Recommendation', done: true },
+            { title: 'Start Page Layout', done: false },
+        ],
+    },
+    {
+        id: 9,
+        title: 'Contact Form & Imprint',
+        description: 'Create a contact form and imprint page.',
+        dueDate: '2027-05-20',
+        priority: 'urgent',
+        category: 'user-story',
+        status: 'in-progress',
+        assignedTo: [16, 17],
+        subtasks: [],
+    },
+    {
+        id: 10,
+        title: 'HTML Base Template Creation',
+        description: 'Create reusable HTML base templates for all pages.',
+        dueDate: '2027-06-01',
+        priority: 'low',
+        category: 'technical-task',
+        status: 'await-feedback',
+        assignedTo: [11, 16, 17],
+        subtasks: [],
+    },
+    {
+        id: 11,
+        title: 'Daily Kochwelt Recipe',
+        description: 'Implement daily recipe and portion calculator for the start page.',
+        dueDate: '2027-06-15',
+        priority: 'medium',
+        category: 'user-story',
+        status: 'await-feedback',
+        assignedTo: [11, 16, 17],
+        subtasks: [],
+    },
+    {
+        id: 8,
+        title: 'CSS Architecture Planning',
+        description: 'Define CSS naming conventions and structure for the whole project.',
+        dueDate: '2027-04-30',
+        priority: 'urgent',
+        category: 'technical-task',
+        status: 'done',
+        assignedTo: [11, 16, 17],
+        subtasks: [
+            { title: 'Establish CSS Methodology', done: true },
+            { title: 'Setup Base Styles', done: true },
+        ],
+    },
+];

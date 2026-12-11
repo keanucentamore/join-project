@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { TaskStatus } from '../../interfaces/task';
+import { Component, signal } from '@angular/core';
+import { Task, TaskStatus } from '../../interfaces/task';
+import { MOCK_TASKS } from './mock-tasks';
 
 /** Kanban board that shows all tasks in four columns. */
 @Component({
@@ -16,4 +17,12 @@ export class Board {
         { status: 'await-feedback', title: 'Await feedback' },
         { status: 'done', title: 'Done' },
     ];
+
+    /** All tasks on the board, mock data until the task service is ready. */
+    tasks = signal<Task[]>(MOCK_TASKS);
+
+    /** Returns the tasks that belong in the column with the given status. */
+    getTasksByStatus(status: TaskStatus): Task[] {
+        return this.tasks().filter((task) => task.status == status);
+    }
 }
