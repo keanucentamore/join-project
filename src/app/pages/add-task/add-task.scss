@@ -6,3 +6,12 @@
 .add-task {
     padding: 124px v.$content-padding 0;
 }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-mobile) {
+    // Unten Platz für die feste Leiste mit den Buttons (80px) plus 16px Abstand
+    .add-task {
+        padding: 48px v.$content-padding-mobile 96px;
+    }
+}
