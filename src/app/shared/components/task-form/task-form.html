@@ -1,33 +1,55 @@
 <section class="task-form">
     <h1 class="task-form-title">Add Task</h1>
     <form class="task-form-fields" novalidate>
-        <label class="task-form-field">
-            <span class="task-form-label">Title<span class="task-form-required">*</span></span>
-            <input
-                class="task-form-input"
-                type="text"
-                name="title"
-                placeholder="Enter a title"
-                [(ngModel)]="formData.title"
-            />
-        </label>
-        <label class="task-form-field">
-            <span class="task-form-label">Description</span>
-            <textarea
-                class="task-form-input task-form-textarea"
-                name="description"
-                placeholder="Enter a Description"
-                [(ngModel)]="formData.description"
-            ></textarea>
-        </label>
-        <label class="task-form-field">
-            <span class="task-form-label">Due date<span class="task-form-required">*</span></span>
-            <input
-                class="task-form-input"
-                type="date"
-                name="dueDate"
-                [(ngModel)]="formData.dueDate"
-            />
-        </label>
+        <div class="task-form-column">
+            <label class="task-form-field">
+                <span class="task-form-label">Title<span class="task-form-required">*</span></span>
+                <input
+                    class="task-form-input"
+                    type="text"
+                    name="title"
+                    placeholder="Enter a title"
+                    [(ngModel)]="formData.title"
+                />
+            </label>
+            <label class="task-form-field">
+                <span class="task-form-label">Description</span>
+                <textarea
+                    class="task-form-input task-form-textarea"
+                    name="description"
+                    placeholder="Enter a Description"
+                    [(ngModel)]="formData.description"
+                ></textarea>
+            </label>
+            <label class="task-form-field">
+                <span class="task-form-label"
+                    >Due date<span class="task-form-required">*</span></span
+                >
+                <input
+                    class="task-form-input"
+                    type="date"
+                    name="dueDate"
+                    [(ngModel)]="formData.dueDate"
+                />
+            </label>
+        </div>
+        <div class="task-form-column">
+            <div class="task-form-field">
+                <span class="task-form-label">Priority</span>
+                <div class="task-form-priorities">
+                    @for (priority of priorities; track priority.value) {
+                        <button
+                            class="task-form-priority"
+                            type="button"
+                            [class.task-form-priority-active]="formData.priority == priority.value"
+                            (click)="setPriority(priority.value)"
+                        >
+                            {{ priority.label }}
+                            <img [src]="priority.icon" alt="" />
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
     </form>
 </section>
