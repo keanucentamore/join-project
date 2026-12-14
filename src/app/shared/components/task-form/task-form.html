@@ -68,7 +68,7 @@
                 </div>
                 <div class="task-form-field">
                     <span class="task-form-label">Assigned to</span>
-                    <div class="task-form-dropdown">
+                    <div class="task-form-dropdown" (click)="$event.stopPropagation()">
                         <button
                             class="task-form-input task-form-dropdown-toggle"
                             type="button"
@@ -119,7 +119,7 @@
                     <span class="task-form-label"
                         >Category<span class="task-form-required">*</span></span
                     >
-                    <div class="task-form-dropdown">
+                    <div class="task-form-dropdown" (click)="$event.stopPropagation()">
                         <button
                             class="task-form-input task-form-dropdown-toggle"
                             type="button"

@@ -7,6 +7,7 @@ import { findContacts } from '../../utils/find-contacts';
 
 /** Form for creating a task, used on the add-task page. */
 @Component({
+    host: { '(document:click)': 'closeDropdowns()' },
     imports: [FormsModule],
     selector: 'app-task-form',
     styleUrl: './task-form.scss',
@@ -50,8 +51,15 @@ export class TaskForm {
         this.formData.priority = priority;
     }
 
+    /** Closes both dropdowns, called on every click outside of them. */
+    closeDropdowns() {
+        this.isAssignedOpen.set(false);
+        this.isCategoryOpen.set(false);
+    }
+
     /** Opens the assigned-to dropdown, or closes it if it is already open. */
     toggleAssigned() {
+        this.isCategoryOpen.set(false);
         this.isAssignedOpen.update((isOpen) => !isOpen);
     }
 
@@ -78,6 +86,7 @@ export class TaskForm {
 
     /** Opens the category dropdown, or closes it if it is already open. */
     toggleCategory() {
+        this.isAssignedOpen.set(false);
         this.isCategoryOpen.update((isOpen) => !isOpen);
     }
 
