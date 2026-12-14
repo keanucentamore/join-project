@@ -2,8 +2,9 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Contact } from '../../../interfaces/contact';
 import { Subtask } from '../../../interfaces/subtask';
-import { TaskCategory, TaskPriority } from '../../../interfaces/task';
+import { Task, TaskCategory, TaskPriority } from '../../../interfaces/task';
 import { ContactService } from '../../services/contact.service';
+import { TaskService } from '../../services/task.service';
 import { findContacts } from '../../utils/find-contacts';
 import { TaskFormSubtasks } from './task-form-subtasks/task-form-subtasks';
 
@@ -32,6 +33,12 @@ export class TaskForm {
         { value: 'user-story', label: 'User Story' },
     ];
 
+    /** Saves the new task in Supabase. */
+    taskService = inject(TaskService);
+
+    /** True while the task is being saved, disables the create button. */
+    isSaving = signal(false);
+
     /** True while the assigned-to dropdown is open. */
     isAssignedOpen = signal(false);
 
@@ -48,6 +55,13 @@ export class TaskForm {
         category: '' as TaskCategory | '',
         subtasks: [] as Subtask[],
     };
+
+    /** Error message of each required field, empty while the field is valid. */
+    errors = signal({
+        title: '',
+        dueDate: '',
+        category: '',
+    });
 
     /** Selects the priority of the clicked button. */
     setPriority(priority: TaskPriority) {
@@ -97,6 +111,7 @@ export class TaskForm {
     selectCategory(category: TaskCategory) {
         this.formData.category = category;
         this.isCategoryOpen.set(false);
+        this.revalidate();
     }
 
     /** Returns the label of the selected category, or the placeholder if none is selected. */
@@ -105,5 +120,78 @@ export class TaskForm {
             (category) => category.value == this.formData.category,
         );
         return selected ? selected.label : 'Select task category';
+    }
+
+    /** Checks the form and saves the task, the create button is disabled meanwhile. */
+    async onSubmit() {
+        if (this.isSaving() || !this.validateAll()) {
+            return;
+        }
+        this.isSaving.set(true);
+        await this.taskService.addTask(this.buildTask());
+        this.isSaving.set(false);
+    }
+
+    /** Returns the form values as a task for the to-do column, the database assigns the id. */
+    private buildTask(): Task {
+        return {
+            id: 0,
+            title: this.formData.title.trim(),
+            description: this.formData.description.trim(),
+            dueDate: this.formData.dueDate,
+            priority: this.formData.priority,
+            category: this.formData.category as TaskCategory,
+            status: 'todo',
+            assignedTo: this.formData.assignedTo,
+            subtasks: this.formData.subtasks,
+        };
+    }
+
+    /** Checks the required fields, stores their error messages and returns true if all are valid. */
+    validateAll(): boolean {
+        const errors = {
+            title: this.getTitleError(),
+            dueDate: this.getDueDateError(),
+            category: this.getCategoryError(),
+        };
+        this.errors.set(errors);
+        return errors.title == '' && errors.dueDate == '' && errors.category == '';
+    }
+
+    /** Checks the form again after a change, but only if it already shows an error. */
+    revalidate() {
+        const errors = this.errors();
+        if (errors.title != '' || errors.dueDate != '' || errors.category != '') {
+            this.validateAll();
+        }
+    }
+
+    /** Returns the error message for the title, or an empty text if it is filled in. */
+    private getTitleError(): string {
+        return this.formData.title.trim() == '' ? 'This field is required' : '';
+    }
+
+    /** Returns the error message for the due date, or an empty text if it is today or later. */
+    private getDueDateError(): string {
+        if (this.formData.dueDate == '') {
+            return 'This field is required';
+        }
+        if (this.formData.dueDate < this.getToday()) {
+            return 'Due date must not be in the past';
+        }
+        return '';
+    }
+
+    /** Returns the error message for the category, or an empty text if one is selected. */
+    private getCategoryError(): string {
+        return this.formData.category == '' ? 'This field is required' : '';
+    }
+
+    /** Returns today's date as YYYY-MM-DD, the same format the date input uses. */
+    private getToday(): string {
+        const now = new Date();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        return now.getFullYear() + '-' + month + '-' + day;
     }
 }

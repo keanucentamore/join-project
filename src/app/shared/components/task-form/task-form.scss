@@ -71,6 +71,22 @@
     border-color: v.$color-accent-dark;
 }
 
+// Roter Rand eines ungültigen Pflichtfelds, auch während der Cursor darin steht
+.task-form-input-error,
+.task-form-input-error:focus {
+    border-color: v.$color-error-strong;
+}
+
+// Die Meldung steht direkt unter dem Feld im freien Platz zwischen den Feldern:
+// margin-top hebt den Abstand des Felds auf, margin-bottom die 16px Platz darunter
+.task-form-error {
+    margin-top: -8px;
+    margin-bottom: -16px;
+    color: v.$color-error-strong;
+    font-size: v.$font-size-body;
+    line-height: 20px;
+}
+
 // Beschreibung: höher als die anderen Felder, nur in der Höhe ziehbar
 .task-form-textarea {
     height: 120px;
@@ -293,6 +309,11 @@
     background-color: v.$color-primary;
     color: v.$color-white;
     font-weight: 700;
+}
+
+.task-form-button-create:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 // Icons stehen wie im Figma in einem Feld von 24 × 24
