@@ -1,0 +1,35 @@
+@use '../../../../join_style/variables' as v;
+
+/* ---------- Toast ---------- */
+
+// Steht fest über dem unteren Bildschirmrand, waagerecht mittig, über allem anderen;
+// left und transform setzen die Mitte des Toasts auf die Mitte des Bildschirms
+.task-form-toast {
+    position: fixed;
+    bottom: 64px;
+    left: 50%;
+    z-index: 200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    width: 326px;
+    max-width: calc(100% - #{2 * v.$content-padding-mobile});
+    min-height: 74px;
+    padding: 22px 26px;
+    border-radius: 20px;
+    background-color: v.$color-primary;
+    color: v.$color-white;
+    font-size: v.$font-size-t6;
+    box-shadow: v.$shadow-overlay;
+    transform: translateX(-50%);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-mobile) {
+    // Über der Menüleiste am unteren Rand
+    .task-form-toast {
+        bottom: calc(#{v.$mobile-menu-height} + 16px);
+    }
+}

@@ -176,7 +176,7 @@
                 </div>
                 <div class="task-form-field">
                     <span class="task-form-label">Subtasks</span>
-                    <app-task-form-subtasks [subtasks]="formData.subtasks" />
+                    <app-task-form-subtasks #subtasks [subtasks]="formData.subtasks" />
                 </div>
             </div>
         </div>
@@ -185,7 +185,11 @@
                 <span class="task-form-required">*</span>This field is required
             </p>
             <div class="task-form-buttons">
-                <button class="task-form-button-clear" type="button">
+                <button
+                    class="task-form-button-clear"
+                    type="button"
+                    (click)="clearForm(); subtasks.reset()"
+                >
                     Clear
                     <img src="assets/icons/close.svg" alt="" />
                 </button>
@@ -196,4 +200,7 @@
             </div>
         </footer>
     </form>
+    @if (toast() != '') {
+        <app-task-form-toast [type]="toast() == 'saved' ? 'saved' : 'error'" />
+    }
 </section>
