@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TaskCategory, TaskPriority } from '../../../interfaces/task';
+import { ContactService } from '../../services/contact.service';
 
 /** Form for creating a task, used on the add-task page. */
 @Component({
@@ -10,6 +11,9 @@ import { TaskCategory, TaskPriority } from '../../../interfaces/task';
     templateUrl: './task-form.html',
 })
 export class TaskForm {
+    /** Provides the contacts a task can be assigned to. */
+    contactService = inject(ContactService);
+
     /** The three priority buttons in the order they are shown, each with its label. */
     priorities: { value: TaskPriority; label: string }[] = [
         { value: 'urgent', label: 'Urgent' },
@@ -23,6 +27,9 @@ export class TaskForm {
         { value: 'user-story', label: 'User Story' },
     ];
 
+    /** True while the assigned-to dropdown is open. */
+    isAssignedOpen = signal(false);
+
     /** True while the category dropdown is open. */
     isCategoryOpen = signal(false);
 
@@ -32,12 +39,34 @@ export class TaskForm {
         description: '',
         dueDate: '',
         priority: 'medium' as TaskPriority,
+        assignedTo: [] as number[],
         category: '' as TaskCategory | '',
     };
 
     /** Selects the priority of the clicked button. */
     setPriority(priority: TaskPriority) {
         this.formData.priority = priority;
+    }
+
+    /** Opens the assigned-to dropdown, or closes it if it is already open. */
+    toggleAssigned() {
+        this.isAssignedOpen.update((isOpen) => !isOpen);
+    }
+
+    /** Returns true if the contact with this id is assigned to the task. */
+    isAssigned(id: number): boolean {
+        return this.formData.assignedTo.includes(id);
+    }
+
+    /** Assigns the clicked contact, or removes the contact if it is already assigned. */
+    toggleContact(id: number) {
+        if (this.isAssigned(id)) {
+            this.formData.assignedTo = this.formData.assignedTo.filter(
+                (assignedId) => assignedId != id,
+            );
+        } else {
+            this.formData.assignedTo.push(id);
+        }
     }
 
     /** Opens the category dropdown, or closes it if it is already open. */

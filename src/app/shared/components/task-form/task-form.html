@@ -67,6 +67,44 @@
                     </div>
                 </div>
                 <div class="task-form-field">
+                    <span class="task-form-label">Assigned to</span>
+                    <div class="task-form-dropdown">
+                        <button
+                            class="task-form-input task-form-dropdown-toggle"
+                            type="button"
+                            (click)="toggleAssigned()"
+                        >
+                            Select contacts to assign
+                        </button>
+                        @if (isAssignedOpen()) {
+                            <ul class="task-form-dropdown-list">
+                                @for (contact of contactService.contacts(); track contact.id) {
+                                    <li>
+                                        <button
+                                            class="task-form-dropdown-option"
+                                            type="button"
+                                            [class.task-form-dropdown-option-active]="
+                                                isAssigned(contact.id)
+                                            "
+                                            (click)="toggleContact(contact.id)"
+                                        >
+                                            {{ contact.name }}
+                                            @if (isAssigned(contact.id)) {
+                                                <img
+                                                    src="assets/icons/checkbox-checked.svg"
+                                                    alt="selected"
+                                                />
+                                            } @else {
+                                                <img src="assets/icons/checkbox.svg" alt="" />
+                                            }
+                                        </button>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    </div>
+                </div>
+                <div class="task-form-field">
                     <span class="task-form-label"
                         >Category<span class="task-form-required">*</span></span
                     >
