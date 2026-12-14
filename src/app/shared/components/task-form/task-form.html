@@ -33,6 +33,7 @@
                 />
             </label>
         </div>
+        <span class="task-form-divider"></span>
         <div class="task-form-column">
             <div class="task-form-field">
                 <span class="task-form-label">Priority</span>
@@ -41,11 +42,21 @@
                         <button
                             class="task-form-priority"
                             type="button"
+                            [class]="'task-form-priority-' + priority.value"
                             [class.task-form-priority-active]="formData.priority == priority.value"
                             (click)="setPriority(priority.value)"
                         >
                             {{ priority.label }}
-                            <img [src]="priority.icon" alt="" />
+                            <img
+                                class="task-form-priority-icon"
+                                [src]="'assets/icons/priority-' + priority.value + '.svg'"
+                                alt=""
+                            />
+                            <img
+                                class="task-form-priority-icon-white"
+                                [src]="'assets/icons/priority-' + priority.value + '-white.svg'"
+                                alt=""
+                            />
                         </button>
                     }
                 </div>

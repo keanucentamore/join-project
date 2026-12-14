@@ -10,11 +10,11 @@ import { TaskPriority } from '../../../interfaces/task';
     templateUrl: './task-form.html',
 })
 export class TaskForm {
-    /** The three priority buttons in the order they are shown, each with its label and icon. */
-    priorities: { value: TaskPriority; label: string; icon: string }[] = [
-        { value: 'urgent', label: 'Urgent', icon: 'assets/icons/priority-urgent.svg' },
-        { value: 'medium', label: 'Medium', icon: 'assets/icons/priority-medium.svg' },
-        { value: 'low', label: 'Low', icon: 'assets/icons/priority-low.svg' },
+    /** The three priority buttons in the order they are shown, each with its label. */
+    priorities: { value: TaskPriority; label: string }[] = [
+        { value: 'urgent', label: 'Urgent' },
+        { value: 'medium', label: 'Medium' },
+        { value: 'low', label: 'Low' },
     ];
 
     /** Values the user enters in the form, medium is the preselected priority. */

@@ -10,9 +10,16 @@
 
 /* ---------- Felder ---------- */
 
-// Linke und rechte Spalte nebeneinander
+// Linke und rechte Spalte nebeneinander, dazwischen die Trennlinie
 .task-form-fields {
     display: flex;
+    gap: 48px;
+}
+
+// Senkrechte Linie zwischen den Spalten, so hoch wie die längere Spalte
+.task-form-divider {
+    width: 1px;
+    background-color: v.$color-icon;
 }
 
 // 16px Abstand zwischen den Feldern plus 16px Platz für die Fehlermeldung unter jedem Feld
@@ -67,6 +74,71 @@
     height: 120px;
     padding: 18px 16px;
     resize: vertical;
+}
+
+/* ---------- Priorität ---------- */
+
+.task-form-priorities {
+    display: flex;
+    gap: 16px;
+}
+
+.task-form-priority {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 136px;
+    height: 56px;
+    border-radius: 10px;
+    background-color: v.$color-white;
+    box-shadow: v.$shadow-overlay;
+    color: v.$color-black;
+    font-size: v.$font-size-t6;
+    transition:
+        background-color 100ms,
+        box-shadow 100ms;
+}
+
+.task-form-priority:hover {
+    box-shadow: v.$shadow-floating;
+}
+
+.task-form-priority > img {
+    width: 20px;
+}
+
+// Weißes Icon ist nur im gewählten Button zu sehen
+.task-form-priority-icon-white {
+    display: none;
+}
+
+// Gewählter Button: Farbfläche statt Schatten, weiße fette Schrift, weißes Icon
+.task-form-priority-active,
+.task-form-priority-active:hover {
+    box-shadow: none;
+    color: v.$color-white;
+    font-weight: 700;
+}
+
+.task-form-priority-active > .task-form-priority-icon {
+    display: none;
+}
+
+.task-form-priority-active > .task-form-priority-icon-white {
+    display: block;
+}
+
+.task-form-priority-active.task-form-priority-urgent {
+    background-color: v.$color-priority-urgent;
+}
+
+.task-form-priority-active.task-form-priority-medium {
+    background-color: v.$color-priority-medium;
+}
+
+.task-form-priority-active.task-form-priority-low {
+    background-color: v.$color-priority-low;
 }
 
 /* ---------- Responsive ---------- */
