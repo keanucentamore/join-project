@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Contact } from '../../../interfaces/contact';
+import { Subtask } from '../../../interfaces/subtask';
 import { TaskCategory, TaskPriority } from '../../../interfaces/task';
 import { ContactService } from '../../services/contact.service';
 import { findContacts } from '../../utils/find-contacts';
@@ -44,7 +45,11 @@ export class TaskForm {
         priority: 'medium' as TaskPriority,
         assignedTo: [] as number[],
         category: '' as TaskCategory | '',
+        subtasks: [] as Subtask[],
     };
+
+    /** Text in the subtask input that is not added to the list yet. */
+    subtaskTitle = '';
 
     /** Selects the priority of the clicked button. */
     setPriority(priority: TaskPriority) {
@@ -102,5 +107,19 @@ export class TaskForm {
             (category) => category.value == this.formData.category,
         );
         return selected ? selected.label : 'Select task category';
+    }
+
+    /** Adds the entered text as a new subtask and empties the input. */
+    addSubtask() {
+        const title = this.subtaskTitle.trim();
+        if (title.length > 0) {
+            this.formData.subtasks.push({ title: title, done: false });
+        }
+        this.subtaskTitle = '';
+    }
+
+    /** Empties the subtask input without adding anything. */
+    clearSubtask() {
+        this.subtaskTitle = '';
     }
 }
