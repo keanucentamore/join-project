@@ -1,0 +1,13 @@
+<div class="task-form-overlay-backdrop" (click)="closeOnBackdrop($event)">
+    <div class="task-form-overlay">
+        <button
+            class="task-form-overlay-close"
+            type="button"
+            aria-label="Close"
+            (click)="closed.emit()"
+        >
+            <img src="assets/icons/close.svg" alt="" />
+        </button>
+        <app-task-form [status]="status()" />
+    </div>
+</div>
