@@ -69,8 +69,8 @@ export class TaskService {
         await this.loadTasks();
     }
 
-    /** Moves a task to another board column and saves the new status in Supabase. */
-    async updateTaskStatus(id: number, status: TaskStatus) {
+    /** Moves a task to another board column, saves the new status and tells whether it worked. */
+    async updateTaskStatus(id: number, status: TaskStatus): Promise<boolean> {
         const previousTasks = this.tasks();
         this.tasks.update((tasks) => tasks.map((t) => (t.id == id ? { ...t, status: status } : t)));
         const { error } = await this.supabaseService.client
@@ -80,7 +80,9 @@ export class TaskService {
         if (error) {
             this.tasks.set(previousTasks);
             this.status.set('error');
+            return false;
         }
+        return true;
     }
 
     /** Deletes a task in Supabase and reloads the tasks. */
