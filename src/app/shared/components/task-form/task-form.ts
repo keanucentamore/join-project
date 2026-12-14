@@ -50,6 +50,9 @@ export class TaskForm implements OnInit {
     /** Task that is edited, null while a new task is created. */
     task = input<Task | null>(null);
 
+    /** Tells the overlay that the cancel button was clicked. */
+    canceled = output<void>();
+
     /** Tells the overlay that the task is saved and the toast was shown. */
     saved = output<void>();
 

@@ -185,14 +185,21 @@
                 <span class="task-form-required">*</span>This field is required
             </p>
             <div class="task-form-buttons" [class.task-form-buttons-fixed]="!inOverlay()">
-                <button
-                    class="task-form-button-clear"
-                    type="button"
-                    (click)="clearForm(); subtasks.reset()"
-                >
-                    Clear
-                    <img src="assets/icons/close.svg" alt="" />
-                </button>
+                @if (inOverlay()) {
+                    <button class="task-form-button-clear" type="button" (click)="canceled.emit()">
+                        Cancel
+                        <img src="assets/icons/close.svg" alt="" />
+                    </button>
+                } @else {
+                    <button
+                        class="task-form-button-clear"
+                        type="button"
+                        (click)="clearForm(); subtasks.reset()"
+                    >
+                        Clear
+                        <img src="assets/icons/close.svg" alt="" />
+                    </button>
+                }
                 <button class="task-form-button-create" type="submit" [disabled]="isSaving()">
                     Create Task
                     <img src="assets/icons/check.svg" alt="" />
