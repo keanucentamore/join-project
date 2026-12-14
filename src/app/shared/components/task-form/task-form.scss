@@ -78,6 +78,113 @@
     resize: vertical;
 }
 
+/* ---------- Dropdowns ---------- */
+
+// Bezugspunkt für die aufgeklappte Liste
+.task-form-dropdown {
+    position: relative;
+}
+
+// Feld des Dropdowns: Text links, Pfeil rechts
+.task-form-dropdown-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 12px 16px;
+    color: v.$color-black;
+}
+
+.task-form-dropdown-toggle-open {
+    border-color: v.$color-accent-dark;
+}
+
+// Liste liegt über den Feldern darunter, statt sie nach unten zu schieben;
+// höchstens fünf Kontaktzeilen (5 × 56px + 4 × 2px) sind sichtbar, der Rest per Scrollen
+.task-form-dropdown-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    max-height: 288px;
+    overflow-y: auto;
+    border-radius: 10px;
+    background-color: v.$color-white;
+    box-shadow: v.$shadow-card;
+    list-style: none;
+}
+
+// Zeile eines Kontakts: Kreis, Name, Kästchen
+.task-form-dropdown-option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    height: 56px;
+    padding: 7px 16px;
+    border-radius: 10px;
+    background-color: v.$color-white;
+    color: v.$color-black;
+    font-size: v.$font-size-t6;
+    text-align: left;
+    transition: background-color 100ms;
+}
+
+.task-form-dropdown-option:hover {
+    background-color: v.$color-hover-background;
+}
+
+// Zeile einer Kategorie: flacher, nur Text
+.task-form-dropdown-option-category {
+    height: 48px;
+    padding: 12px 16px;
+}
+
+// Name füllt den Platz zwischen Kreis und Kästchen
+.task-form-dropdown-name {
+    flex: 1;
+}
+
+// Leeres Kästchen ist 18px groß, das angehakte 24px: der Rand gleicht den Unterschied aus
+.task-form-dropdown-unchecked {
+    margin: 3px;
+}
+
+.task-form-dropdown-option-active {
+    background-color: v.$color-primary;
+    color: v.$color-white;
+}
+
+.task-form-dropdown-option-active:hover {
+    background-color: v.$color-primary-pressed;
+}
+
+// Gewählte Kontakte als Kreise unter dem geschlossenen Feld
+.task-form-assigned {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+// Kreis mit den Initialen eines Kontakts
+.task-form-avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border: 2px solid v.$color-white;
+    border-radius: 50%;
+    color: v.$color-white;
+    font-size: v.$font-size-body;
+}
+
 /* ---------- Priorität ---------- */
 
 .task-form-priorities {
@@ -225,6 +332,15 @@
 
     .task-form-textarea {
         height: 88px;
+    }
+
+    // Am Handy schiebt die Liste den Inhalt nach unten, sonst verdeckt die Leiste mit den Buttons sie
+    .task-form-dropdown-list {
+        position: static;
+    }
+
+    .task-form-dropdown-option {
+        font-size: v.$font-size-body;
     }
 
     // Die drei Buttons teilen sich die Breite der Spalte gleichmäßig
