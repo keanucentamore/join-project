@@ -170,6 +170,7 @@
                             placeholder="Add new subtask"
                             aria-label="Subtask"
                             [(ngModel)]="subtaskTitle"
+                            (keydown.enter)="addSubtask(); $event.preventDefault()"
                         />
                         @if (subtaskTitle.length > 0) {
                             <button
