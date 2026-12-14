@@ -160,6 +160,37 @@
                         }
                     </div>
                 </div>
+                <div class="task-form-field">
+                    <span class="task-form-label">Subtasks</span>
+                    <div class="task-form-subtask">
+                        <input
+                            class="task-form-input"
+                            type="text"
+                            name="subtask"
+                            placeholder="Add new subtask"
+                            aria-label="Subtask"
+                            [(ngModel)]="subtaskTitle"
+                        />
+                        @if (subtaskTitle.length > 0) {
+                            <button
+                                class="task-form-subtask-button"
+                                type="button"
+                                aria-label="Clear subtask"
+                                (click)="clearSubtask()"
+                            >
+                                <img src="assets/icons/close.svg" alt="" />
+                            </button>
+                            <button
+                                class="task-form-subtask-button"
+                                type="button"
+                                aria-label="Add subtask"
+                                (click)="addSubtask()"
+                            >
+                                <img src="assets/icons/check-dark.svg" alt="" />
+                            </button>
+                        }
+                    </div>
+                </div>
             </div>
         </div>
         <footer class="task-form-footer">
