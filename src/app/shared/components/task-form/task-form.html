@@ -184,7 +184,7 @@
             <p class="task-form-hint">
                 <span class="task-form-required">*</span>This field is required
             </p>
-            <div class="task-form-buttons">
+            <div class="task-form-buttons" [class.task-form-buttons-fixed]="!inOverlay()">
                 <button
                     class="task-form-button-clear"
                     type="button"

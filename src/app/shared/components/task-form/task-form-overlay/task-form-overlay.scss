@@ -45,3 +45,19 @@
     height: 32px;
     margin-bottom: -32px;
 }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-mobile) {
+    // Ohne Rand füllt die Karte den Bildschirm, sonst passen die drei
+    // Prioritäts-Buttons bei 320px nicht hinein
+    .task-form-overlay-backdrop {
+        padding: 0;
+    }
+
+    .task-form-overlay {
+        min-height: 100%;
+        padding: 16px;
+        border-radius: 0;
+    }
+}

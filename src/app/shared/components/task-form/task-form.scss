@@ -271,8 +271,10 @@
 // So breit wie beide Spalten mit Trennlinie: 440 + 48 + 1 + 48 + 440
 .task-form-footer {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
     max-width: 977px;
     margin-top: 124px;
 }
@@ -284,6 +286,7 @@
 .task-form-buttons {
     display: flex;
     gap: 16px;
+    max-width: 100%;
 }
 
 .task-form-button-clear,
@@ -382,7 +385,7 @@
 
     // Feste Leiste direkt über der Menüleiste, bleibt beim Scrollen stehen;
     // z-index hält sie über dem Formular, aber unter der Menüleiste (50)
-    .task-form-buttons {
+    .task-form-buttons-fixed {
         position: fixed;
         bottom: v.$mobile-menu-height;
         left: 0;

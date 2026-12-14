@@ -8,6 +8,6 @@
         >
             <img src="assets/icons/close.svg" alt="" />
         </button>
-        <app-task-form [status]="status()" (saved)="closed.emit()" />
+        <app-task-form [inOverlay]="true" [status]="status()" (saved)="closed.emit()" />
     </div>
 </div>

@@ -44,6 +44,9 @@ export class TaskForm implements OnInit {
     /** Board column the new task is saved in, to do unless the board passes another one. */
     status = input<TaskStatus>('todo');
 
+    /** True inside the overlay, there the buttons are not a fixed bar on mobile. */
+    inOverlay = input(false);
+
     /** Task that is edited, null while a new task is created. */
     task = input<Task | null>(null);
 
