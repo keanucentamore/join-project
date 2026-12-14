@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
-/** Sidebar mit der Navigation, die jede Seite neben ihrem Inhalt zeigt. */
+/** Sidebar with the navigation that every page shows next to its content. */
 @Component({
     imports: [RouterLink, RouterLinkActive],
     selector: 'app-sidebar',
