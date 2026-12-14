@@ -1,0 +1,8 @@
+@use '../../join_style/variables' as v;
+
+/* ---------- Seite ---------- */
+
+// Abstand des Formulars zum Header und zur Sidebar
+.add-task {
+    padding: 124px v.$content-padding 0;
+}
