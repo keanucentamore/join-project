@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { Task } from '../../../interfaces/task';
 import { ContactService } from '../../services/contact.service';
 import { findContacts } from '../../utils/find-contacts';
@@ -14,6 +14,9 @@ import { getCategoryLabel, getPriorityIcon } from '../../utils/task-labels';
 export class TaskCard {
     /** The task this card shows. */
     task = input.required<Task>();
+
+    /** Tells the board that the move menu of this task should open. */
+    moveClicked = output<void>();
 
     /** Gives access to all contacts and to the initials of a name. */
     contactService = inject(ContactService);
@@ -37,4 +40,10 @@ export class TaskCard {
         const total = this.task().subtasks.length;
         return total == 0 ? 0 : (this.doneSubtasks() / total) * 100;
     });
+
+    /** Asks the board to open the move menu without also opening the task detail. */
+    openMoveMenu(event: Event) {
+        event.stopPropagation();
+        this.moveClicked.emit();
+    }
 }

@@ -3,10 +3,11 @@ import { Task, TaskStatus } from '../../interfaces/task';
 import { TaskService } from '../../shared/services/task.service';
 import { TaskCard } from '../../shared/components/task-card/task-card';
 import { TaskDetail } from './task-detail/task-detail';
+import { TaskMoveMenu } from './task-move-menu/task-move-menu';
 
 /** Kanban board that shows all tasks in four columns. */
 @Component({
-    imports: [TaskCard, TaskDetail],
+    imports: [TaskCard, TaskDetail, TaskMoveMenu],
     selector: 'app-board',
     styleUrl: './board.scss',
     templateUrl: './board.html',
@@ -45,6 +46,12 @@ export class Board {
 
     /** Status of the column the dragged card is over, used for the dashed highlight. */
     dragOverStatus = signal<TaskStatus | null>(null);
+
+    /** Id of the task whose move menu is open, or null while the menu is closed. */
+    movingTaskId = signal<number | null>(null);
+
+    /** The task whose move menu is open. */
+    movingTask = computed(() => this.tasks().find((task) => task.id == this.movingTaskId()));
 
     /** Returns the tasks that belong in the column with the given status. */
     getTasksByStatus(status: TaskStatus): Task[] {
@@ -119,6 +126,27 @@ export class Board {
         if (!saved) {
             this.showToast('The task could not be moved');
         }
+    }
+
+    /** Opens the mobile move menu for the given task. */
+    openMoveMenu(id: number) {
+        this.movingTaskId.set(id);
+    }
+
+    /** Closes the mobile move menu. */
+    closeMoveMenu() {
+        this.movingTaskId.set(null);
+    }
+
+    /** Moves the task from the move menu into the chosen column and shows a toast. */
+    async moveTask(status: TaskStatus) {
+        const id = this.movingTaskId();
+        this.closeMoveMenu();
+        if (id == null) {
+            return;
+        }
+        const saved = await this.taskService.updateTaskStatus(id, status);
+        this.showToast(saved ? 'Task successfully moved' : 'The task could not be moved');
     }
 
     /** Shows a toast with the given message for three seconds. */
