@@ -72,9 +72,11 @@
                         <button
                             class="task-form-input task-form-dropdown-toggle"
                             type="button"
+                            [class.task-form-dropdown-toggle-open]="isAssignedOpen()"
                             (click)="toggleAssigned()"
                         >
                             Select contacts to assign
+                            <img src="assets/icons/arrow-drop-down.svg" alt="" />
                         </button>
                         @if (isAssignedOpen()) {
                             <ul class="task-form-dropdown-list">
@@ -88,14 +90,26 @@
                                             "
                                             (click)="toggleContact(contact.id)"
                                         >
-                                            {{ contact.name }}
+                                            <span
+                                                class="task-form-avatar"
+                                                [style.background-color]="contact.color"
+                                            >
+                                                {{ contactService.getInitials(contact.name) }}
+                                            </span>
+                                            <span class="task-form-dropdown-name">{{
+                                                contact.name
+                                            }}</span>
                                             @if (isAssigned(contact.id)) {
                                                 <img
-                                                    src="assets/icons/checkbox-checked.svg"
+                                                    src="assets/icons/checkbox-checked-white.svg"
                                                     alt="selected"
                                                 />
                                             } @else {
-                                                <img src="assets/icons/checkbox.svg" alt="" />
+                                                <img
+                                                    class="task-form-dropdown-unchecked"
+                                                    src="assets/icons/checkbox.svg"
+                                                    alt=""
+                                                />
                                             }
                                         </button>
                                     </li>
@@ -123,16 +137,18 @@
                         <button
                             class="task-form-input task-form-dropdown-toggle"
                             type="button"
+                            [class.task-form-dropdown-toggle-open]="isCategoryOpen()"
                             (click)="toggleCategory()"
                         >
                             {{ getCategoryLabel() }}
+                            <img src="assets/icons/arrow-drop-down.svg" alt="" />
                         </button>
                         @if (isCategoryOpen()) {
                             <ul class="task-form-dropdown-list">
                                 @for (category of categories; track category.value) {
                                     <li>
                                         <button
-                                            class="task-form-dropdown-option"
+                                            class="task-form-dropdown-option task-form-dropdown-option-category"
                                             type="button"
                                             (click)="selectCategory(category.value)"
                                         >
