@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TaskPriority } from '../../../interfaces/task';
+import { TaskCategory, TaskPriority } from '../../../interfaces/task';
 
 /** Form for creating a task, used on the add-task page. */
 @Component({
@@ -17,16 +17,45 @@ export class TaskForm {
         { value: 'low', label: 'Low' },
     ];
 
+    /** The two categories in the order the dropdown lists them, each with its label. */
+    categories: { value: TaskCategory; label: string }[] = [
+        { value: 'technical-task', label: 'Technical Task' },
+        { value: 'user-story', label: 'User Story' },
+    ];
+
+    /** True while the category dropdown is open. */
+    isCategoryOpen = signal(false);
+
     /** Values the user enters in the form, medium is the preselected priority. */
     formData = {
         title: '',
         description: '',
         dueDate: '',
         priority: 'medium' as TaskPriority,
+        category: '' as TaskCategory | '',
     };
 
     /** Selects the priority of the clicked button. */
     setPriority(priority: TaskPriority) {
         this.formData.priority = priority;
+    }
+
+    /** Opens the category dropdown, or closes it if it is already open. */
+    toggleCategory() {
+        this.isCategoryOpen.update((isOpen) => !isOpen);
+    }
+
+    /** Selects the clicked category and closes the dropdown. */
+    selectCategory(category: TaskCategory) {
+        this.formData.category = category;
+        this.isCategoryOpen.set(false);
+    }
+
+    /** Returns the label of the selected category, or the placeholder if none is selected. */
+    getCategoryLabel(): string {
+        const selected = this.categories.find(
+            (category) => category.value == this.formData.category,
+        );
+        return selected ? selected.label : 'Select task category';
     }
 }

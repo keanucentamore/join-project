@@ -66,6 +66,35 @@
                         }
                     </div>
                 </div>
+                <div class="task-form-field">
+                    <span class="task-form-label"
+                        >Category<span class="task-form-required">*</span></span
+                    >
+                    <div class="task-form-dropdown">
+                        <button
+                            class="task-form-input task-form-dropdown-toggle"
+                            type="button"
+                            (click)="toggleCategory()"
+                        >
+                            {{ getCategoryLabel() }}
+                        </button>
+                        @if (isCategoryOpen()) {
+                            <ul class="task-form-dropdown-list">
+                                @for (category of categories; track category.value) {
+                                    <li>
+                                        <button
+                                            class="task-form-dropdown-option"
+                                            type="button"
+                                            (click)="selectCategory(category.value)"
+                                        >
+                                            {{ category.label }}
+                                        </button>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    </div>
+                </div>
             </div>
         </div>
         <footer class="task-form-footer">
