@@ -49,6 +49,13 @@ export class TaskForm {
         subtasks: [] as Subtask[],
     };
 
+    /** Error message of each required field, empty while the field is valid. */
+    errors = signal({
+        title: '',
+        dueDate: '',
+        category: '',
+    });
+
     /** Selects the priority of the clicked button. */
     setPriority(priority: TaskPriority) {
         this.formData.priority = priority;
@@ -105,5 +112,50 @@ export class TaskForm {
             (category) => category.value == this.formData.category,
         );
         return selected ? selected.label : 'Select task category';
+    }
+
+    /** Checks the form when the user clicks the create button. */
+    onSubmit() {
+        this.validateAll();
+    }
+
+    /** Checks the required fields, stores their error messages and returns true if all are valid. */
+    validateAll(): boolean {
+        const errors = {
+            title: this.getTitleError(),
+            dueDate: this.getDueDateError(),
+            category: this.getCategoryError(),
+        };
+        this.errors.set(errors);
+        return errors.title == '' && errors.dueDate == '' && errors.category == '';
+    }
+
+    /** Returns the error message for the title, or an empty text if it is filled in. */
+    private getTitleError(): string {
+        return this.formData.title.trim() == '' ? 'This field is required' : '';
+    }
+
+    /** Returns the error message for the due date, or an empty text if it is today or later. */
+    private getDueDateError(): string {
+        if (this.formData.dueDate == '') {
+            return 'This field is required';
+        }
+        if (this.formData.dueDate < this.getToday()) {
+            return 'Due date must not be in the past';
+        }
+        return '';
+    }
+
+    /** Returns the error message for the category, or an empty text if one is selected. */
+    private getCategoryError(): string {
+        return this.formData.category == '' ? 'This field is required' : '';
+    }
+
+    /** Returns today's date as YYYY-MM-DD, the same format the date input uses. */
+    private getToday(): string {
+        const now = new Date();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        return now.getFullYear() + '-' + month + '-' + day;
     }
 }
