@@ -104,6 +104,7 @@ export class TaskForm {
     selectCategory(category: TaskCategory) {
         this.formData.category = category;
         this.isCategoryOpen.set(false);
+        this.revalidate();
     }
 
     /** Returns the label of the selected category, or the placeholder if none is selected. */
@@ -128,6 +129,14 @@ export class TaskForm {
         };
         this.errors.set(errors);
         return errors.title == '' && errors.dueDate == '' && errors.category == '';
+    }
+
+    /** Checks the form again after a change, but only if it already shows an error. */
+    revalidate() {
+        const errors = this.errors();
+        if (errors.title != '' || errors.dueDate != '' || errors.category != '') {
+            this.validateAll();
+        }
     }
 
     /** Returns the error message for the title, or an empty text if it is filled in. */

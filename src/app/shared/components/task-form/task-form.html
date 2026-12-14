@@ -12,8 +12,13 @@
                         type="text"
                         name="title"
                         placeholder="Enter a title"
+                        [class.task-form-input-error]="errors().title"
                         [(ngModel)]="formData.title"
+                        (ngModelChange)="revalidate()"
                     />
+                    @if (errors().title) {
+                        <span class="task-form-error">{{ errors().title }}</span>
+                    }
                 </label>
                 <label class="task-form-field">
                     <span class="task-form-label">Description</span>
@@ -32,8 +37,13 @@
                         class="task-form-input"
                         type="date"
                         name="dueDate"
+                        [class.task-form-input-error]="errors().dueDate"
                         [(ngModel)]="formData.dueDate"
+                        (ngModelChange)="revalidate()"
                     />
+                    @if (errors().dueDate) {
+                        <span class="task-form-error">{{ errors().dueDate }}</span>
+                    }
                 </label>
             </div>
             <span class="task-form-divider"></span>
@@ -137,6 +147,7 @@
                         <button
                             class="task-form-input task-form-dropdown-toggle"
                             type="button"
+                            [class.task-form-input-error]="errors().category"
                             [class.task-form-dropdown-toggle-open]="isCategoryOpen()"
                             (click)="toggleCategory()"
                         >
@@ -159,6 +170,9 @@
                             </ul>
                         }
                     </div>
+                    @if (errors().category) {
+                        <span class="task-form-error">{{ errors().category }}</span>
+                    }
                 </div>
                 <div class="task-form-field">
                     <span class="task-form-label">Subtasks</span>
