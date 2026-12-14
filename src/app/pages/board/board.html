@@ -16,7 +16,12 @@
 
     <div class="board-columns">
         @for (column of columns; track column.status) {
-            <div class="board-column">
+            <div
+                class="board-column"
+                (dragover)="allowDrop($event, column.status)"
+                (dragleave)="leaveColumn($event)"
+                (drop)="dropTask($event, column.status)"
+            >
                 <div class="board-column-head">
                     <h2 class="board-column-title">{{ column.title }}</h2>
                     @if (column.status != 'done') {
@@ -34,11 +39,20 @@
                         <app-task-card
                             [task]="task"
                             tabindex="0"
+                            draggable="true"
+                            [class.board-card-dragging]="draggedTaskId() == task.id"
+                            (dragstart)="startDrag($event, task.id)"
+                            (dragend)="endDrag()"
                             (click)="openTask(task.id)"
                             (keydown.enter)="openTask(task.id)"
                         />
                     } @empty {
-                        <div class="board-column-empty">No tasks {{ column.title }}</div>
+                        @if (!showDropHighlight(column.status)) {
+                            <div class="board-column-empty">No tasks {{ column.title }}</div>
+                        }
+                    }
+                    @if (showDropHighlight(column.status)) {
+                        <div class="board-drop-highlight"></div>
                     }
                 </div>
             </div>

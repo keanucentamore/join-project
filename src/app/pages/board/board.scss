@@ -68,7 +68,7 @@
     font-family: inherit;
     font-size: v.$font-size-t6;
     font-weight: 700;
-    transition: background-color 100ms;
+    transition: background-color 320ms;
 }
 
 .board-add-button:hover {
@@ -119,7 +119,7 @@
     border: 2px solid v.$color-primary;
     border-radius: 8px;
     background-color: transparent;
-    transition: border-color 100ms;
+    transition: border-color 320ms;
 }
 
 .board-column-add:hover {
@@ -136,6 +136,29 @@
     background-color: v.$color-no-tasks-background;
     box-shadow: v.$shadow-no-tasks;
     color: v.$color-icon;
+}
+
+/* ---------- Drag & Drop ---------- */
+
+.board-columns > .board-column > .board-column-tasks > app-task-card {
+    transition:
+        transform 320ms,
+        opacity 320ms;
+}
+
+// Gezogene Karte: leicht gedreht und blasser, damit man sieht, welche Karte wandert
+.board-card-dragging {
+    opacity: 0.5;
+    transform: rotate(5deg);
+}
+
+// Gestrichelte Box, die zeigt, wo die Karte landet
+.board-drop-highlight {
+    height: 160px;
+    border: 1px dashed v.$color-icon;
+    border-radius: 24px;
+    background-color: v.$color-no-tasks-background;
+    box-shadow: v.$shadow-no-tasks;
 }
 
 /* ---------- Toast ---------- */
@@ -230,6 +253,10 @@
         margin: -4px;
         padding: 4px 4px 8px;
         overflow-x: auto;
+    }
+
+    .board-drop-highlight {
+        flex: 0 0 252px;
     }
 
     .board-column-tasks > app-task-card {
