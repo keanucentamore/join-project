@@ -37,6 +37,15 @@ export class Board {
     /** Text of the toast message, empty while no toast is shown. */
     toastMessage = signal('');
 
+    /** Id of the task that is being dragged, or null while nothing is dragged. */
+    draggedTaskId = signal<number | null>(null);
+
+    /** The task that is being dragged. */
+    draggedTask = computed(() => this.tasks().find((task) => task.id == this.draggedTaskId()));
+
+    /** Status of the column the dragged card is over, used for the dashed highlight. */
+    dragOverStatus = signal<TaskStatus | null>(null);
+
     /** Returns the tasks that belong in the column with the given status. */
     getTasksByStatus(status: TaskStatus): Task[] {
         return this.tasks().filter((task) => task.status == status);
@@ -65,6 +74,51 @@ export class Board {
             return;
         }
         this.showToast('Task successfully deleted');
+    }
+
+    /** Remembers the dragged task; Firefox only starts dragging when data is set. */
+    startDrag(event: DragEvent, id: number) {
+        event.dataTransfer?.setData('text/plain', String(id));
+        this.draggedTaskId.set(id);
+    }
+
+    /** Forgets the dragged task and removes the highlight. */
+    endDrag() {
+        this.draggedTaskId.set(null);
+        this.dragOverStatus.set(null);
+    }
+
+    /** Allows dropping on the column and marks it as the current drop target. */
+    allowDrop(event: DragEvent, status: TaskStatus) {
+        event.preventDefault();
+        this.dragOverStatus.set(status);
+    }
+
+    /** Removes the highlight when the dragged card really leaves the column. */
+    leaveColumn(event: DragEvent) {
+        const column = event.currentTarget as HTMLElement;
+        if (!column.contains(event.relatedTarget as Node)) {
+            this.dragOverStatus.set(null);
+        }
+    }
+
+    /** Tells whether the dashed drop box is shown in the column with the given status. */
+    showDropHighlight(status: TaskStatus): boolean {
+        return this.dragOverStatus() == status && this.draggedTask()?.status != status;
+    }
+
+    /** Moves the dragged task into the column it was dropped on and saves the new status. */
+    async dropTask(event: DragEvent, status: TaskStatus) {
+        event.preventDefault();
+        const task = this.draggedTask();
+        this.endDrag();
+        if (!task || task.status == status) {
+            return;
+        }
+        const saved = await this.taskService.updateTaskStatus(task.id, status);
+        if (!saved) {
+            this.showToast('The task could not be moved');
+        }
     }
 
     /** Shows a toast with the given message for three seconds. */
