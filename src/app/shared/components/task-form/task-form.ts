@@ -1,9 +1,9 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Contact } from '../../../interfaces/contact';
 import { Subtask } from '../../../interfaces/subtask';
-import { Task, TaskCategory, TaskPriority } from '../../../interfaces/task';
+import { Task, TaskCategory, TaskPriority, TaskStatus } from '../../../interfaces/task';
 import { ContactService } from '../../services/contact.service';
 import { TaskService } from '../../services/task.service';
 import { findContacts } from '../../utils/find-contacts';
@@ -40,6 +40,9 @@ export class TaskForm {
 
     /** Opens the board after a task has been saved. */
     router = inject(Router);
+
+    /** Board column the new task is saved in, to do unless the board passes another one. */
+    status = input<TaskStatus>('todo');
 
     /** True while the task is being saved, disables the create button. */
     isSaving = signal(false);
@@ -164,7 +167,7 @@ export class TaskForm {
         setTimeout(() => this.router.navigate(['/board']), 1000);
     }
 
-    /** Returns the form values as a task for the to-do column, the database assigns the id. */
+    /** Returns the form values as a task for the given column, the database assigns the id. */
     private buildTask(): Task {
         return {
             id: 0,
@@ -173,7 +176,7 @@ export class TaskForm {
             dueDate: this.formData.dueDate,
             priority: this.formData.priority,
             category: this.formData.category as TaskCategory,
-            status: 'todo',
+            status: this.status(),
             assignedTo: this.formData.assignedTo,
             subtasks: this.formData.subtasks,
         };
