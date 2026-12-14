@@ -101,6 +101,17 @@
                                     </li>
                                 }
                             </ul>
+                        } @else if (formData.assignedTo.length > 0) {
+                            <div class="task-form-assigned">
+                                @for (contact of getAssignedContacts(); track contact.id) {
+                                    <span
+                                        class="task-form-avatar"
+                                        [style.background-color]="contact.color"
+                                    >
+                                        {{ contactService.getInitials(contact.name) }}
+                                    </span>
+                                }
+                            </div>
                         }
                     </div>
                 </div>

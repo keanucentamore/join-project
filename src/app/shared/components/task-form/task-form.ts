@@ -1,7 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Contact } from '../../../interfaces/contact';
 import { TaskCategory, TaskPriority } from '../../../interfaces/task';
 import { ContactService } from '../../services/contact.service';
+import { findContacts } from '../../utils/find-contacts';
 
 /** Form for creating a task, used on the add-task page. */
 @Component({
@@ -56,6 +58,11 @@ export class TaskForm {
     /** Returns true if the contact with this id is assigned to the task. */
     isAssigned(id: number): boolean {
         return this.formData.assignedTo.includes(id);
+    }
+
+    /** Returns the assigned contacts, in the order they were assigned. */
+    getAssignedContacts(): Contact[] {
+        return findContacts(this.contactService.contacts(), this.formData.assignedTo);
     }
 
     /** Assigns the clicked contact, or removes the contact if it is already assigned. */
