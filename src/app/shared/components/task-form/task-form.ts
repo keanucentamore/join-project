@@ -2,8 +2,9 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Contact } from '../../../interfaces/contact';
 import { Subtask } from '../../../interfaces/subtask';
-import { TaskCategory, TaskPriority } from '../../../interfaces/task';
+import { Task, TaskCategory, TaskPriority } from '../../../interfaces/task';
 import { ContactService } from '../../services/contact.service';
+import { TaskService } from '../../services/task.service';
 import { findContacts } from '../../utils/find-contacts';
 import { TaskFormSubtasks } from './task-form-subtasks/task-form-subtasks';
 
@@ -31,6 +32,12 @@ export class TaskForm {
         { value: 'technical-task', label: 'Technical Task' },
         { value: 'user-story', label: 'User Story' },
     ];
+
+    /** Saves the new task in Supabase. */
+    taskService = inject(TaskService);
+
+    /** True while the task is being saved, disables the create button. */
+    isSaving = signal(false);
 
     /** True while the assigned-to dropdown is open. */
     isAssignedOpen = signal(false);
@@ -115,9 +122,29 @@ export class TaskForm {
         return selected ? selected.label : 'Select task category';
     }
 
-    /** Checks the form when the user clicks the create button. */
-    onSubmit() {
-        this.validateAll();
+    /** Checks the form and saves the task, the create button is disabled meanwhile. */
+    async onSubmit() {
+        if (this.isSaving() || !this.validateAll()) {
+            return;
+        }
+        this.isSaving.set(true);
+        await this.taskService.addTask(this.buildTask());
+        this.isSaving.set(false);
+    }
+
+    /** Returns the form values as a task for the to-do column, the database assigns the id. */
+    private buildTask(): Task {
+        return {
+            id: 0,
+            title: this.formData.title.trim(),
+            description: this.formData.description.trim(),
+            dueDate: this.formData.dueDate,
+            priority: this.formData.priority,
+            category: this.formData.category as TaskCategory,
+            status: 'todo',
+            assignedTo: this.formData.assignedTo,
+            subtasks: this.formData.subtasks,
+        };
     }
 
     /** Checks the required fields, stores their error messages and returns true if all are valid. */

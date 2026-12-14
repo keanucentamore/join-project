@@ -189,7 +189,7 @@
                     Clear
                     <img src="assets/icons/close.svg" alt="" />
                 </button>
-                <button class="task-form-button-create" type="submit">
+                <button class="task-form-button-create" type="submit" [disabled]="isSaving()">
                     Create Task
                     <img src="assets/icons/check.svg" alt="" />
                 </button>

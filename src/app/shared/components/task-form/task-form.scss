@@ -311,6 +311,11 @@
     font-weight: 700;
 }
 
+.task-form-button-create:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 // Icons stehen wie im Figma in einem Feld von 24 × 24
 .task-form-button-clear > img,
 .task-form-button-create > img {
