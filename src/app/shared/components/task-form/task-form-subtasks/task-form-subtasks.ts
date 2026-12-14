@@ -22,6 +22,13 @@ export class TaskFormSubtasks {
     /** Text in the edit input of the subtask that is being edited. */
     editTitle = '';
 
+    /** Empties the input and closes the edit input, called when the task form is cleared. */
+    reset() {
+        this.subtaskTitle = '';
+        this.editTitle = '';
+        this.editIndex.set(-1);
+    }
+
     /** Adds the entered text as a new subtask and empties the input. */
     addSubtask() {
         const title = this.subtaskTitle.trim();

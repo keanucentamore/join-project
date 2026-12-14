@@ -54,15 +54,7 @@ export class TaskForm {
     isCategoryOpen = signal(false);
 
     /** Values the user enters in the form, medium is the preselected priority. */
-    formData = {
-        title: '',
-        description: '',
-        dueDate: '',
-        priority: 'medium' as TaskPriority,
-        assignedTo: [] as number[],
-        category: '' as TaskCategory | '',
-        subtasks: [] as Subtask[],
-    };
+    formData = this.getEmptyFormData();
 
     /** Error message of each required field, empty while the field is valid. */
     errors = signal({
@@ -128,6 +120,26 @@ export class TaskForm {
             (category) => category.value == this.formData.category,
         );
         return selected ? selected.label : 'Select task category';
+    }
+
+    /** Empties all fields, removes the error messages and closes the dropdowns. */
+    clearForm() {
+        this.formData = this.getEmptyFormData();
+        this.errors.set({ title: '', dueDate: '', category: '' });
+        this.closeDropdowns();
+    }
+
+    /** Returns the values of an empty form. */
+    private getEmptyFormData() {
+        return {
+            title: '',
+            description: '',
+            dueDate: '',
+            priority: 'medium' as TaskPriority,
+            assignedTo: [] as number[],
+            category: '' as TaskCategory | '',
+            subtasks: [] as Subtask[],
+        };
     }
 
     /** Checks the form and saves the task, the create button is disabled meanwhile. */
