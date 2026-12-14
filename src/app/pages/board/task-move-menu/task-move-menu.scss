@@ -1,0 +1,50 @@
+@use '../../../join_style/variables' as v;
+
+/* ---------- Hintergrund ---------- */
+
+// Abgedunkelte Fläche; ein Tipp darauf schließt das Menü
+.task-move-menu-backdrop {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background-color: v.$color-backdrop;
+}
+
+/* ---------- Menü ---------- */
+
+.task-move-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 240px;
+    max-width: 100%;
+    padding: 24px;
+    border-radius: 20px;
+    background-color: v.$color-white;
+    box-shadow: v.$shadow-soft;
+}
+
+.task-move-menu-title {
+    margin-bottom: 8px;
+    color: v.$color-primary;
+    font-size: v.$font-size-t6;
+    font-weight: 700;
+}
+
+.task-move-menu-option {
+    padding: 12px 16px;
+    border-radius: 10px;
+    background-color: transparent;
+    color: v.$color-primary;
+    font-size: v.$font-size-body;
+    text-align: left;
+    transition: background-color 100ms;
+}
+
+.task-move-menu-option:hover {
+    background-color: v.$color-hover-background;
+}

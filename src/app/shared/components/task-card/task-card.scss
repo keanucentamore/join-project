@@ -11,6 +11,7 @@
     background-color: v.$color-white;
     box-shadow: v.$shadow-task-card;
     cursor: pointer;
+    position: relative;
 }
 
 /* ---------- Kategorie ---------- */
@@ -25,6 +26,28 @@
 
 .task-card-category-technical {
     background-color: v.$color-category-technical-task;
+}
+
+/* ---------- Verschieben (nur Handy) ---------- */
+
+// Button oben rechts, öffnet das Menü zum Verschieben; am Desktop gibt es Drag & Drop
+.task-card-move {
+    display: none;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: transparent;
+    transition: background-color 100ms;
+}
+
+.task-card-move:hover {
+    background-color: v.$color-hover-background;
 }
 
 /* ---------- Titel und Beschreibung ---------- */
@@ -134,4 +157,12 @@
 .task-card-priority {
     flex-shrink: 0;
     width: 17px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-mobile) {
+    .task-card-move {
+        display: flex;
+    }
 }
