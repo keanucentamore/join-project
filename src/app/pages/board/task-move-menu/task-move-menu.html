@@ -1,0 +1,15 @@
+<div class="task-move-menu-backdrop" (click)="closed.emit()">
+    <div
+        class="task-move-menu"
+        role="dialog"
+        aria-label="Move task"
+        (click)="$event.stopPropagation()"
+    >
+        <h2 class="task-move-menu-title">Move to</h2>
+        @for (column of targetColumns(); track column.status) {
+            <button class="task-move-menu-option" type="button" (click)="moved.emit(column.status)">
+                {{ column.title }}
+            </button>
+        }
+    </div>
+</div>

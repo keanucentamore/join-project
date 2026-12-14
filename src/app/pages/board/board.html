@@ -37,6 +37,7 @@
                 <div class="board-column-tasks">
                     @for (task of getTasksByStatus(column.status); track task.id) {
                         <app-task-card
+                            (moveClicked)="openMoveMenu(task.id)"
                             [task]="task"
                             tabindex="0"
                             draggable="true"
@@ -66,4 +67,13 @@
 
 @if (toastMessage()) {
     <div class="board-toast" role="status">{{ toastMessage() }}</div>
+}
+
+@if (movingTask(); as task) {
+    <app-task-move-menu
+        [task]="task"
+        [columns]="columns"
+        (moved)="moveTask($event)"
+        (closed)="closeMoveMenu()"
+    />
 }

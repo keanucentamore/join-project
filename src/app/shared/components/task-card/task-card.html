@@ -1,4 +1,13 @@
 <article class="task-card">
+    <button
+        class="task-card-move"
+        type="button"
+        aria-label="Move task to another column"
+        (click)="openMoveMenu($event)"
+        (keydown.enter)="$event.stopPropagation()"
+    >
+        <img src="assets/icons/move.svg" alt="" />
+    </button>
     <span
         class="task-card-category"
         [class.task-card-category-technical]="task().category == 'technical-task'"
