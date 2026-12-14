@@ -7,9 +7,11 @@
     display: flex;
 }
 
-// Nimmt die Breite ein, die neben der Sidebar frei bleibt
+// Nimmt die Breite ein, die neben der Sidebar frei bleibt;
+// min-width hält den Bereich auf dieser Breite, auch wenn eine Seite breiter ist
 .app-content {
     flex: 1;
+    min-width: 0;
 }
 
 // Seiteninhalt bleibt auf breiten Bildschirmen linksbündig und wird nicht breiter als im Figma
@@ -21,10 +23,8 @@
 /* ---------- Responsive ---------- */
 
 @media (max-width: v.$breakpoint-mobile) {
-    // Platz am unteren Rand, damit die Menüleiste keinen Inhalt verdeckt;
-    // min-width hält den Header auf Fensterbreite, auch wenn eine Seite breiter ist
+    // Platz am unteren Rand, damit die Menüleiste keinen Inhalt verdeckt
     .app-content {
-        min-width: 0;
         padding-bottom: v.$mobile-menu-height;
     }
 

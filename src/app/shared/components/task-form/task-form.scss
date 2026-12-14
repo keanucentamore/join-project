@@ -22,12 +22,14 @@
     background-color: v.$color-icon;
 }
 
-// 16px Abstand zwischen den Feldern plus 16px Platz für die Fehlermeldung unter jedem Feld
+// 16px Abstand zwischen den Feldern plus 16px Platz für die Fehlermeldung unter jedem Feld;
+// min-width erlaubt, dass die Spalten auf schmalen Bildschirmen schmaler als 440px werden
 .task-form-column {
     display: flex;
     flex-direction: column;
     gap: 32px;
     width: 440px;
+    min-width: 0;
     max-width: 100%;
 }
 
@@ -199,5 +201,55 @@
 @media (max-width: v.$breakpoint-mobile) {
     .task-form-title {
         font-size: v.$font-size-t2;
+    }
+
+    // Am Handy stehen beide Spalten untereinander, ohne Trennlinie
+    .task-form-columns {
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .task-form-divider {
+        display: none;
+    }
+
+    .task-form-label {
+        font-size: v.$font-size-body;
+    }
+
+    .task-form-input {
+        height: 40px;
+        padding: 8px 16px;
+        font-size: v.$font-size-body;
+    }
+
+    .task-form-textarea {
+        height: 88px;
+    }
+
+    // Die drei Buttons teilen sich die Breite der Spalte gleichmäßig
+    .task-form-priority {
+        flex: 1;
+        width: auto;
+        height: 41px;
+        font-size: v.$font-size-body;
+    }
+
+    .task-form-footer {
+        margin-top: 32px;
+    }
+
+    // Feste Leiste direkt über der Menüleiste, bleibt beim Scrollen stehen;
+    // z-index hält sie über dem Formular, aber unter der Menüleiste (50)
+    .task-form-buttons {
+        position: fixed;
+        bottom: v.$mobile-menu-height;
+        left: 0;
+        z-index: 40;
+        justify-content: flex-end;
+        gap: 32px;
+        width: 100%;
+        padding: 12px v.$content-padding-mobile;
+        background-color: v.$color-background;
     }
 }
