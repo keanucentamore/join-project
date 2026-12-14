@@ -1,0 +1,22 @@
+<footer class="task-form-footer">
+    <p class="task-form-footer-hint">
+        <span class="task-form-footer-required">*</span>This field is required
+    </p>
+    <div class="task-form-footer-buttons" [class.task-form-footer-buttons-fixed]="!inOverlay()">
+        @if (inOverlay()) {
+            <button class="task-form-footer-clear" type="button" (click)="canceled.emit()">
+                Cancel
+                <img src="assets/icons/close.svg" alt="" />
+            </button>
+        } @else {
+            <button class="task-form-footer-clear" type="button" (click)="cleared.emit()">
+                Clear
+                <img src="assets/icons/close.svg" alt="" />
+            </button>
+        }
+        <button class="task-form-footer-create" type="submit" [disabled]="isSaving()">
+            Create Task
+            <img src="assets/icons/check.svg" alt="" />
+        </button>
+    </div>
+</footer>

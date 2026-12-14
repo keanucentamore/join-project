@@ -7,13 +7,14 @@ import { Task, TaskCategory, TaskPriority, TaskStatus } from '../../../interface
 import { ContactService } from '../../services/contact.service';
 import { TaskService } from '../../services/task.service';
 import { findContacts } from '../../utils/find-contacts';
+import { TaskFormFooter } from './task-form-footer/task-form-footer';
 import { TaskFormSubtasks } from './task-form-subtasks/task-form-subtasks';
 import { TaskFormToast } from './task-form-toast/task-form-toast';
 
 /** Form for creating a task, used on the add-task page. */
 @Component({
     host: { '(document:click)': 'closeDropdowns()' },
-    imports: [FormsModule, TaskFormSubtasks, TaskFormToast],
+    imports: [FormsModule, TaskFormFooter, TaskFormSubtasks, TaskFormToast],
     selector: 'app-task-form',
     styleUrl: './task-form.scss',
     templateUrl: './task-form.html',

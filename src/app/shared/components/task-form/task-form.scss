@@ -266,67 +266,6 @@
     background-color: v.$color-priority-low;
 }
 
-/* ---------- Fußzeile ---------- */
-
-// So breit wie beide Spalten mit Trennlinie: 440 + 48 + 1 + 48 + 440
-.task-form-footer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    max-width: 977px;
-    margin-top: 124px;
-}
-
-.task-form-hint > .task-form-required {
-    font-size: v.$font-size-t6;
-}
-
-.task-form-buttons {
-    display: flex;
-    gap: 16px;
-    max-width: 100%;
-}
-
-.task-form-button-clear,
-.task-form-button-create {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 4px;
-    height: 56px;
-    border: 1px solid v.$color-primary;
-    border-radius: 10px;
-    font-size: v.$font-size-t6;
-}
-
-.task-form-button-clear {
-    width: 110px;
-    background-color: v.$color-white;
-    color: v.$color-primary;
-}
-
-.task-form-button-create {
-    width: 183px;
-    background-color: v.$color-primary;
-    color: v.$color-white;
-    font-weight: 700;
-}
-
-.task-form-button-create:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-// Icons stehen wie im Figma in einem Feld von 24 × 24
-.task-form-button-clear > img,
-.task-form-button-create > img {
-    width: 24px;
-    height: 24px;
-    padding: 5px;
-}
-
 /* ---------- Responsive ---------- */
 
 @media (max-width: v.$breakpoint-mobile) {
@@ -377,23 +316,5 @@
         width: auto;
         height: 41px;
         font-size: v.$font-size-body;
-    }
-
-    .task-form-footer {
-        margin-top: 32px;
-    }
-
-    // Feste Leiste direkt über der Menüleiste, bleibt beim Scrollen stehen;
-    // z-index hält sie über dem Formular, aber unter der Menüleiste (50)
-    .task-form-buttons-fixed {
-        position: fixed;
-        bottom: v.$mobile-menu-height;
-        left: 0;
-        z-index: 40;
-        justify-content: flex-end;
-        gap: 32px;
-        width: 100%;
-        padding: 12px v.$content-padding-mobile;
-        background-color: v.$color-background;
     }
 }
