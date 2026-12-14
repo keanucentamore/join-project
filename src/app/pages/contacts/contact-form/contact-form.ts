@@ -3,10 +3,10 @@ import { Contact } from '../../../interfaces/contact';
 import { ContactService } from '../../../shared/services/contact.service';
 import { FormsModule } from '@angular/forms';
 
-/** Namen der drei Eingabefelder des Kontaktformulars. */
+/** Names of the three input fields of the contact form. */
 type ContactFormField = 'name' | 'email' | 'phone';
 
-/** Overlay mit dem Formular, um einen neuen Kontakt anzulegen oder einen bestehenden zu bearbeiten. */
+/** Overlay with the form to add a new contact or edit an existing one. */
 @Component({
     imports: [FormsModule],
     selector: 'app-contact-form',
@@ -16,51 +16,51 @@ type ContactFormField = 'name' | 'email' | 'phone';
 export class ContactForm implements OnInit {
     contactService = inject(ContactService);
 
-    /** Legt fest, ob das Formular einen neuen Kontakt anlegt oder einen bestehenden bearbeitet. */
+    /** Decides whether the form adds a new contact or edits an existing one. */
     mode = input<'add' | 'edit'>('add');
 
-    /** Kontakt, der bearbeitet wird, nur im Bearbeiten-Modus gesetzt. */
+    /** Contact that is being edited, only set in edit mode. */
     contact = input<Contact>();
 
-    /** Werte, die der User in die drei Eingabefelder tippt. */
+    /** Values the user types into the three input fields. */
     formData = {
         name: '',
         email: '',
         phone: '',
     };
 
-    /** Fehlermeldung jedes Felds, leer solange das Feld gültig ist. */
+    /** Error message of each field, empty while the field is valid. */
     errors = signal({
         name: '',
         email: '',
         phone: '',
     });
 
-    /** Meldung, die erscheint, wenn Supabase den Kontakt nicht speichern konnte. */
+    /** Message that appears when Supabase could not save the contact. */
     saveError = signal('');
 
-    /** True, während der Kontakt gespeichert wird, sperrt den Speichern-Button. */
+    /** True while the contact is being saved, disables the save button. */
     isSaving = signal(false);
 
-    /** Vor- und Nachname: mindestens zwei Wörter, nur Buchstaben, Bindestriche und Apostrophe. */
+    /** First and last name: at least two words, only letters, hyphens and apostrophes. */
     private namePattern = /^[a-zA-ZÀ-ÖØ-öø-ÿ'-]+(\s+[a-zA-ZÀ-ÖØ-öø-ÿ'-]+)+$/;
 
-    /** E-Mail-Adresse mit Text vor und nach dem @ und einer Domain-Endung wie .de. */
+    /** Email address with text before and after the @ and a domain ending like .de. */
     private emailPattern = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
 
-    /** Telefonnummer: optional + am Anfang, dann mindestens sechs Ziffern, Leerzeichen erlaubt. */
+    /** Phone number: optional + at the start, then at least six digits, spaces allowed. */
     private phonePattern = /^\+?\d[\d ]{5,}$/;
 
-    /** Meldet der Kontaktseite, dass das Overlay schließen soll. */
+    /** Tells the contacts page that the overlay should close. */
     closed = output();
 
-    /** Meldet der Kontaktseite, welche Erfolgsmeldung sie zeigen soll. */
+    /** Tells the contacts page which success message it should show. */
     saved = output<string>();
 
-    /** Meldet der Kontaktseite, dass der bearbeitete Kontakt gelöscht werden soll. */
+    /** Tells the contacts page that the edited contact should be deleted. */
     deleted = output();
 
-    /** Füllt beim Öffnen die Felder mit den Daten des bearbeiteten Kontakts. */
+    /** Fills the fields with the data of the edited contact when the form opens. */
     ngOnInit() {
         const editedContact = this.contact();
         if (this.mode() == 'edit' && editedContact) {
@@ -72,13 +72,13 @@ export class ContactForm implements OnInit {
         }
     }
 
-    /** Prüft ein Feld und speichert seine Fehlermeldung im errors-Signal. */
+    /** Checks one field and stores its error message in the errors signal. */
     validateField(field: ContactFormField) {
         const message = this.getErrorMessage(field);
         this.errors.update((errors) => ({ ...errors, [field]: message }));
     }
 
-    /** Prüft alle Felder und gibt true zurück, wenn das ganze Formular gültig ist. */
+    /** Checks all fields and returns true if the whole form is valid. */
     validateAll(): boolean {
         this.validateField('name');
         this.validateField('email');
@@ -87,44 +87,51 @@ export class ContactForm implements OnInit {
         return errors.name == '' && errors.email == '' && errors.phone == '';
     }
 
-    /** Prüft ein Feld beim Tippen erneut, aber nur wenn es schon einen Fehler zeigt. */
+    /** Checks a field again while typing, but only if it already shows an error. */
     revalidateField(field: ContactFormField) {
         if (this.errors()[field]) {
             this.validateField(field);
         }
     }
 
-    /** Prüft das Formular, speichert den Kontakt in Supabase und schließt bei Erfolg das Overlay. */
+    /** Checks the form, saves the contact and closes the overlay on success. */
     async onSubmit() {
-        if (this.isSaving()) {
-            return;
-        }
-        if (!this.validateAll()) {
+        if (this.isSaving() || !this.validateAll()) {
             return;
         }
         this.saveError.set('');
-        const name = this.formData.name.trim();
-        const email = this.formData.email.trim();
-        const phone = this.formData.phone.trim();
-        const editedContact = this.contact();
         this.isSaving.set(true);
-        if (this.mode() == 'edit' && editedContact) {
-            await this.contactService.updateContact(editedContact.id, name, email, phone);
-        } else {
-            await this.contactService.addContact(name, email, phone);
-        }
+        await this.saveContact();
         this.isSaving.set(false);
         if (this.contactService.status() == 'error') {
             this.saveError.set('The contact could not be saved. Please try again.');
             return;
         }
-        const message = this.mode() == 'add' ? 'Contact successfully created' : 'Contact successfully updated';
+        this.finishSave();
+    }
+
+    /** Adds a new contact or updates the edited one with the trimmed form values. */
+    private async saveContact() {
+        const name = this.formData.name.trim();
+        const email = this.formData.email.trim();
+        const phone = this.formData.phone.trim();
+        const editedContact = this.contact();
+        if (this.mode() == 'edit' && editedContact) {
+            await this.contactService.updateContact(editedContact.id, name, email, phone);
+        } else {
+            await this.contactService.addContact(name, email, phone);
+        }
+    }
+
+    /** Tells the contacts page which toast to show and closes the overlay. */
+    private finishSave() {
+        const message =
+            this.mode() == 'add' ? 'Contact successfully created' : 'Contact successfully updated';
         this.saved.emit(message);
         this.closed.emit();
     }
 
-
-    /** Gibt die Fehlermeldung für ein Feld zurück, oder einen leeren Text, wenn der Wert gültig ist. */
+    /** Returns the error message for a field, or an empty text if the value is valid. */
     private getErrorMessage(field: ContactFormField): string {
         const value = this.formData[field].trim();
         if (value == '') {

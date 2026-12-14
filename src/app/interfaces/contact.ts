@@ -1,13 +1,13 @@
-/** Beschreibt einen Kontakt, so wie er in der Datenbank gespeichert ist. */
+/** Describes a contact as it is stored in the database. */
 export interface Contact {
-    /** Eindeutige Nummer, die die Datenbank dem Kontakt gibt. */
+    /** Unique number that the database gives the contact. */
     id: number;
-    /** Vor- und Nachname des Kontakts. */
+    /** First and last name of the contact. */
     name: string;
-    /** E-Mail-Adresse des Kontakts. */
+    /** Email address of the contact. */
     email: string;
-    /** Telefonnummer des Kontakts. */
+    /** Phone number of the contact. */
     phone: string;
-    /** Hex-Farbe des Kreises mit den Initialen des Kontakts. */
+    /** Hex color of the circle with the initials of the contact. */
     color: string;
 }

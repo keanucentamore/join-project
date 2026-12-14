@@ -4,7 +4,7 @@ import { ContactForm } from './contact-form/contact-form';
 import { Contact } from '../../interfaces/contact';
 import { ContactGroup } from './contact-group';
 
-/** Seite mit der Kontaktliste und den Details eines Kontakts. */
+/** Page with the contact list and the details of one contact. */
 @Component({
     imports: [ContactForm],
     selector: 'app-contacts',
@@ -14,59 +14,59 @@ import { ContactGroup } from './contact-group';
 export class Contacts {
     contactService = inject(ContactService);
 
-    /** Alle Kontakte, die der Contact-Service aus Supabase geladen hat. */
+    /** All contacts that the contact service loaded from Supabase. */
     contacts = this.contactService.contacts;
 
-    /** Ladezustand der Kontakte, für Rückmeldungen in der Liste. */
+    /** Loading state of the contacts, used for messages in the list. */
     status = this.contactService.status;
 
-    /** Kontakte alphabetisch nach Namen sortiert. */
+    /** Contacts sorted alphabetically by name. */
     sortedContacts = computed(() =>
         [...this.contacts()].sort((a, b) => a.name.localeCompare(b.name, 'de')),
     );
 
-    /** Sortierte Kontakte, gruppiert nach dem Anfangsbuchstaben ihres Namens. */
+    /** Sorted contacts, grouped by the first letter of their name. */
     contactGroups = computed(() => this.groupByFirstLetter(this.sortedContacts()));
 
-    /** Id des Kontakts in der Detailansicht, oder null, wenn keiner ausgewählt ist. */
+    /** Id of the contact in the detail view, or null if none is selected. */
     selectedContactId = signal<number | null>(null);
 
-    /** Der Kontakt, der gerade in der Detailansicht gezeigt wird. */
+    /** The contact that is currently shown in the detail view. */
     selectedContact = computed(() =>
         this.contacts().find((contact) => contact.id == this.selectedContactId()),
     );
 
-    /** Ausgewählter Kontakt als Liste, damit die Details bei jedem Kontaktwechsel neu einfahren. */
+    /** Selected contact as a list, so the details slide in again on every contact change. */
     selectedContactAsList = computed(() => {
         const contact = this.selectedContact();
         return contact ? [contact] : [];
     });
 
-    /** Zeigt die Details des angeklickten Kontakts. */
+    /** Shows the details of the clicked contact. */
     selectContact(id: number) {
         this.selectedContactId.set(id);
     }
 
-    /** Schließt die Detailansicht und zeigt wieder die Kontaktliste (nur am Handy). */
+    /** Closes the detail view and shows the contact list again (mobile only). */
     closeDetail() {
         this.selectedContactId.set(null);
         this.closeOptionsMenu();
     }
 
-    /** True, solange das Optionsmenü mit Bearbeiten und Löschen offen ist (nur am Handy). */
+    /** True while the options menu with edit and delete is open (mobile only). */
     isOptionsMenuOpen = signal(false);
 
-    /** Öffnet das Optionsmenü des ausgewählten Kontakts (nur am Handy). */
+    /** Opens the options menu of the selected contact (mobile only). */
     openOptionsMenu() {
         this.isOptionsMenuOpen.set(true);
     }
 
-    /** Schließt das Optionsmenü des ausgewählten Kontakts (nur am Handy). */
+    /** Closes the options menu of the selected contact (mobile only). */
     closeOptionsMenu() {
         this.isOptionsMenuOpen.set(false);
     }
 
-    /** Teilt sortierte Kontakte in Gruppen mit gleichem Anfangsbuchstaben auf. */
+    /** Splits sorted contacts into groups with the same first letter. */
     private groupByFirstLetter(contacts: Contact[]): ContactGroup[] {
         const groups: ContactGroup[] = [];
         for (const contact of contacts) {
@@ -81,38 +81,38 @@ export class Contacts {
         return groups;
     }
 
-    /** Modus des Kontaktformulars, oder null, solange das Formular geschlossen ist. */
+    /** Mode of the contact form, or null while the form is closed. */
     formMode = signal<'add' | 'edit' | null>(null);
 
-    /** Text der Toast-Meldung, leer solange kein Toast zu sehen ist. */
+    /** Text of the toast message, empty while no toast is shown. */
     toastMessage = signal('');
 
-    /** Timer, der den Toast ausblendet; wird gemerkt, um ihn bei einem neuen Toast neu zu starten. */
+    /** Timer that hides the toast, kept to restart it when a new toast appears. */
     private toastTimer?: ReturnType<typeof setTimeout>;
 
-    /** Öffnet das leere Formular, um einen neuen Kontakt anzulegen. */
+    /** Opens the empty form to add a new contact. */
     openAddForm() {
         this.formMode.set('add');
     }
 
-    /** Öffnet das Formular, um den ausgewählten Kontakt zu bearbeiten. */
+    /** Opens the form to edit the selected contact. */
     openEditForm() {
         this.formMode.set('edit');
     }
 
-    /** Schließt das Kontaktformular. */
+    /** Closes the contact form. */
     closeForm() {
         this.formMode.set(null);
     }
 
-    /** Zeigt drei Sekunden lang eine kurze Erfolgsmeldung. */
+    /** Shows a short success message for three seconds. */
     showToast(message: string) {
         clearTimeout(this.toastTimer);
         this.toastMessage.set(message);
         this.toastTimer = setTimeout(() => this.toastMessage.set(''), 3000);
     }
 
-    /** Löscht den ausgewählten Kontakt in Supabase, schließt das Formular und zeigt einen Toast. */
+    /** Deletes the selected contact in Supabase, closes the form and shows a toast. */
     async deleteSelectedContact() {
         const id = this.selectedContactId();
         if (id == null) {
