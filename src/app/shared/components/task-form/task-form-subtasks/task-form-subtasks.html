@@ -17,6 +17,7 @@
         >
             <img src="assets/icons/close.svg" alt="" />
         </button>
+        <span class="task-form-subtasks-divider"></span>
         <button
             class="task-form-subtasks-button"
             type="button"
@@ -30,7 +31,10 @@
 @if (subtasks().length > 0) {
     <ul class="task-form-subtasks-list">
         @for (subtask of subtasks(); track $index) {
-            <li class="task-form-subtasks-item">
+            <li
+                class="task-form-subtasks-item"
+                [class.task-form-subtasks-item-editing]="editIndex() == $index"
+            >
                 @if (editIndex() == $index) {
                     <input
                         class="task-form-subtasks-edit"

@@ -1,12 +1,140 @@
 @use '../../../../join_style/variables' as v;
 
+/* ---------- Eingabefeld ---------- */
+
+// Der Rahmen liegt um Eingabe und Icons zusammen, damit X und Haken im Feld stehen
+.task-form-subtasks-field {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 48px;
+    padding: 12px 16px;
+    border: 1px solid v.$color-input-border;
+    border-radius: 10px;
+    background-color: v.$color-white;
+    transition: border-color 100ms;
+}
+
+.task-form-subtasks-field:focus-within {
+    border-color: v.$color-accent-dark;
+}
+
+// min-width erlaubt, dass die Eingabe neben den Icons schmaler wird
+.task-form-subtasks-input {
+    flex: 1;
+    min-width: 0;
+    border: unset;
+    outline: none;
+    background-color: transparent;
+    font-family: inherit;
+    font-size: v.$font-size-t6;
+    line-height: 1.2;
+}
+
+.task-form-subtasks-input::placeholder {
+    color: v.$color-border;
+}
+
+.task-form-subtasks-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+}
+
+// Senkrechte Linie zwischen X und Haken
+.task-form-subtasks-divider {
+    width: 1px;
+    height: 24px;
+    background-color: v.$color-border;
+}
+
 /* ---------- Liste ---------- */
+
+.task-form-subtasks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+    list-style: none;
+}
+
+// min-height statt height, damit ein langer Titel umbrechen kann, statt aus der Zeile zu laufen
+.task-form-subtasks-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 32px;
+    padding: 4px 16px;
+    border-radius: 10px;
+    font-size: v.$font-size-body;
+    transition: background-color 100ms;
+}
+
+.task-form-subtasks-item:hover {
+    background-color: v.$color-hover-background;
+}
+
+.task-form-subtasks-title {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+// Aufzählungspunkt vor dem Titel
+.task-form-subtasks-title::before {
+    content: '•';
+    margin-right: 8px;
+}
 
 // Stift und Mülleimer erscheinen erst, wenn die Maus über der Zeile steht
 .task-form-subtasks-actions {
     display: none;
+    gap: 4px;
 }
 
 .task-form-subtasks-item:hover > .task-form-subtasks-actions {
     display: flex;
+}
+
+/* ---------- Bearbeiten ---------- */
+
+// Weiße Zeile mit Linie unten, auch wenn die Maus darüber steht;
+// unten 1px weniger Innenabstand, damit die Zeile mit der Linie 32px hoch bleibt
+.task-form-subtasks-item-editing,
+.task-form-subtasks-item-editing:hover {
+    padding-bottom: 3px;
+    border-bottom: 1px solid v.$color-accent-dark;
+    border-radius: 0;
+    background-color: v.$color-white;
+}
+
+.task-form-subtasks-edit {
+    flex: 1;
+    min-width: 0;
+    border: unset;
+    outline: none;
+    background-color: transparent;
+    font-family: inherit;
+    font-size: v.$font-size-body;
+}
+
+.task-form-subtasks-edit-actions {
+    display: flex;
+    gap: 4px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-mobile) {
+    .task-form-subtasks-field {
+        height: 43px;
+        padding: 8px 16px;
+    }
+
+    .task-form-subtasks-input {
+        font-size: v.$font-size-body;
+    }
 }
