@@ -1,0 +1,203 @@
+@use '../../../join_style/variables' as v;
+
+/* ---------- Überschrift ---------- */
+
+.task-form-title {
+    margin-bottom: 48px;
+    font-size: v.$font-size-t1;
+    font-weight: 700;
+}
+
+/* ---------- Felder ---------- */
+
+// Linke und rechte Spalte nebeneinander, dazwischen die Trennlinie
+.task-form-columns {
+    display: flex;
+    gap: 48px;
+}
+
+// Senkrechte Linie zwischen den Spalten, so hoch wie die längere Spalte
+.task-form-divider {
+    width: 1px;
+    background-color: v.$color-icon;
+}
+
+// 16px Abstand zwischen den Feldern plus 16px Platz für die Fehlermeldung unter jedem Feld
+.task-form-column {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 440px;
+    max-width: 100%;
+}
+
+// Label steht über seinem Eingabefeld
+.task-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.task-form-label {
+    color: v.$color-primary;
+    font-size: v.$font-size-t6;
+}
+
+// Stern hinter dem Label eines Pflichtfelds
+.task-form-required {
+    color: v.$color-error;
+}
+
+.task-form-input {
+    height: 48px;
+    padding: 12px 21px;
+    border: 1px solid v.$color-input-border;
+    border-radius: 10px;
+    outline: none;
+    background-color: v.$color-white;
+    font-family: inherit;
+    font-size: v.$font-size-t6;
+    line-height: 1.2;
+    transition: border-color 100ms;
+}
+
+.task-form-input::placeholder {
+    color: v.$color-border;
+}
+
+.task-form-input:focus {
+    border-color: v.$color-accent-dark;
+}
+
+// Beschreibung: höher als die anderen Felder, nur in der Höhe ziehbar
+.task-form-textarea {
+    height: 120px;
+    padding: 18px 16px;
+    resize: vertical;
+}
+
+/* ---------- Priorität ---------- */
+
+.task-form-priorities {
+    display: flex;
+    gap: 16px;
+}
+
+.task-form-priority {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 136px;
+    height: 56px;
+    border-radius: 10px;
+    background-color: v.$color-white;
+    box-shadow: v.$shadow-overlay;
+    color: v.$color-black;
+    font-size: v.$font-size-t6;
+    transition:
+        background-color 100ms,
+        box-shadow 100ms;
+}
+
+.task-form-priority:hover {
+    box-shadow: v.$shadow-floating;
+}
+
+.task-form-priority > img {
+    width: 20px;
+}
+
+// Weißes Icon ist nur im gewählten Button zu sehen
+.task-form-priority-icon-white {
+    display: none;
+}
+
+// Gewählter Button: Farbfläche statt Schatten, weiße fette Schrift, weißes Icon
+.task-form-priority-active,
+.task-form-priority-active:hover {
+    box-shadow: none;
+    color: v.$color-white;
+    font-weight: 700;
+}
+
+.task-form-priority-active > .task-form-priority-icon {
+    display: none;
+}
+
+.task-form-priority-active > .task-form-priority-icon-white {
+    display: block;
+}
+
+.task-form-priority-active.task-form-priority-urgent {
+    background-color: v.$color-priority-urgent;
+}
+
+.task-form-priority-active.task-form-priority-medium {
+    background-color: v.$color-priority-medium;
+}
+
+.task-form-priority-active.task-form-priority-low {
+    background-color: v.$color-priority-low;
+}
+
+/* ---------- Fußzeile ---------- */
+
+// So breit wie beide Spalten mit Trennlinie: 440 + 48 + 1 + 48 + 440
+.task-form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 977px;
+    margin-top: 124px;
+}
+
+.task-form-hint > .task-form-required {
+    font-size: v.$font-size-t6;
+}
+
+.task-form-buttons {
+    display: flex;
+    gap: 16px;
+}
+
+.task-form-button-clear,
+.task-form-button-create {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    height: 56px;
+    border: 1px solid v.$color-primary;
+    border-radius: 10px;
+    font-size: v.$font-size-t6;
+}
+
+.task-form-button-clear {
+    width: 110px;
+    background-color: v.$color-white;
+    color: v.$color-primary;
+}
+
+.task-form-button-create {
+    width: 183px;
+    background-color: v.$color-primary;
+    color: v.$color-white;
+    font-weight: 700;
+}
+
+// Icons stehen wie im Figma in einem Feld von 24 × 24
+.task-form-button-clear > img,
+.task-form-button-create > img {
+    width: 24px;
+    height: 24px;
+    padding: 5px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-mobile) {
+    .task-form-title {
+        font-size: v.$font-size-t2;
+    }
+}
