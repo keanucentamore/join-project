@@ -75,6 +75,15 @@
     background-color: v.$color-accent;
 }
 
+/* ---------- Suche ---------- */
+
+// Hinweis, wenn kein Task zum Suchbegriff passt
+.board-no-results {
+    margin-bottom: 24px;
+    color: v.$color-icon;
+    font-size: v.$font-size-t6;
+}
+
 /* ---------- Spalten ---------- */
 
 .board-columns {

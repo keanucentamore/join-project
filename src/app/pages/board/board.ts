@@ -4,10 +4,11 @@ import { TaskService } from '../../shared/services/task.service';
 import { TaskCard } from '../../shared/components/task-card/task-card';
 import { TaskDetail } from './task-detail/task-detail';
 import { TaskMoveMenu } from './task-move-menu/task-move-menu';
+import { FormsModule } from '@angular/forms';
 
 /** Kanban board that shows all tasks in four columns. */
 @Component({
-    imports: [TaskCard, TaskDetail, TaskMoveMenu],
+    imports: [TaskCard, TaskDetail, TaskMoveMenu, FormsModule],
     selector: 'app-board',
     styleUrl: './board.scss',
     templateUrl: './board.html',
@@ -53,9 +54,24 @@ export class Board {
     /** The task whose move menu is open. */
     movingTask = computed(() => this.tasks().find((task) => task.id == this.movingTaskId()));
 
+    /** Text typed into the search field. */
+    searchTerm = signal('');
+
+    /** Tasks whose title or description contain the search term, or all tasks if it is empty. */
+    filteredTasks = computed(() => {
+        const term = this.searchTerm().trim().toLowerCase();
+        if (term == '') {
+            return this.tasks();
+        }
+        return this.tasks().filter((task) => this.matchesSearch(task, term));
+    });
+
+    /** Tells whether a search is active but no task matches it. */
+    noResults = computed(() => this.searchTerm().trim() != '' && this.filteredTasks().length == 0);
+
     /** Returns the tasks that belong in the column with the given status. */
     getTasksByStatus(status: TaskStatus): Task[] {
-        return this.tasks().filter((task) => task.status == status);
+        return this.filteredTasks().filter((task) => task.status == status);
     }
 
     /** Opens the detail overlay of the clicked task. */
@@ -154,5 +170,12 @@ export class Board {
         clearTimeout(this.toastTimer);
         this.toastMessage.set(message);
         this.toastTimer = setTimeout(() => this.toastMessage.set(''), 3000);
+    }
+
+    /** Tells whether the title or description of a task contains the search term. */
+    private matchesSearch(task: Task, term: string): boolean {
+        const title = task.title.toLowerCase();
+        const description = task.description.toLowerCase();
+        return title.includes(term) || description.includes(term);
     }
 }
