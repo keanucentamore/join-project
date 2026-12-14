@@ -51,6 +51,12 @@ export class TaskForm {
     /** Text in the subtask input that is not added to the list yet. */
     subtaskTitle = '';
 
+    /** Position of the subtask that is being edited, -1 if none is. */
+    editIndex = signal(-1);
+
+    /** Text in the edit input of the subtask that is being edited. */
+    editTitle = '';
+
     /** Selects the priority of the clicked button. */
     setPriority(priority: TaskPriority) {
         this.formData.priority = priority;
@@ -129,5 +135,24 @@ export class TaskForm {
      */
     deleteSubtask(index: number) {
         this.formData.subtasks.splice(index, 1);
+        this.editIndex.set(-1);
+    }
+
+    /**
+     * Opens one subtask for editing and copies its title into the edit input.
+     * @param index - Position of the subtask in the list.
+     */
+    startEdit(index: number) {
+        this.editTitle = this.formData.subtasks[index].title;
+        this.editIndex.set(index);
+    }
+
+    /** Saves the edited title if it is not empty and closes the edit input. */
+    saveEdit() {
+        const title = this.editTitle.trim();
+        if (title.length > 0) {
+            this.formData.subtasks[this.editIndex()].title = title;
+        }
+        this.editIndex.set(-1);
     }
 }

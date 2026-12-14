@@ -195,24 +195,58 @@
                         <ul class="task-form-subtask-list">
                             @for (subtask of formData.subtasks; track $index) {
                                 <li class="task-form-subtask-item">
-                                    <span class="task-form-subtask-title">{{ subtask.title }}</span>
-                                    <div class="task-form-subtask-actions">
-                                        <button
-                                            class="task-form-subtask-button"
-                                            type="button"
-                                            aria-label="Edit subtask"
+                                    @if (editIndex() == $index) {
+                                        <input
+                                            class="task-form-subtask-edit"
+                                            type="text"
+                                            name="subtaskEdit"
+                                            aria-label="Edit subtask title"
+                                            [(ngModel)]="editTitle"
+                                            (keydown.enter)="saveEdit(); $event.preventDefault()"
+                                        />
+                                        <div class="task-form-subtask-edit-actions">
+                                            <button
+                                                class="task-form-subtask-button"
+                                                type="button"
+                                                aria-label="Delete subtask"
+                                                (click)="deleteSubtask($index)"
+                                            >
+                                                <img src="assets/icons/delete.svg" alt="" />
+                                            </button>
+                                            <button
+                                                class="task-form-subtask-button"
+                                                type="button"
+                                                aria-label="Save subtask"
+                                                (click)="saveEdit()"
+                                            >
+                                                <img src="assets/icons/check-dark.svg" alt="" />
+                                            </button>
+                                        </div>
+                                    } @else {
+                                        <span
+                                            class="task-form-subtask-title"
+                                            (dblclick)="startEdit($index)"
+                                            >{{ subtask.title }}</span
                                         >
-                                            <img src="assets/icons/edit.svg" alt="" />
-                                        </button>
-                                        <button
-                                            class="task-form-subtask-button"
-                                            type="button"
-                                            aria-label="Delete subtask"
-                                            (click)="deleteSubtask($index)"
-                                        >
-                                            <img src="assets/icons/delete.svg" alt="" />
-                                        </button>
-                                    </div>
+                                        <div class="task-form-subtask-actions">
+                                            <button
+                                                class="task-form-subtask-button"
+                                                type="button"
+                                                aria-label="Edit subtask"
+                                                (click)="startEdit($index)"
+                                            >
+                                                <img src="assets/icons/edit.svg" alt="" />
+                                            </button>
+                                            <button
+                                                class="task-form-subtask-button"
+                                                type="button"
+                                                aria-label="Delete subtask"
+                                                (click)="deleteSubtask($index)"
+                                            >
+                                                <img src="assets/icons/delete.svg" alt="" />
+                                            </button>
+                                        </div>
+                                    }
                                 </li>
                             }
                         </ul>
