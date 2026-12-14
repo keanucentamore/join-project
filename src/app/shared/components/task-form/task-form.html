@@ -180,25 +180,12 @@
                 </div>
             </div>
         </div>
-        <footer class="task-form-footer">
-            <p class="task-form-hint">
-                <span class="task-form-required">*</span>This field is required
-            </p>
-            <div class="task-form-buttons">
-                <button
-                    class="task-form-button-clear"
-                    type="button"
-                    (click)="clearForm(); subtasks.reset()"
-                >
-                    Clear
-                    <img src="assets/icons/close.svg" alt="" />
-                </button>
-                <button class="task-form-button-create" type="submit" [disabled]="isSaving()">
-                    Create Task
-                    <img src="assets/icons/check.svg" alt="" />
-                </button>
-            </div>
-        </footer>
+        <app-task-form-footer
+            [inOverlay]="inOverlay()"
+            [isSaving]="isSaving()"
+            (canceled)="canceled.emit()"
+            (cleared)="clearForm(); subtasks.reset()"
+        />
     </form>
     @if (toast() != '') {
         <app-task-form-toast [type]="toast() == 'saved' ? 'saved' : 'error'" />

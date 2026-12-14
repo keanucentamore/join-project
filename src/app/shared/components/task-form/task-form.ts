@@ -1,24 +1,25 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Contact } from '../../../interfaces/contact';
 import { Subtask } from '../../../interfaces/subtask';
-import { Task, TaskCategory, TaskPriority } from '../../../interfaces/task';
+import { Task, TaskCategory, TaskPriority, TaskStatus } from '../../../interfaces/task';
 import { ContactService } from '../../services/contact.service';
 import { TaskService } from '../../services/task.service';
 import { findContacts } from '../../utils/find-contacts';
+import { TaskFormFooter } from './task-form-footer/task-form-footer';
 import { TaskFormSubtasks } from './task-form-subtasks/task-form-subtasks';
 import { TaskFormToast } from './task-form-toast/task-form-toast';
 
 /** Form for creating a task, used on the add-task page. */
 @Component({
     host: { '(document:click)': 'closeDropdowns()' },
-    imports: [FormsModule, TaskFormSubtasks, TaskFormToast],
+    imports: [FormsModule, TaskFormFooter, TaskFormSubtasks, TaskFormToast],
     selector: 'app-task-form',
     styleUrl: './task-form.scss',
     templateUrl: './task-form.html',
 })
-export class TaskForm {
+export class TaskForm implements OnInit {
     /** Provides the contacts a task can be assigned to. */
     contactService = inject(ContactService);
 
@@ -40,6 +41,21 @@ export class TaskForm {
 
     /** Opens the board after a task has been saved. */
     router = inject(Router);
+
+    /** Board column the new task is saved in, to do unless the board passes another one. */
+    status = input<TaskStatus>('todo');
+
+    /** True inside the overlay, there the buttons are not a fixed bar on mobile. */
+    inOverlay = input(false);
+
+    /** Task that is edited, null while a new task is created. */
+    task = input<Task | null>(null);
+
+    /** Tells the overlay that the cancel button was clicked. */
+    canceled = output<void>();
+
+    /** Tells the overlay that the task is saved and the toast was shown. */
+    saved = output<void>();
 
     /** True while the task is being saved, disables the create button. */
     isSaving = signal(false);
@@ -122,6 +138,30 @@ export class TaskForm {
         return selected ? selected.label : 'Select task category';
     }
 
+    /** Fills the form with the values of the task that is edited. */
+    ngOnInit() {
+        const task = this.task();
+        if (task) {
+            this.formData = this.getFormDataOf(task);
+        }
+    }
+
+    /**
+     * Returns the values of a task as form values, the lists are copied so the task stays unchanged.
+     * @param task - Task that is edited.
+     */
+    private getFormDataOf(task: Task) {
+        return {
+            title: task.title,
+            description: task.description,
+            dueDate: task.dueDate,
+            priority: task.priority,
+            assignedTo: task.assignedTo.slice(),
+            category: task.category as TaskCategory | '',
+            subtasks: JSON.parse(JSON.stringify(task.subtasks)) as Subtask[],
+        };
+    }
+
     /** Empties all fields, removes the error messages and closes the dropdowns. */
     clearForm() {
         this.formData = this.getEmptyFormData();
@@ -148,7 +188,11 @@ export class TaskForm {
             return;
         }
         this.isSaving.set(true);
-        await this.taskService.addTask(this.buildTask());
+        if (this.task()) {
+            await this.taskService.updateTask(this.buildTask());
+        } else {
+            await this.taskService.addTask(this.buildTask());
+        }
         this.showResult();
     }
 
@@ -161,19 +205,26 @@ export class TaskForm {
             return;
         }
         this.toast.set('saved');
-        setTimeout(() => this.router.navigate(['/board']), 1000);
+        setTimeout(() => this.leaveForm(), 1000);
     }
 
-    /** Returns the form values as a task for the to-do column, the database assigns the id. */
+    /** Tells the overlay that the task is saved and opens the board. */
+    private leaveForm() {
+        this.saved.emit();
+        this.router.navigate(['/board']);
+    }
+
+    /** Returns the form values as a task, an edited task keeps its id and its column. */
     private buildTask(): Task {
+        const task = this.task();
         return {
-            id: 0,
+            id: task ? task.id : 0,
             title: this.formData.title.trim(),
             description: this.formData.description.trim(),
             dueDate: this.formData.dueDate,
             priority: this.formData.priority,
             category: this.formData.category as TaskCategory,
-            status: 'todo',
+            status: task ? task.status : this.status(),
             assignedTo: this.formData.assignedTo,
             subtasks: this.formData.subtasks,
         };
