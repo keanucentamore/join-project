@@ -71,6 +71,10 @@
     transition: background-color 320ms;
 }
 
+.board-add-button:hover {
+    background-color: v.$color-accent;
+}
+
 /* ---------- Suche ---------- */
 
 // Hinweis, wenn kein Task zum Suchbegriff passt
@@ -78,10 +82,6 @@
     margin-bottom: 24px;
     color: v.$color-icon;
     font-size: v.$font-size-t6;
-}
-
-.board-add-button:hover {
-    background-color: v.$color-accent;
 }
 
 /* ---------- Spalten ---------- */
