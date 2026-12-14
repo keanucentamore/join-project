@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { Contact } from '../../../interfaces/contact';
 import { Subtask } from '../../../interfaces/subtask';
 import { Task, TaskCategory, TaskPriority } from '../../../interfaces/task';
@@ -7,11 +8,12 @@ import { ContactService } from '../../services/contact.service';
 import { TaskService } from '../../services/task.service';
 import { findContacts } from '../../utils/find-contacts';
 import { TaskFormSubtasks } from './task-form-subtasks/task-form-subtasks';
+import { TaskFormToast } from './task-form-toast/task-form-toast';
 
 /** Form for creating a task, used on the add-task page. */
 @Component({
     host: { '(document:click)': 'closeDropdowns()' },
-    imports: [FormsModule, TaskFormSubtasks],
+    imports: [FormsModule, TaskFormSubtasks, TaskFormToast],
     selector: 'app-task-form',
     styleUrl: './task-form.scss',
     templateUrl: './task-form.html',
@@ -36,8 +38,14 @@ export class TaskForm {
     /** Saves the new task in Supabase. */
     taskService = inject(TaskService);
 
+    /** Opens the board after a task has been saved. */
+    router = inject(Router);
+
     /** True while the task is being saved, disables the create button. */
     isSaving = signal(false);
+
+    /** Which toast is shown: none, the success message or the error message. */
+    toast = signal<'' | 'saved' | 'error'>('');
 
     /** True while the assigned-to dropdown is open. */
     isAssignedOpen = signal(false);
@@ -129,7 +137,19 @@ export class TaskForm {
         }
         this.isSaving.set(true);
         await this.taskService.addTask(this.buildTask());
-        this.isSaving.set(false);
+        this.showResult();
+    }
+
+    /** Shows the toast, opens the board after one second or enables the button again on error. */
+    private showResult() {
+        if (this.taskService.status() == 'error') {
+            this.isSaving.set(false);
+            this.toast.set('error');
+            setTimeout(() => this.toast.set(''), 3000);
+            return;
+        }
+        this.toast.set('saved');
+        setTimeout(() => this.router.navigate(['/board']), 1000);
     }
 
     /** Returns the form values as a task for the to-do column, the database assigns the id. */

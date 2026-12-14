@@ -196,4 +196,7 @@
             </div>
         </footer>
     </form>
+    @if (toast() != '') {
+        <app-task-form-toast [type]="toast() == 'saved' ? 'saved' : 'error'" />
+    }
 </section>
