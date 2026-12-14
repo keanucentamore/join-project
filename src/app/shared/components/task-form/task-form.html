@@ -1,66 +1,87 @@
 <section class="task-form">
     <h1 class="task-form-title">Add Task</h1>
     <form class="task-form-fields" novalidate>
-        <div class="task-form-column">
-            <label class="task-form-field">
-                <span class="task-form-label">Title<span class="task-form-required">*</span></span>
-                <input
-                    class="task-form-input"
-                    type="text"
-                    name="title"
-                    placeholder="Enter a title"
-                    [(ngModel)]="formData.title"
-                />
-            </label>
-            <label class="task-form-field">
-                <span class="task-form-label">Description</span>
-                <textarea
-                    class="task-form-input task-form-textarea"
-                    name="description"
-                    placeholder="Enter a Description"
-                    [(ngModel)]="formData.description"
-                ></textarea>
-            </label>
-            <label class="task-form-field">
-                <span class="task-form-label"
-                    >Due date<span class="task-form-required">*</span></span
-                >
-                <input
-                    class="task-form-input"
-                    type="date"
-                    name="dueDate"
-                    [(ngModel)]="formData.dueDate"
-                />
-            </label>
-        </div>
-        <span class="task-form-divider"></span>
-        <div class="task-form-column">
-            <div class="task-form-field">
-                <span class="task-form-label">Priority</span>
-                <div class="task-form-priorities">
-                    @for (priority of priorities; track priority.value) {
-                        <button
-                            class="task-form-priority"
-                            type="button"
-                            [class]="'task-form-priority-' + priority.value"
-                            [class.task-form-priority-active]="formData.priority == priority.value"
-                            (click)="setPriority(priority.value)"
-                        >
-                            {{ priority.label }}
-                            <img
-                                class="task-form-priority-icon"
-                                [src]="'assets/icons/priority-' + priority.value + '.svg'"
-                                alt=""
-                            />
-                            <img
-                                class="task-form-priority-icon-white"
-                                [src]="'assets/icons/priority-' + priority.value + '-white.svg'"
-                                alt=""
-                            />
-                        </button>
-                    }
+        <div class="task-form-columns">
+            <div class="task-form-column">
+                <label class="task-form-field">
+                    <span class="task-form-label"
+                        >Title<span class="task-form-required">*</span></span
+                    >
+                    <input
+                        class="task-form-input"
+                        type="text"
+                        name="title"
+                        placeholder="Enter a title"
+                        [(ngModel)]="formData.title"
+                    />
+                </label>
+                <label class="task-form-field">
+                    <span class="task-form-label">Description</span>
+                    <textarea
+                        class="task-form-input task-form-textarea"
+                        name="description"
+                        placeholder="Enter a Description"
+                        [(ngModel)]="formData.description"
+                    ></textarea>
+                </label>
+                <label class="task-form-field">
+                    <span class="task-form-label"
+                        >Due date<span class="task-form-required">*</span></span
+                    >
+                    <input
+                        class="task-form-input"
+                        type="date"
+                        name="dueDate"
+                        [(ngModel)]="formData.dueDate"
+                    />
+                </label>
+            </div>
+            <span class="task-form-divider"></span>
+            <div class="task-form-column">
+                <div class="task-form-field">
+                    <span class="task-form-label">Priority</span>
+                    <div class="task-form-priorities">
+                        @for (priority of priorities; track priority.value) {
+                            <button
+                                class="task-form-priority"
+                                type="button"
+                                [class]="'task-form-priority-' + priority.value"
+                                [class.task-form-priority-active]="
+                                    formData.priority == priority.value
+                                "
+                                (click)="setPriority(priority.value)"
+                            >
+                                {{ priority.label }}
+                                <img
+                                    class="task-form-priority-icon"
+                                    [src]="'assets/icons/priority-' + priority.value + '.svg'"
+                                    alt=""
+                                />
+                                <img
+                                    class="task-form-priority-icon-white"
+                                    [src]="'assets/icons/priority-' + priority.value + '-white.svg'"
+                                    alt=""
+                                />
+                            </button>
+                        }
+                    </div>
                 </div>
             </div>
         </div>
+        <footer class="task-form-footer">
+            <p class="task-form-hint">
+                <span class="task-form-required">*</span>This field is required
+            </p>
+            <div class="task-form-buttons">
+                <button class="task-form-button-clear" type="button">
+                    Clear
+                    <img src="assets/icons/close.svg" alt="" />
+                </button>
+                <button class="task-form-button-create" type="submit">
+                    Create Task
+                    <img src="assets/icons/check.svg" alt="" />
+                </button>
+            </div>
+        </footer>
     </form>
 </section>

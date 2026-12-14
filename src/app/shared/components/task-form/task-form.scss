@@ -11,7 +11,7 @@
 /* ---------- Felder ---------- */
 
 // Linke und rechte Spalte nebeneinander, dazwischen die Trennlinie
-.task-form-fields {
+.task-form-columns {
     display: flex;
     gap: 48px;
 }
@@ -139,6 +139,59 @@
 
 .task-form-priority-active.task-form-priority-low {
     background-color: v.$color-priority-low;
+}
+
+/* ---------- Fußzeile ---------- */
+
+// So breit wie beide Spalten mit Trennlinie: 440 + 48 + 1 + 48 + 440
+.task-form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 977px;
+    margin-top: 124px;
+}
+
+.task-form-hint > .task-form-required {
+    font-size: v.$font-size-t6;
+}
+
+.task-form-buttons {
+    display: flex;
+    gap: 16px;
+}
+
+.task-form-button-clear,
+.task-form-button-create {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    height: 56px;
+    border: 1px solid v.$color-primary;
+    border-radius: 10px;
+    font-size: v.$font-size-t6;
+}
+
+.task-form-button-clear {
+    width: 110px;
+    background-color: v.$color-white;
+    color: v.$color-primary;
+}
+
+.task-form-button-create {
+    width: 183px;
+    background-color: v.$color-primary;
+    color: v.$color-white;
+    font-weight: 700;
+}
+
+// Icons stehen wie im Figma in einem Feld von 24 × 24
+.task-form-button-clear > img,
+.task-form-button-create > img {
+    width: 24px;
+    height: 24px;
+    padding: 5px;
 }
 
 /* ---------- Responsive ---------- */
