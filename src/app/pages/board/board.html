@@ -3,7 +3,13 @@
         <h1 class="board-title">Board</h1>
         <div class="board-actions">
             <label class="board-search">
-                <input class="board-search-input" type="text" placeholder="Find Task" />
+                <input
+                    class="board-search-input"
+                    type="text"
+                    placeholder="Find Task"
+                    aria-label="Find task"
+                    [(ngModel)]="searchTerm"
+                />
                 <span class="board-search-divider"></span>
                 <img src="assets/icons/search.svg" alt="" />
             </label>
@@ -13,7 +19,9 @@
             </button>
         </div>
     </div>
-
+    @if (noResults()) {
+        <p class="board-no-results" role="status">No results found</p>
+    }
     <div class="board-columns">
         @for (column of columns; track column.status) {
             <div
