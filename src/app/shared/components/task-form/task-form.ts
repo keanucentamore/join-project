@@ -5,11 +5,12 @@ import { Subtask } from '../../../interfaces/subtask';
 import { TaskCategory, TaskPriority } from '../../../interfaces/task';
 import { ContactService } from '../../services/contact.service';
 import { findContacts } from '../../utils/find-contacts';
+import { TaskFormSubtasks } from './task-form-subtasks/task-form-subtasks';
 
 /** Form for creating a task, used on the add-task page. */
 @Component({
     host: { '(document:click)': 'closeDropdowns()' },
-    imports: [FormsModule],
+    imports: [FormsModule, TaskFormSubtasks],
     selector: 'app-task-form',
     styleUrl: './task-form.scss',
     templateUrl: './task-form.html',
@@ -47,15 +48,6 @@ export class TaskForm {
         category: '' as TaskCategory | '',
         subtasks: [] as Subtask[],
     };
-
-    /** Text in the subtask input that is not added to the list yet. */
-    subtaskTitle = '';
-
-    /** Position of the subtask that is being edited, -1 if none is. */
-    editIndex = signal(-1);
-
-    /** Text in the edit input of the subtask that is being edited. */
-    editTitle = '';
 
     /** Selects the priority of the clicked button. */
     setPriority(priority: TaskPriority) {
@@ -113,46 +105,5 @@ export class TaskForm {
             (category) => category.value == this.formData.category,
         );
         return selected ? selected.label : 'Select task category';
-    }
-
-    /** Adds the entered text as a new subtask and empties the input. */
-    addSubtask() {
-        const title = this.subtaskTitle.trim();
-        if (title.length > 0) {
-            this.formData.subtasks.push({ title: title, done: false });
-        }
-        this.subtaskTitle = '';
-    }
-
-    /** Empties the subtask input without adding anything. */
-    clearSubtask() {
-        this.subtaskTitle = '';
-    }
-
-    /**
-     * Removes one subtask from the list.
-     * @param index - Position of the subtask in the list.
-     */
-    deleteSubtask(index: number) {
-        this.formData.subtasks.splice(index, 1);
-        this.editIndex.set(-1);
-    }
-
-    /**
-     * Opens one subtask for editing and copies its title into the edit input.
-     * @param index - Position of the subtask in the list.
-     */
-    startEdit(index: number) {
-        this.editTitle = this.formData.subtasks[index].title;
-        this.editIndex.set(index);
-    }
-
-    /** Saves the edited title if it is not empty and closes the edit input. */
-    saveEdit() {
-        const title = this.editTitle.trim();
-        if (title.length > 0) {
-            this.formData.subtasks[this.editIndex()].title = title;
-        }
-        this.editIndex.set(-1);
     }
 }

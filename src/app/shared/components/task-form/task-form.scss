@@ -185,17 +185,6 @@
     font-size: v.$font-size-body;
 }
 
-/* ---------- Subtasks ---------- */
-
-// Stift und Mülleimer erscheinen erst, wenn die Maus über der Zeile steht
-.task-form-subtask-actions {
-    display: none;
-}
-
-.task-form-subtask-item:hover > .task-form-subtask-actions {
-    display: flex;
-}
-
 /* ---------- Priorität ---------- */
 
 .task-form-priorities {

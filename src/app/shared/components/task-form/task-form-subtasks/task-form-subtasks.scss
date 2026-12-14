@@ -1,0 +1,12 @@
+@use '../../../../join_style/variables' as v;
+
+/* ---------- Liste ---------- */
+
+// Stift und Mülleimer erscheinen erst, wenn die Maus über der Zeile steht
+.task-form-subtasks-actions {
+    display: none;
+}
+
+.task-form-subtasks-item:hover > .task-form-subtasks-actions {
+    display: flex;
+}

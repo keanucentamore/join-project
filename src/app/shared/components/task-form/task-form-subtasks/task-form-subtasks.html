@@ -1,0 +1,87 @@
+<div class="task-form-subtasks-field">
+    <input
+        class="task-form-subtasks-input"
+        type="text"
+        name="subtask"
+        placeholder="Add new subtask"
+        aria-label="Subtask"
+        [(ngModel)]="subtaskTitle"
+        (keydown.enter)="addSubtask(); $event.preventDefault()"
+    />
+    @if (subtaskTitle.length > 0) {
+        <button
+            class="task-form-subtasks-button"
+            type="button"
+            aria-label="Clear subtask"
+            (click)="clearSubtask()"
+        >
+            <img src="assets/icons/close.svg" alt="" />
+        </button>
+        <button
+            class="task-form-subtasks-button"
+            type="button"
+            aria-label="Add subtask"
+            (click)="addSubtask()"
+        >
+            <img src="assets/icons/check-dark.svg" alt="" />
+        </button>
+    }
+</div>
+@if (subtasks().length > 0) {
+    <ul class="task-form-subtasks-list">
+        @for (subtask of subtasks(); track $index) {
+            <li class="task-form-subtasks-item">
+                @if (editIndex() == $index) {
+                    <input
+                        class="task-form-subtasks-edit"
+                        type="text"
+                        name="subtaskEdit"
+                        aria-label="Edit subtask title"
+                        [(ngModel)]="editTitle"
+                        (keydown.enter)="saveEdit(); $event.preventDefault()"
+                    />
+                    <div class="task-form-subtasks-edit-actions">
+                        <button
+                            class="task-form-subtasks-button"
+                            type="button"
+                            aria-label="Delete subtask"
+                            (click)="deleteSubtask($index)"
+                        >
+                            <img src="assets/icons/delete.svg" alt="" />
+                        </button>
+                        <button
+                            class="task-form-subtasks-button"
+                            type="button"
+                            aria-label="Save subtask"
+                            (click)="saveEdit()"
+                        >
+                            <img src="assets/icons/check-dark.svg" alt="" />
+                        </button>
+                    </div>
+                } @else {
+                    <span class="task-form-subtasks-title" (dblclick)="startEdit($index)">{{
+                        subtask.title
+                    }}</span>
+                    <div class="task-form-subtasks-actions">
+                        <button
+                            class="task-form-subtasks-button"
+                            type="button"
+                            aria-label="Edit subtask"
+                            (click)="startEdit($index)"
+                        >
+                            <img src="assets/icons/edit.svg" alt="" />
+                        </button>
+                        <button
+                            class="task-form-subtasks-button"
+                            type="button"
+                            aria-label="Delete subtask"
+                            (click)="deleteSubtask($index)"
+                        >
+                            <img src="assets/icons/delete.svg" alt="" />
+                        </button>
+                    </div>
+                }
+            </li>
+        }
+    </ul>
+}
