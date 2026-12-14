@@ -122,4 +122,12 @@ export class TaskForm {
     clearSubtask() {
         this.subtaskTitle = '';
     }
+
+    /**
+     * Removes one subtask from the list.
+     * @param index - Position of the subtask in the list.
+     */
+    deleteSubtask(index: number) {
+        this.formData.subtasks.splice(index, 1);
+    }
 }

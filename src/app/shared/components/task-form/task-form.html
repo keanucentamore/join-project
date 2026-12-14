@@ -191,6 +191,32 @@
                             </button>
                         }
                     </div>
+                    @if (formData.subtasks.length > 0) {
+                        <ul class="task-form-subtask-list">
+                            @for (subtask of formData.subtasks; track $index) {
+                                <li class="task-form-subtask-item">
+                                    <span class="task-form-subtask-title">{{ subtask.title }}</span>
+                                    <div class="task-form-subtask-actions">
+                                        <button
+                                            class="task-form-subtask-button"
+                                            type="button"
+                                            aria-label="Edit subtask"
+                                        >
+                                            <img src="assets/icons/edit.svg" alt="" />
+                                        </button>
+                                        <button
+                                            class="task-form-subtask-button"
+                                            type="button"
+                                            aria-label="Delete subtask"
+                                            (click)="deleteSubtask($index)"
+                                        >
+                                            <img src="assets/icons/delete.svg" alt="" />
+                                        </button>
+                                    </div>
+                                </li>
+                            }
+                        </ul>
+                    }
                 </div>
             </div>
         </div>
