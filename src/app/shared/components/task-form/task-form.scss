@@ -334,6 +334,10 @@
         height: 88px;
     }
 
+    .task-form-dropdown-toggle {
+        height: 48px;
+    }
+
     // Am Handy schiebt die Liste den Inhalt nach unten, sonst verdeckt die Leiste mit den Buttons sie
     .task-form-dropdown-list {
         position: static;
