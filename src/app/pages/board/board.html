@@ -13,7 +13,12 @@
                 <span class="board-search-divider"></span>
                 <img src="assets/icons/search.svg" alt="" />
             </label>
-            <button class="board-add-button" type="button" aria-label="Add task">
+            <button
+                class="board-add-button"
+                type="button"
+                aria-label="Add task"
+                (click)="openAddTask('todo')"
+            >
                 <span class="board-add-text">Add task</span>
                 <img src="assets/icons/add-white.svg" alt="" />
             </button>
@@ -37,6 +42,7 @@
                             class="board-column-add"
                             type="button"
                             [attr.aria-label]="'Add task to ' + column.title"
+                            (click)="openAddTask(column.status)"
                         >
                             <img src="assets/icons/plus.svg" alt="" />
                         </button>
@@ -71,6 +77,10 @@
 
 @if (selectedTask(); as task) {
     <app-task-detail [task]="task" (closed)="closeTask()" (deleted)="deleteSelectedTask()" />
+}
+
+@if (addTaskStatus(); as status) {
+    <app-task-form-overlay [status]="status" (closed)="closeAddTask()" />
 }
 
 @if (toastMessage()) {

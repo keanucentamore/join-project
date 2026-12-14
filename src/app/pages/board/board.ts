@@ -5,10 +5,11 @@ import { TaskCard } from '../../shared/components/task-card/task-card';
 import { TaskDetail } from './task-detail/task-detail';
 import { TaskMoveMenu } from './task-move-menu/task-move-menu';
 import { FormsModule } from '@angular/forms';
+import { TaskFormOverlay } from '../../shared/components/task-form/task-form-overlay/task-form-overlay';
 
 /** Kanban board that shows all tasks in four columns. */
 @Component({
-    imports: [TaskCard, TaskDetail, TaskMoveMenu, FormsModule],
+    imports: [TaskCard, TaskDetail, TaskMoveMenu, FormsModule, TaskFormOverlay],
     selector: 'app-board',
     styleUrl: './board.scss',
     templateUrl: './board.html',
@@ -68,6 +69,19 @@ export class Board {
 
     /** Tells whether a search is active but no task matches it. */
     noResults = computed(() => this.searchTerm().trim() != '' && this.filteredTasks().length == 0);
+
+    /** Status of the column the add task overlay saves into, or null while it is closed. */
+    addTaskStatus = signal<TaskStatus | null>(null);
+
+    /** Opens the add task overlay for the column with the given status. */
+    openAddTask(status: TaskStatus) {
+        this.addTaskStatus.set(status);
+    }
+
+    /** Closes the add task overlay. */
+    closeAddTask() {
+        this.addTaskStatus.set(null);
+    }
 
     /** Returns the tasks that belong in the column with the given status. */
     getTasksByStatus(status: TaskStatus): Task[] {

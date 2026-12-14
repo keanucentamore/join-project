@@ -1,4 +1,4 @@
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Contact } from '../../../interfaces/contact';
@@ -43,6 +43,9 @@ export class TaskForm {
 
     /** Board column the new task is saved in, to do unless the board passes another one. */
     status = input<TaskStatus>('todo');
+
+    /** Tells the overlay that the task is saved and the toast was shown. */
+    saved = output<void>();
 
     /** True while the task is being saved, disables the create button. */
     isSaving = signal(false);
@@ -164,7 +167,13 @@ export class TaskForm {
             return;
         }
         this.toast.set('saved');
-        setTimeout(() => this.router.navigate(['/board']), 1000);
+        setTimeout(() => this.leaveForm(), 1000);
+    }
+
+    /** Tells the overlay that the task is saved and opens the board. */
+    private leaveForm() {
+        this.saved.emit();
+        this.router.navigate(['/board']);
     }
 
     /** Returns the form values as a task for the given column, the database assigns the id. */
