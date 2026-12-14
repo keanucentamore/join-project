@@ -1,0 +1,16 @@
+@use '../../../join_style/variables' as v;
+
+/* ---------- Überschrift ---------- */
+
+.task-form-title {
+    font-size: v.$font-size-t1;
+    font-weight: 700;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-mobile) {
+    .task-form-title {
+        font-size: v.$font-size-t2;
+    }
+}
