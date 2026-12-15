@@ -8,6 +8,6 @@ import { Component, input } from '@angular/core';
     templateUrl: './task-form-toast.html',
 })
 export class TaskFormToast {
-    /** Decides whether the toast reports a saved task or a failed save. */
-    type = input<'saved' | 'error'>('saved');
+    /** Decides whether the toast reports a new task, a changed task or a failed save. */
+    type = input<'saved' | 'updated' | 'error'>('saved');
 }

@@ -1,5 +1,5 @@
 <section class="task-form">
-    <h1 class="task-form-title">Add Task</h1>
+    <h1 class="task-form-title">{{ task() ? 'Edit Task' : 'Add Task' }}</h1>
     <form class="task-form-fields" novalidate (ngSubmit)="onSubmit()">
         <div class="task-form-columns">
             <div class="task-form-column">
@@ -182,12 +182,13 @@
         </div>
         <app-task-form-footer
             [inOverlay]="inOverlay()"
+            [isEditing]="task() != null"
             [isSaving]="isSaving()"
             (canceled)="canceled.emit()"
             (cleared)="clearForm(); subtasks.reset()"
         />
     </form>
-    @if (toast() != '') {
-        <app-task-form-toast [type]="toast() == 'saved' ? 'saved' : 'error'" />
+    @if (toast(); as type) {
+        <app-task-form-toast [type]="type" />
     }
 </section>

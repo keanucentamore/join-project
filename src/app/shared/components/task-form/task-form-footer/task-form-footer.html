@@ -23,7 +23,7 @@
             </button>
         }
         <button class="task-form-footer-create" type="submit" [disabled]="isSaving()">
-            Create Task
+            {{ isEditing() ? 'Save' : 'Create Task' }}
             <img src="assets/icons/check.svg" alt="" />
         </button>
     </div>
