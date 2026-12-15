@@ -29,6 +29,9 @@ export class TaskDetail {
     /** Tells the board that the user wants to delete this task. */
     deleted = output<void>();
 
+    /** Tells the board that the user wants to edit this task. */
+    edited = output<void>();
+
     /** Gives access to all contacts and to the initials of a name. */
     contactService = inject(ContactService);
 

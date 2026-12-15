@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { TaskStatus } from '../../../../interfaces/task';
+import { Task, TaskStatus } from '../../../../interfaces/task';
 import { TaskForm } from '../task-form';
 
 /** Overlay that shows the task form above the board. */
@@ -12,6 +12,9 @@ import { TaskForm } from '../task-form';
 export class TaskFormOverlay {
     /** Board column the new task is saved in, passed on to the task form. */
     status = input<TaskStatus>('todo');
+
+    /** Task that is edited, passed on to the task form; null while a new task is created. */
+    task = input<Task | null>(null);
 
     /** Tells the board that the overlay should close. */
     closed = output<void>();

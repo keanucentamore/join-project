@@ -11,6 +11,7 @@
         <app-task-form
             [inOverlay]="true"
             [status]="status()"
+            [task]="task()"
             (canceled)="closed.emit()"
             (saved)="closed.emit()"
         />

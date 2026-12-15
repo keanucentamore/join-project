@@ -76,11 +76,20 @@
 </section>
 
 @if (selectedTask(); as task) {
-    <app-task-detail [task]="task" (closed)="closeTask()" (deleted)="deleteSelectedTask()" />
+    <app-task-detail
+        [task]="task"
+        (closed)="closeTask()"
+        (deleted)="deleteSelectedTask()"
+        (edited)="editSelectedTask()"
+    />
 }
 
 @if (addTaskStatus(); as status) {
     <app-task-form-overlay [status]="status" (closed)="closeAddTask()" />
+}
+
+@if (editingTask(); as task) {
+    <app-task-form-overlay [task]="task" (closed)="closeEditTask()" />
 }
 
 @if (toastMessage()) {
