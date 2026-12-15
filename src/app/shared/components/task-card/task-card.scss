@@ -154,6 +154,12 @@
     font-size: v.$font-size-hint;
 }
 
+// Plus hinter den Kreisen, wenn mehr als drei Kontakte zugewiesen sind
+.task-card-avatar-more {
+    background-color: v.$color-primary;
+    font-size: v.$font-size-body;
+}
+
 .task-card-priority {
     flex-shrink: 0;
     width: 17px;
