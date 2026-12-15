@@ -44,6 +44,13 @@
     width: 32px;
     height: 32px;
     margin-bottom: -32px;
+    border-radius: 50%;
+    background-color: v.$color-white;
+    transition: background-color 100ms;
+}
+
+.task-form-overlay-close:hover {
+    background-color: v.$color-hover-background;
 }
 
 /* ---------- Responsive ---------- */

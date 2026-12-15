@@ -116,6 +116,12 @@
     color: v.$color-black;
 }
 
+// Laut Figma wird der Rand des geschlossenen Felds beim Hover heller (#e7e7e7);
+// das offene und das ungültige Feld behalten ihre Randfarbe
+.task-form-dropdown-toggle:hover:not(.task-form-dropdown-toggle-open, .task-form-input-error) {
+    border-color: v.$color-menu-text;
+}
+
 .task-form-dropdown-toggle-open {
     border-color: v.$color-accent-dark;
 }
