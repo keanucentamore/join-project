@@ -1,4 +1,4 @@
-import { Component, input, signal } from '@angular/core';
+import { Component, ElementRef, effect, input, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Subtask } from '../../../../interfaces/subtask';
 
@@ -21,6 +21,14 @@ export class TaskFormSubtasks {
 
     /** Text in the edit input of the subtask that is being edited. */
     editTitle = '';
+
+    /** Edit input in the template, undefined while no subtask is being edited. */
+    editInput = viewChild<ElementRef<HTMLInputElement>>('editInput');
+
+    /** Puts the cursor into the edit input as soon as it appears. */
+    constructor() {
+        effect(() => this.editInput()?.nativeElement.focus());
+    }
 
     /** Empties the input and closes the edit input, called when the task form is cleared. */
     reset() {
