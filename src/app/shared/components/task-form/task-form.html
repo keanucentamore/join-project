@@ -1,5 +1,7 @@
 <section class="task-form">
-    <h1 class="task-form-title">{{ task() ? 'Edit Task' : 'Add Task' }}</h1>
+    <h1 class="task-form-title" [class.task-form-title-overlay]="inOverlay()">
+        {{ task() ? 'Edit Task' : 'Add Task' }}
+    </h1>
     <form class="task-form-fields" novalidate (ngSubmit)="onSubmit()">
         <div class="task-form-columns">
             <div class="task-form-column">

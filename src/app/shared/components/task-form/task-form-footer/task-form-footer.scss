@@ -13,6 +13,11 @@
     margin-top: 124px;
 }
 
+// Im Overlay ist der Abstand zu den Feldern laut Figma größer als auf der Seite
+.task-form-footer-overlay {
+    margin-top: 152px;
+}
+
 .task-form-footer-required {
     color: v.$color-error;
     font-size: v.$font-size-t6;

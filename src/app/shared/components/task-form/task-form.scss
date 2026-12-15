@@ -8,6 +8,11 @@
     font-weight: 700;
 }
 
+// Im Overlay beginnt das Formular laut Figma 37px unter der Überschrift
+.task-form-title-overlay {
+    margin-bottom: 37px;
+}
+
 /* ---------- Felder ---------- */
 
 // Linke und rechte Spalte nebeneinander, dazwischen die Trennlinie
@@ -270,6 +275,7 @@
 
 @media (max-width: v.$breakpoint-mobile) {
     .task-form-title {
+        margin-bottom: 48px;
         font-size: v.$font-size-t2;
     }
 
