@@ -99,6 +99,11 @@
     display: flex;
 }
 
+// Linie zwischen Stift und Mülleimer: dunkler als im Eingabefeld, weil die Zeile grau ist
+.task-form-subtasks-divider-list {
+    background-color: v.$color-divider;
+}
+
 /* ---------- Bearbeiten ---------- */
 
 // Weiße Zeile mit Linie unten, auch wenn die Maus darüber steht;
