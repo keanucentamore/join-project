@@ -4,6 +4,9 @@ import { ContactService } from '../../services/contact.service';
 import { findContacts } from '../../utils/find-contacts';
 import { getCategoryLabel, getPriorityIcon } from '../../utils/task-labels';
 
+/** Highest number of contacts a card shows before a plus replaces the rest. */
+const MAX_VISIBLE_CONTACTS = 3;
+
 /** Small card that shows the most important facts of one task on the board. */
 @Component({
     imports: [],
@@ -25,6 +28,12 @@ export class TaskCard {
     assignedContacts = computed(() =>
         findContacts(this.contactService.contacts(), this.task().assignedTo),
     );
+
+    /** The first assigned contacts, as many as the card shows. */
+    visibleContacts = computed(() => this.assignedContacts().slice(0, MAX_VISIBLE_CONTACTS));
+
+    /** True if more contacts are assigned than the card shows. */
+    hasMoreContacts = computed(() => this.assignedContacts().length > MAX_VISIBLE_CONTACTS);
 
     /** Readable label of the task category. */
     categoryLabel = computed(() => getCategoryLabel(this.task().category));
