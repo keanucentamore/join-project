@@ -2,9 +2,17 @@
     <p class="task-form-footer-hint">
         <span class="task-form-footer-required">*</span>This field is required
     </p>
-    <div class="task-form-footer-buttons" [class.task-form-footer-buttons-fixed]="!inOverlay()">
+    <div
+        class="task-form-footer-buttons"
+        [class.task-form-footer-buttons-fixed]="!inOverlay()"
+        [class.task-form-footer-buttons-overlay]="inOverlay()"
+    >
         @if (inOverlay()) {
-            <button class="task-form-footer-clear" type="button" (click)="canceled.emit()">
+            <button
+                class="task-form-footer-clear task-form-footer-cancel"
+                type="button"
+                (click)="canceled.emit()"
+            >
                 Cancel
                 <img src="assets/icons/close.svg" alt="" />
             </button>

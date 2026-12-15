@@ -26,6 +26,11 @@
     max-width: 100%;
 }
 
+// Im Overlay stehen die Buttons laut Figma 25px auseinander
+.task-form-footer-buttons-overlay {
+    gap: 25px;
+}
+
 .task-form-footer-clear,
 .task-form-footer-create {
     display: flex;
@@ -42,6 +47,11 @@
     width: 110px;
     background-color: v.$color-white;
     color: v.$color-primary;
+}
+
+// "Cancel" im Overlay ist breiter als "Clear"
+.task-form-footer-cancel {
+    width: 126px;
 }
 
 .task-form-footer-create {
