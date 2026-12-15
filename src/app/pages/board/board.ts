@@ -37,6 +37,12 @@ export class Board {
     /** The task shown in the detail overlay. */
     selectedTask = computed(() => this.tasks().find((task) => task.id == this.selectedTaskId()));
 
+    /** Id of the task that is edited in the form overlay, or null while it is closed. */
+    editingTaskId = signal<number | null>(null);
+
+    /** The task that is edited in the form overlay. */
+    editingTask = computed(() => this.tasks().find((task) => task.id == this.editingTaskId()));
+
     /** Text of the toast message, empty while no toast is shown. */
     toastMessage = signal('');
 
@@ -96,6 +102,18 @@ export class Board {
     /** Closes the detail overlay. */
     closeTask() {
         this.selectedTaskId.set(null);
+    }
+
+    /** Closes the detail overlay and opens the form overlay to edit the selected task. */
+    editSelectedTask() {
+        this.editingTaskId.set(this.selectedTaskId());
+        this.closeTask();
+    }
+
+    /** Closes the form overlay and shows the edited task in the detail overlay again. */
+    closeEditTask() {
+        this.selectedTaskId.set(this.editingTaskId());
+        this.editingTaskId.set(null);
     }
 
     /** Deletes the task shown in the overlay, closes the overlay and shows a toast. */
