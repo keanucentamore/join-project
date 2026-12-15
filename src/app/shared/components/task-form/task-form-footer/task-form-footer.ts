@@ -11,6 +11,9 @@ export class TaskFormFooter {
     /** True inside the overlay, there a cancel button replaces the clear button. */
     inOverlay = input(false);
 
+    /** True while an existing task is edited, changes the text of the create button. */
+    isEditing = input(false);
+
     /** True while the task is being saved, disables the create button. */
     isSaving = input(false);
 

@@ -37,6 +37,7 @@
             >
                 @if (editIndex() == $index) {
                     <input
+                        #editInput
                         class="task-form-subtasks-edit"
                         type="text"
                         name="subtaskEdit"
@@ -75,6 +76,9 @@
                         >
                             <img src="assets/icons/edit.svg" alt="" />
                         </button>
+                        <span
+                            class="task-form-subtasks-divider task-form-subtasks-divider-list"
+                        ></span>
                         <button
                             class="task-form-subtasks-button"
                             type="button"

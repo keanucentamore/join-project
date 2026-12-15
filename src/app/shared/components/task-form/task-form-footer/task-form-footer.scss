@@ -13,6 +13,11 @@
     margin-top: 124px;
 }
 
+// Im Overlay ist der Abstand zu den Feldern laut Figma größer als auf der Seite
+.task-form-footer-overlay {
+    margin-top: 152px;
+}
+
 .task-form-footer-required {
     color: v.$color-error;
     font-size: v.$font-size-t6;
@@ -26,6 +31,11 @@
     max-width: 100%;
 }
 
+// Im Overlay stehen die Buttons laut Figma 25px auseinander
+.task-form-footer-buttons-overlay {
+    gap: 25px;
+}
+
 .task-form-footer-clear,
 .task-form-footer-create {
     display: flex;
@@ -36,6 +46,11 @@
     border: 1px solid v.$color-primary;
     border-radius: 10px;
     font-size: v.$font-size-t6;
+    transition:
+        background-color 100ms,
+        border-color 100ms,
+        box-shadow 100ms,
+        color 100ms;
 }
 
 .task-form-footer-clear {
@@ -44,11 +59,29 @@
     color: v.$color-primary;
 }
 
+// "Cancel" im Overlay ist breiter als "Clear"
+.task-form-footer-cancel {
+    width: 126px;
+}
+
 .task-form-footer-create {
     width: 183px;
     background-color: v.$color-primary;
     color: v.$color-white;
     font-weight: 700;
+}
+
+// Hover wie im Kontaktformular; der innere Schatten macht den Rand 2px breit,
+// ohne dass der Button seine Größe ändert
+.task-form-footer-clear:hover {
+    border-color: v.$color-accent-dark;
+    box-shadow: inset 0 0 0 1px v.$color-accent-dark;
+    color: v.$color-accent-dark;
+}
+
+.task-form-footer-create:hover:not(:disabled) {
+    border-color: v.$color-accent-dark;
+    background-color: v.$color-accent-dark;
 }
 
 .task-form-footer-create:disabled {

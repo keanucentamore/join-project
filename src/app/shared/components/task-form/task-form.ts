@@ -60,8 +60,8 @@ export class TaskForm implements OnInit {
     /** True while the task is being saved, disables the create button. */
     isSaving = signal(false);
 
-    /** Which toast is shown: none, the success message or the error message. */
-    toast = signal<'' | 'saved' | 'error'>('');
+    /** Which toast is shown: none, one of the two success messages or the error message. */
+    toast = signal<'' | 'saved' | 'updated' | 'error'>('');
 
     /** True while the assigned-to dropdown is open. */
     isAssignedOpen = signal(false);
@@ -204,7 +204,7 @@ export class TaskForm implements OnInit {
             setTimeout(() => this.toast.set(''), 3000);
             return;
         }
-        this.toast.set('saved');
+        this.toast.set(this.task() ? 'updated' : 'saved');
         setTimeout(() => this.leaveForm(), 1000);
     }
 
