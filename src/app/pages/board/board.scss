@@ -2,7 +2,11 @@
 
 /* ---------- Seite ---------- */
 
+// Füllt mindestens die Fensterhöhe unter dem Header, damit die Spalten bis unten reichen
 .board {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - #{v.$header-height});
     padding: 80px 64px 32px;
 }
 
@@ -86,9 +90,10 @@
 
 /* ---------- Spalten ---------- */
 
+// Alle Spalten sind gleich hoch, so lässt sich eine Karte auch weit unten ablegen
 .board-columns {
     display: flex;
-    align-items: flex-start;
+    flex: 1;
     gap: 26px;
 }
 
@@ -199,6 +204,7 @@
 
 @media (max-width: v.$breakpoint-mobile) {
     .board {
+        min-height: 0;
         padding: 32px v.$content-padding-mobile;
     }
 
@@ -239,7 +245,6 @@
     // Spalten untereinander
     .board-columns {
         flex-direction: column;
-        align-items: stretch;
         gap: 24px;
     }
 
@@ -284,5 +289,32 @@
         padding: 16px 24px;
         font-size: v.$font-size-body;
         text-align: center;
+    }
+}
+
+@media (min-width: v.$breakpoint-tablet) and (max-width: v.$breakpoint-mobile) {
+    .board {
+        padding: 32px;
+    }
+
+    // Je zwei Spalten nebeneinander
+    .board-columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+    }
+
+    // Karten stehen wie am Desktop untereinander
+    .board-column-tasks {
+        flex-direction: column;
+        margin: 0;
+        padding: 0;
+        overflow-x: visible;
+    }
+
+    .board-drop-highlight,
+    .board-column-tasks > app-task-card,
+    .board-column-empty {
+        flex: none;
     }
 }
