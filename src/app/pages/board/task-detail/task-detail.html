@@ -25,7 +25,7 @@
 
         <div class="task-detail-row">
             <span class="task-detail-label">Due date:</span>
-            <span>{{ task().dueDate | date: 'dd/MM/yyyy' }}</span>
+            <span>{{ task().dueDate | date: 'dd.MM.yyyy' }}</span>
         </div>
 
         <div class="task-detail-row">
@@ -38,39 +38,43 @@
 
         <div class="task-detail-section">
             <span class="task-detail-label">Assigned To:</span>
-            @for (contact of assignedContacts(); track contact.id) {
-                <div class="task-detail-contact">
-                    <span class="task-detail-avatar" [style.background-color]="contact.color">
-                        {{ contactService.getInitials(contact.name) }}
-                    </span>
-                    <span class="task-detail-contact-name">{{ contact.name }}</span>
-                </div>
-            } @empty {
-                <span class="task-detail-empty">No one assigned yet</span>
-            }
+            <div class="task-detail-contacts">
+                @for (contact of assignedContacts(); track contact.id) {
+                    <div class="task-detail-contact">
+                        <span class="task-detail-avatar" [style.background-color]="contact.color">
+                            {{ contactService.getInitials(contact.name) }}
+                        </span>
+                        <span class="task-detail-contact-name">{{ contact.name }}</span>
+                    </div>
+                } @empty {
+                    <span class="task-detail-empty">No one assigned yet</span>
+                }
+            </div>
         </div>
 
         @if (task().subtasks.length > 0) {
             <div class="task-detail-section">
                 <span class="task-detail-label">Subtasks</span>
-                @for (subtask of task().subtasks; track $index) {
-                    <button
-                        class="task-detail-subtask"
-                        type="button"
-                        [attr.aria-pressed]="subtask.done"
-                        (click)="toggleSubtask($index)"
-                    >
-                        <img
-                            [src]="
-                                subtask.done
-                                    ? 'assets/icons/checkbox-checked.svg'
-                                    : 'assets/icons/checkbox.svg'
-                            "
-                            alt=""
-                        />
-                        <span>{{ subtask.title }}</span>
-                    </button>
-                }
+                <div class="task-detail-subtasks">
+                    @for (subtask of task().subtasks; track $index) {
+                        <button
+                            class="task-detail-subtask"
+                            type="button"
+                            [attr.aria-pressed]="subtask.done"
+                            (click)="toggleSubtask($index)"
+                        >
+                            <img
+                                [src]="
+                                    subtask.done
+                                        ? 'assets/icons/checkbox-checked.svg'
+                                        : 'assets/icons/checkbox.svg'
+                                "
+                                alt=""
+                            />
+                            <span>{{ subtask.title }}</span>
+                        </button>
+                    }
+                </div>
             </div>
         }
 

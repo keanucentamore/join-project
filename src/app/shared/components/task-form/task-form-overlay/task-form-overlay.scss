@@ -30,6 +30,11 @@
     box-shadow: v.$shadow-overlay;
 }
 
+// Scrollbalken endet vor den runden Ecken der Karte
+.task-form-overlay::-webkit-scrollbar-track {
+    margin: 24px 0;
+}
+
 /* ---------- Schließen ---------- */
 
 // Steht oben rechts in der Zeile der Überschrift: margin-bottom holt das Formular
@@ -66,5 +71,18 @@
         min-height: 100%;
         padding: 16px;
         border-radius: 0;
+    }
+}
+
+@media (min-width: v.$breakpoint-tablet) and (max-width: v.$breakpoint-mobile) {
+    // Am Tablet ist das Overlay wieder eine Karte mit Rand
+    .task-form-overlay-backdrop {
+        padding: 16px;
+    }
+
+    .task-form-overlay {
+        min-height: 0;
+        padding: 32px;
+        border-radius: 30px;
     }
 }

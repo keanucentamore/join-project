@@ -31,6 +31,11 @@
     animation: task-detail-in 100ms ease-out;
 }
 
+// Scrollbalken endet vor den runden Ecken der Karte
+.task-detail::-webkit-scrollbar-track {
+    margin: 24px 0;
+}
+
 /* ---------- Kopf ---------- */
 
 .task-detail-head {
@@ -111,8 +116,18 @@
     gap: 8px;
 }
 
+// Höchstens drei Zeilen (3 × 56px + 2 × 8px) sind sichtbar, der Rest per Scrollen
+.task-detail-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 184px;
+    overflow-y: auto;
+}
+
 .task-detail-contact {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     gap: 16px;
     padding: 7px 16px;
@@ -140,8 +155,18 @@
     color: v.$color-icon;
 }
 
+// Höchstens drei Zeilen (3 × 36px + 2 × 8px) sind sichtbar, der Rest per Scrollen
+.task-detail-subtasks {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 124px;
+    overflow-y: auto;
+}
+
 .task-detail-subtask {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     gap: 16px;
     padding: 6px 16px;
@@ -235,6 +260,11 @@
 
     .task-detail-row {
         gap: 16px;
+    }
+
+    // Zeilen sind hier nur 48px hoch: 3 × 48px + 2 × 8px
+    .task-detail-contacts {
+        max-height: 160px;
     }
 
     .task-detail-contact,

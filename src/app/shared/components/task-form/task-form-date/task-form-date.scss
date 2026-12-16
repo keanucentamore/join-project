@@ -1,0 +1,79 @@
+@use '../../../../join_style/variables' as v;
+
+/* ---------- Eingabefeld ---------- */
+
+// Der Rahmen liegt um Eingabe und Kalender-Icon zusammen
+.task-form-date {
+    display: flex;
+    position: relative;
+    align-items: center;
+    gap: 4px;
+    height: 48px;
+    padding: 12px 21px;
+    border: 1px solid v.$color-input-border;
+    border-radius: 10px;
+    background-color: v.$color-white;
+    transition: border-color 100ms;
+}
+
+.task-form-date:focus-within {
+    border-color: v.$color-accent-dark;
+}
+
+.task-form-date-error,
+.task-form-date-error:focus-within {
+    border-color: v.$color-error-strong;
+}
+
+.task-form-date-input {
+    flex: 1;
+    min-width: 0;
+    outline: none;
+    background-color: transparent;
+    font-size: v.$font-size-t6;
+    line-height: 1.2;
+}
+
+.task-form-date-input::placeholder {
+    color: v.$color-border;
+}
+
+/* ---------- Kalender ---------- */
+
+.task-form-date-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: transparent;
+    transition: background-color 100ms;
+}
+
+.task-form-date-button:hover {
+    background-color: v.$color-hover-background;
+}
+
+// Unsichtbares Datumsfeld des Browsers: Es liefert nur den Kalender, der unter ihm aufklappt
+.task-form-date-picker {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-mobile) {
+    .task-form-date {
+        height: 40px;
+        padding: 4px 16px;
+    }
+
+    .task-form-date-input {
+        font-size: v.$font-size-body;
+    }
+}

@@ -61,17 +61,21 @@
 
 /* ---------- Liste ---------- */
 
+// Höchstens drei Zeilen (3 × 32px + 2 × 8px) sind sichtbar, der Rest per Scrollen
 .task-form-subtasks-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    max-height: 112px;
     margin-top: 8px;
+    overflow-y: auto;
     list-style: none;
 }
 
 // min-height statt height, damit ein langer Titel umbrechen kann, statt aus der Zeile zu laufen
 .task-form-subtasks-item {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     gap: 4px;
     min-height: 32px;

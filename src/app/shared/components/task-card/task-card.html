@@ -40,8 +40,10 @@
                     {{ contactService.getInitials(contact.name) }}
                 </span>
             }
-            @if (hasMoreContacts()) {
-                <span class="task-card-avatar task-card-avatar-more">+</span>
+            @if (hiddenContactsCount() > 0) {
+                <span class="task-card-avatar task-card-avatar-more"
+                    >+{{ hiddenContactsCount() }}</span
+                >
             }
         </div>
         <img

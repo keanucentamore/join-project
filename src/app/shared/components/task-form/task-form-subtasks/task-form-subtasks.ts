@@ -1,4 +1,14 @@
-import { Component, ElementRef, effect, input, signal, viewChild } from '@angular/core';
+import {
+    Component,
+    ElementRef,
+    Injector,
+    afterNextRender,
+    effect,
+    inject,
+    input,
+    signal,
+    viewChild,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Subtask } from '../../../../interfaces/subtask';
 
@@ -25,6 +35,12 @@ export class TaskFormSubtasks {
     /** Edit input in the template, undefined while no subtask is being edited. */
     editInput = viewChild<ElementRef<HTMLInputElement>>('editInput');
 
+    /** Subtask list in the template, undefined while there are no subtasks. */
+    list = viewChild<ElementRef<HTMLElement>>('list');
+
+    /** Needed to wait for the next rendering outside of the constructor. */
+    private injector = inject(Injector);
+
     /** Puts the cursor into the edit input as soon as it appears. */
     constructor() {
         effect(() => this.editInput()?.nativeElement.focus());
@@ -42,8 +58,15 @@ export class TaskFormSubtasks {
         const title = this.subtaskTitle.trim();
         if (title.length > 0) {
             this.subtasks().push({ title: title, done: false });
+            afterNextRender(() => this.scrollToLastSubtask(), { injector: this.injector });
         }
         this.subtaskTitle = '';
+    }
+
+    /** Scrolls the list to its end, so a new subtask is visible. */
+    private scrollToLastSubtask() {
+        const list = this.list()?.nativeElement;
+        list?.scrollTo({ top: list.scrollHeight });
     }
 
     /** Empties the subtask input without adding anything. */

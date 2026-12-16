@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, input, output, signal } from '@angular/core';
+import { Component, OnInit, inject, input, output, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Contact } from '../../../interfaces/contact';
@@ -7,14 +7,18 @@ import { Task, TaskCategory, TaskPriority, TaskStatus } from '../../../interface
 import { ContactService } from '../../services/contact.service';
 import { TaskService } from '../../services/task.service';
 import { findContacts } from '../../utils/find-contacts';
+import { TaskFormDate } from './task-form-date/task-form-date';
 import { TaskFormFooter } from './task-form-footer/task-form-footer';
 import { TaskFormSubtasks } from './task-form-subtasks/task-form-subtasks';
 import { TaskFormToast } from './task-form-toast/task-form-toast';
 
+/** Highest number of assigned contacts shown as circles before a number like +2 replaces the rest. */
+const MAX_VISIBLE_ASSIGNED = 4;
+
 /** Form for creating a task, used on the add-task page. */
 @Component({
     host: { '(document:click)': 'closeDropdowns()' },
-    imports: [FormsModule, TaskFormFooter, TaskFormSubtasks, TaskFormToast],
+    imports: [FormsModule, TaskFormDate, TaskFormFooter, TaskFormSubtasks, TaskFormToast],
     selector: 'app-task-form',
     styleUrl: './task-form.scss',
     templateUrl: './task-form.html',
@@ -69,6 +73,9 @@ export class TaskForm implements OnInit {
     /** True while the category dropdown is open. */
     isCategoryOpen = signal(false);
 
+    /** Due date field, tells whether something was typed that is not a date. */
+    dueDateField = viewChild(TaskFormDate);
+
     /** Values the user enters in the form, medium is the preselected priority. */
     formData = this.getEmptyFormData();
 
@@ -104,6 +111,16 @@ export class TaskForm implements OnInit {
     /** Returns the assigned contacts, in the order they were assigned. */
     getAssignedContacts(): Contact[] {
         return findContacts(this.contactService.contacts(), this.formData.assignedTo);
+    }
+
+    /** Returns the assigned contacts that are shown as circles below the dropdown. */
+    getVisibleAssigned(): Contact[] {
+        return this.getAssignedContacts().slice(0, MAX_VISIBLE_ASSIGNED);
+    }
+
+    /** Returns how many assigned contacts are not shown as a circle. */
+    getHiddenAssignedCount(): number {
+        return this.getAssignedContacts().length - this.getVisibleAssigned().length;
     }
 
     /** Assigns the clicked contact, or removes the contact if it is already assigned. */
@@ -257,7 +274,8 @@ export class TaskForm implements OnInit {
     /** Returns the error message for the due date, or an empty text if it is today or later. */
     private getDueDateError(): string {
         if (this.formData.dueDate == '') {
-            return 'This field is required';
+            const isEmpty = !this.dueDateField()?.text();
+            return isEmpty ? 'This field is required' : 'Please enter a valid date (dd.mm.yyyy)';
         }
         if (this.formData.dueDate < this.getToday()) {
             return 'Due date must not be in the past';
@@ -271,7 +289,7 @@ export class TaskForm implements OnInit {
     }
 
     /** Returns today's date as YYYY-MM-DD, the same format the date input uses. */
-    private getToday(): string {
+    getToday(): string {
         const now = new Date();
         const month = String(now.getMonth() + 1).padStart(2, '0');
         const day = String(now.getDate()).padStart(2, '0');

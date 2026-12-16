@@ -1,4 +1,8 @@
-<footer class="task-form-footer" [class.task-form-footer-overlay]="inOverlay()">
+<footer
+    class="task-form-footer"
+    [class.task-form-footer-overlay]="inOverlay()"
+    [class.task-form-footer-page]="!inOverlay()"
+>
     <p class="task-form-footer-hint">
         <span class="task-form-footer-required">*</span>This field is required
     </p>
