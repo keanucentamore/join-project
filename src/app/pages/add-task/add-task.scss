@@ -15,3 +15,10 @@
         padding: 48px v.$content-padding-mobile 96px;
     }
 }
+
+@media (min-width: v.$breakpoint-tablet) and (max-width: v.$breakpoint-mobile) {
+    // Die Buttons stehen hier nicht fest am Rand und brauchen unten keinen Platz
+    .add-task {
+        padding: 48px 32px;
+    }
+}

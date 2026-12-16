@@ -116,6 +116,21 @@
         margin-bottom: 0;
     }
 
+    // Beide Buttons sind gleich breit und passen auch bei 320px nebeneinander
+    .task-form-footer-buttons {
+        justify-content: flex-end;
+        gap: 16px;
+        width: 100%;
+    }
+
+    .task-form-footer-clear,
+    .task-form-footer-create {
+        flex: 1;
+        width: auto;
+        max-width: 183px;
+        font-size: v.$font-size-body;
+    }
+
     // Feste Leiste direkt über der Menüleiste, bleibt beim Scrollen stehen;
     // z-index hält sie über dem Formular, aber unter der Menüleiste (50)
     .task-form-footer-buttons-fixed {
@@ -123,10 +138,24 @@
         bottom: v.$mobile-menu-height;
         left: 0;
         z-index: 40;
-        justify-content: flex-end;
-        gap: 32px;
-        width: 100%;
         padding: 12px v.$content-padding-mobile;
         background-color: v.$color-background;
+    }
+}
+
+@media (min-width: v.$breakpoint-tablet) and (max-width: v.$breakpoint-mobile) {
+    // Am Tablet stehen die Buttons wie am Desktop unter dem Formular
+    .task-form-footer-buttons {
+        width: auto;
+    }
+
+    .task-form-footer-buttons-fixed {
+        position: static;
+        padding: 0;
+    }
+
+    .task-form-footer-clear,
+    .task-form-footer-create {
+        flex: 0 0 183px;
     }
 }

@@ -1,0 +1,31 @@
+<div class="task-form-date" [class.task-form-date-error]="hasError()">
+    <input
+        class="task-form-date-input"
+        type="text"
+        inputmode="decimal"
+        maxlength="10"
+        autocomplete="off"
+        placeholder="dd.mm.yyyy"
+        aria-label="Due date"
+        [value]="text()"
+        (input)="onInput($event)"
+    />
+    <button
+        class="task-form-date-button"
+        type="button"
+        aria-label="Open calendar"
+        (click)="picker.showPicker()"
+    >
+        <img src="assets/icons/calendar.svg" alt="" />
+    </button>
+    <input
+        #picker
+        class="task-form-date-picker"
+        type="date"
+        tabindex="-1"
+        aria-hidden="true"
+        [min]="min()"
+        [value]="value()"
+        (change)="onPick($event)"
+    />
+</div>

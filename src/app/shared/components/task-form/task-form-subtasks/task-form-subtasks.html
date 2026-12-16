@@ -29,7 +29,7 @@
     }
 </div>
 @if (subtasks().length > 0) {
-    <ul class="task-form-subtasks-list">
+    <ul #list class="task-form-subtasks-list">
         @for (subtask of subtasks(); track $index) {
             <li
                 class="task-form-subtasks-item"

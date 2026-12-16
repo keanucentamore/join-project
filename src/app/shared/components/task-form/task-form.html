@@ -35,13 +35,12 @@
                     <span class="task-form-label"
                         >Due date<span class="task-form-required">*</span></span
                     >
-                    <input
-                        class="task-form-input"
-                        type="date"
-                        name="dueDate"
-                        [class.task-form-input-error]="errors().dueDate"
-                        [(ngModel)]="formData.dueDate"
-                        (ngModelChange)="revalidate()"
+                    <app-task-form-date
+                        #dueDate
+                        [min]="getToday()"
+                        [hasError]="errors().dueDate != ''"
+                        [(value)]="formData.dueDate"
+                        (textChange)="revalidate()"
                     />
                     @if (errors().dueDate) {
                         <span class="task-form-error">{{ errors().dueDate }}</span>
@@ -127,17 +126,18 @@
                                     </li>
                                 }
                             </ul>
-                        } @else if (formData.assignedTo.length > 0) {
-                            <div class="task-form-assigned">
-                                @for (contact of getAssignedContacts(); track contact.id) {
-                                    <span
-                                        class="task-form-avatar"
-                                        [style.background-color]="contact.color"
-                                    >
-                                        {{ contactService.getInitials(contact.name) }}
-                                    </span>
-                                }
-                            </div>
+                        }
+                    </div>
+                    <div class="task-form-assigned">
+                        @for (contact of getVisibleAssigned(); track contact.id) {
+                            <span class="task-form-avatar" [style.background-color]="contact.color">
+                                {{ contactService.getInitials(contact.name) }}
+                            </span>
+                        }
+                        @if (getHiddenAssignedCount() > 0) {
+                            <span class="task-form-avatar task-form-avatar-more"
+                                >+{{ getHiddenAssignedCount() }}</span
+                            >
                         }
                     </div>
                 </div>
@@ -187,7 +187,7 @@
             [isEditing]="task() != null"
             [isSaving]="isSaving()"
             (canceled)="canceled.emit()"
-            (cleared)="clearForm(); subtasks.reset()"
+            (cleared)="clearForm(); subtasks.reset(); dueDate.reset()"
         />
     </form>
     @if (toast(); as type) {
