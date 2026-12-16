@@ -91,6 +91,10 @@ $content-padding-mobile: 16px;
 // (Sidebar 232 + Liste 424 + Abstand 55 + Überschrift 569)
 $breakpoint-mobile: 1279px;
 
+// Zwischenstufe für Tablets: ab dieser Breite bis $breakpoint-mobile stehen Formular und Board
+// zweispaltig, darunter einspaltig wie am Handy
+$breakpoint-tablet: 768px;
+
 /* ---------- Schriftgrößen ---------- */
 
 // Fehlerhinweise unter Eingabefeldern
