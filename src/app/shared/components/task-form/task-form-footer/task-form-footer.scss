@@ -18,6 +18,12 @@
     margin-top: 152px;
 }
 
+// Auf der Seite Add Task steht die Fußzeile näher am Formular und hat Abstand zum unteren Rand
+.task-form-footer-page {
+    margin-top: 90px;
+    margin-bottom: 40px;
+}
+
 .task-form-footer-required {
     color: v.$color-error;
     font-size: v.$font-size-t6;
@@ -100,8 +106,14 @@
 /* ---------- Responsive ---------- */
 
 @media (max-width: v.$breakpoint-mobile) {
-    .task-form-footer {
+    .task-form-footer,
+    .task-form-footer-page {
         margin-top: 32px;
+    }
+
+    // Am Handy stehen die Buttons in der festen Leiste, der Abstand unten entfällt
+    .task-form-footer-page {
+        margin-bottom: 0;
     }
 
     // Feste Leiste direkt über der Menüleiste, bleibt beim Scrollen stehen;
