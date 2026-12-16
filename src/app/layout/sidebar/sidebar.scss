@@ -2,12 +2,16 @@
 
 /* ---------- Sidebar ---------- */
 
-// Dunkle Spalte am linken Rand über die ganze Fensterhöhe
+// Dunkle Spalte am linken Rand über die ganze Fensterhöhe; sticky hält sie beim Scrollen
+// langer Seiten stehen, in sehr niedrigen Fenstern lässt sich ihr Inhalt scrollen
 .sidebar {
     display: flex;
+    position: sticky;
+    top: 0;
     flex-direction: column;
     width: v.$sidebar-width;
     height: 100vh;
+    overflow-y: auto;
     padding: 64px 0;
     background-color: v.$color-primary;
     box-shadow: v.$shadow-overlay;
@@ -82,6 +86,7 @@
     // z-index hält sie über dem Seiteninhalt, aber unter Overlays (100) und Toasts (200)
     .sidebar {
         position: fixed;
+        top: auto;
         bottom: 0;
         left: 0;
         z-index: 50;
@@ -89,6 +94,7 @@
         align-items: center;
         width: 100%;
         height: v.$mobile-menu-height;
+        overflow-y: visible;
         padding: 0 v.$content-padding-mobile;
     }
 
