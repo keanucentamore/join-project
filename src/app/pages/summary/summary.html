@@ -13,6 +13,22 @@
             <span class="summary-number">{{ doneCount() }}</span>
             <span class="summary-label">Done</span>
         </div>
+
+        <div class="summary-card summary-deadline-card">
+            @if (nextDeadline()) {
+                <div class="summary-deadline-count">
+                    <span class="summary-number">{{ deadlineCount() }}</span>
+                    <span class="summary-label">Due on this date</span>
+                </div>
+                <div class="summary-deadline-date">
+                    <span class="summary-date">{{ nextDeadline() | date: 'MMMM d, y' }}</span>
+                    <span class="summary-label">Upcoming Deadline</span>
+                </div>
+            } @else {
+                <span class="summary-label">No upcoming deadline</span>
+            }
+        </div>
+
         <div class="summary-card">
             <span class="summary-number">{{ boardCount() }}</span>
             <span class="summary-label">Tasks in Board</span>

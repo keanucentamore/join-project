@@ -2,7 +2,7 @@
 
 /* ---------- Seite ---------- */
 
-// Abstand zum Header und zur Sidebar; genaue Werte kommen in Schritt 2 aus dem Figma
+// Abstand zum Header und zur Sidebar; genaue Werte kommen später aus dem Figma
 .summary {
     padding: 64px v.$content-padding;
 }
@@ -43,6 +43,32 @@
 
 .summary-label {
     font-size: v.$font-size-body;
+}
+
+/* ---------- Deadline ---------- */
+
+// Breite Kachel über die ganze Zeile: links die Anzahl, rechts das Datum
+.summary-deadline-card {
+    flex-basis: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+.summary-deadline-count {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.summary-deadline-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.summary-date {
+    font-size: v.$font-size-t6;
+    font-weight: 700;
 }
 
 /* ---------- Responsive ---------- */

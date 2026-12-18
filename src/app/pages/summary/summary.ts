@@ -1,10 +1,11 @@
+import { DatePipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { TaskStatus } from '../../interfaces/task';
 import { TaskService } from '../../shared/services/task.service';
 
 /** Shows key numbers about all tasks at a glance. */
 @Component({
-    imports: [],
+    imports: [DatePipe],
     selector: 'app-summary',
     styleUrl: './summary.scss',
     templateUrl: './summary.html',
@@ -27,8 +28,34 @@ export class Summary {
     /** Number of all tasks on the board. */
     boardCount = computed(() => this.taskService.tasks().length);
 
+    /** Tasks that are not done and are due today or later. */
+    private upcomingTasks = computed(() =>
+        this.taskService
+            .tasks()
+            .filter((task) => task.status != 'done' && task.dueDate >= this.todayAsText()),
+    );
+
+    /** Earliest due date of the upcoming tasks as YYYY-MM-DD, empty if there is none. */
+    nextDeadline = computed(() => {
+        const dates = this.upcomingTasks().map((task) => task.dueDate);
+        return dates.sort()[0] ?? '';
+    });
+
+    /** Number of upcoming tasks that are due on the next deadline. */
+    deadlineCount = computed(
+        () => this.upcomingTasks().filter((task) => task.dueDate == this.nextDeadline()).length,
+    );
+
     /** Counts the tasks that have the given status. */
     private countByStatus(status: TaskStatus): number {
         return this.taskService.tasks().filter((task) => task.status == status).length;
+    }
+
+    /** Returns today's date as YYYY-MM-DD, like the due dates of the tasks. */
+    private todayAsText(): string {
+        const today = new Date();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+        return `${today.getFullYear()}-${month}-${day}`;
     }
 }
