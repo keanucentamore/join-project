@@ -1,0 +1,55 @@
+@use '../../join_style/variables' as v;
+
+/* ---------- Seite ---------- */
+
+// Abstand zum Header und zur Sidebar; genaue Werte kommen in Schritt 2 aus dem Figma
+.summary {
+    padding: 64px v.$content-padding;
+}
+
+/* ---------- Überschrift ---------- */
+
+.summary-title {
+    font-size: v.$font-size-t1;
+}
+
+.summary-subtitle {
+    font-size: v.$font-size-t6;
+}
+
+/* ---------- Kennzahlen ---------- */
+
+// Kacheln vorläufig nebeneinander, mit Umbruch, wenn der Platz nicht reicht
+.summary-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 48px;
+}
+
+.summary-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 32px;
+    border-radius: 30px;
+    background-color: v.$color-white;
+}
+
+.summary-number {
+    font-size: v.$font-size-t2;
+    font-weight: 700;
+}
+
+.summary-label {
+    font-size: v.$font-size-body;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-mobile) {
+    // Am Handy weniger Rand, damit die Kacheln Platz haben
+    .summary {
+        padding: 32px v.$content-padding-mobile;
+    }
+}

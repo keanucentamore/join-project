@@ -1,0 +1,29 @@
+<section class="summary">
+    <div class="summary-headline">
+        <h1 class="summary-title">Join 360</h1>
+        <p class="summary-subtitle">Key Metrics at a Glance</p>
+    </div>
+
+    <div class="summary-metrics">
+        <div class="summary-card">
+            <span class="summary-number">{{ todoCount() }}</span>
+            <span class="summary-label">To-do</span>
+        </div>
+        <div class="summary-card">
+            <span class="summary-number">{{ doneCount() }}</span>
+            <span class="summary-label">Done</span>
+        </div>
+        <div class="summary-card">
+            <span class="summary-number">{{ boardCount() }}</span>
+            <span class="summary-label">Tasks in Board</span>
+        </div>
+        <div class="summary-card">
+            <span class="summary-number">{{ inProgressCount() }}</span>
+            <span class="summary-label">Tasks in Progress</span>
+        </div>
+        <div class="summary-card">
+            <span class="summary-number">{{ awaitFeedbackCount() }}</span>
+            <span class="summary-label">Awaiting Feedback</span>
+        </div>
+    </div>
+</section>

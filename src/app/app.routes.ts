@@ -4,10 +4,12 @@ import { Board } from './pages/board/board';
 import { AddTask } from './pages/add-task/add-task';
 import { Login } from './pages/login/login';
 import { SignUp } from './pages/sign-up/sign-up';
+import { Summary } from './pages/summary/summary';
 
 /** Lists all pages of the app with their path. */
 export const routes: Routes = [
     { path: '', redirectTo: 'contacts', pathMatch: 'full' },
+    { path: 'summary', component: Summary },
     { path: 'contacts', component: Contacts },
     { path: 'board', component: Board },
     { path: 'add-task', component: AddTask },
