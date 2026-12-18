@@ -3,6 +3,7 @@ import { ContactService } from '../../shared/services/contact.service';
 import { ContactForm } from './contact-form/contact-form';
 import { Contact } from '../../interfaces/contact';
 import { ContactGroup } from './contact-group';
+import { AuthService } from '../../shared/services/auth.service';
 
 /** Page with the contact list and the details of one contact. */
 @Component({
@@ -13,6 +14,8 @@ import { ContactGroup } from './contact-group';
 })
 export class Contacts {
     contactService = inject(ContactService);
+
+    authService = inject(AuthService);
 
     /** All contacts that the contact service loaded from Supabase. */
     contacts = this.contactService.contacts;
@@ -35,6 +38,17 @@ export class Contacts {
     selectedContact = computed(() =>
         this.contacts().find((contact) => contact.id == this.selectedContactId()),
     );
+
+    /** True if the contact belongs to the account that is logged in. */
+    isOwnContact(contact: Contact): boolean {
+        return contact.userId != null && contact.userId == this.authService.user()?.id;
+    }
+
+    /** True if the selected contact belongs to the logged in user and cannot be deleted. */
+    isSelectedOwn = computed(() => {
+        const contact = this.selectedContact();
+        return contact != undefined && this.isOwnContact(contact);
+    });
 
     /** Selected contact as a list, so the details slide in again on every contact change. */
     selectedContactAsList = computed(() => {
@@ -114,6 +128,9 @@ export class Contacts {
 
     /** Deletes the selected contact in Supabase, closes the form and shows a toast. */
     async deleteSelectedContact() {
+        if (this.isSelectedOwn()) {
+            return;
+        }
         const id = this.selectedContactId();
         if (id == null) {
             return;
