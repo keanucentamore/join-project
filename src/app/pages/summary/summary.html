@@ -1,45 +1,72 @@
 <section class="summary">
     <div class="summary-headline">
         <h1 class="summary-title">Join 360</h1>
+        <span class="summary-headline-line"></span>
         <p class="summary-subtitle">Key Metrics at a Glance</p>
     </div>
 
     <div class="summary-metrics">
-        <div class="summary-card">
-            <span class="summary-number">{{ todoCount() }}</span>
-            <span class="summary-label">To-do</span>
-        </div>
-        <div class="summary-card">
-            <span class="summary-number">{{ doneCount() }}</span>
-            <span class="summary-label">Done</span>
+        <div class="summary-row">
+            <a class="summary-card summary-card-small" routerLink="/board">
+                <span class="summary-icon">
+                    <img class="summary-icon-default" src="assets/icons/edit-white.svg" alt="" />
+                    <img class="summary-icon-hover" src="assets/icons/edit.svg" alt="" />
+                </span>
+                <div class="summary-value">
+                    <span class="summary-number">{{ todoCount() }}</span>
+                    <span class="summary-label">To-do</span>
+                </div>
+            </a>
+            <a class="summary-card summary-card-small" routerLink="/board">
+                <span class="summary-icon">
+                    <img class="summary-icon-default" src="assets/icons/check.svg" alt="" />
+                    <img class="summary-icon-hover" src="assets/icons/check-dark.svg" alt="" />
+                </span>
+                <div class="summary-value">
+                    <span class="summary-number">{{ doneCount() }}</span>
+                    <span class="summary-label">Done</span>
+                </div>
+            </a>
         </div>
 
-        <div class="summary-card summary-deadline-card">
-            @if (nextDeadline()) {
-                <div class="summary-deadline-count">
-                    <span class="summary-number">{{ deadlineCount() }}</span>
-                    <span class="summary-label">Due on this date</span>
-                </div>
-                <div class="summary-deadline-date">
+        <a class="summary-card summary-card-wide" routerLink="/board">
+            <span class="summary-icon summary-icon-urgent">
+                <img src="assets/icons/priority-urgent-white.svg" alt="" />
+            </span>
+            <div class="summary-value">
+                <span class="summary-number">{{ urgentCount() }}</span>
+                <span class="summary-label">Urgent</span>
+            </div>
+            <span class="summary-divider"></span>
+            <div class="summary-deadline">
+                @if (nextDeadline()) {
                     <span class="summary-date">{{ nextDeadline() | date: 'MMMM d, y' }}</span>
-                    <span class="summary-label">Upcoming Deadline</span>
-                </div>
-            } @else {
-                <span class="summary-label">No upcoming deadline</span>
-            }
-        </div>
+                } @else {
+                    <span class="summary-date">No deadline</span>
+                }
+                <span class="summary-label">Upcoming Deadline</span>
+            </div>
+        </a>
 
-        <div class="summary-card">
-            <span class="summary-number">{{ boardCount() }}</span>
-            <span class="summary-label">Tasks in Board</span>
-        </div>
-        <div class="summary-card">
-            <span class="summary-number">{{ inProgressCount() }}</span>
-            <span class="summary-label">Tasks in Progress</span>
-        </div>
-        <div class="summary-card">
-            <span class="summary-number">{{ awaitFeedbackCount() }}</span>
-            <span class="summary-label">Awaiting Feedback</span>
+        <div class="summary-row">
+            <a class="summary-card summary-card-square" routerLink="/board">
+                <div class="summary-value">
+                    <span class="summary-number">{{ boardCount() }}</span>
+                    <span class="summary-label">Tasks in Board</span>
+                </div>
+            </a>
+            <a class="summary-card summary-card-square" routerLink="/board">
+                <div class="summary-value">
+                    <span class="summary-number">{{ inProgressCount() }}</span>
+                    <span class="summary-label">Tasks in Progress</span>
+                </div>
+            </a>
+            <a class="summary-card summary-card-square" routerLink="/board">
+                <div class="summary-value">
+                    <span class="summary-number">{{ awaitFeedbackCount() }}</span>
+                    <span class="summary-label">Awaiting Feedback</span>
+                </div>
+            </a>
         </div>
     </div>
 </section>

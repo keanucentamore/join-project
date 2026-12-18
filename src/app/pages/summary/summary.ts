@@ -1,11 +1,12 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TaskStatus } from '../../interfaces/task';
 import { TaskService } from '../../shared/services/task.service';
 
 /** Shows key numbers about all tasks at a glance. */
 @Component({
-    imports: [DatePipe],
+    imports: [DatePipe, RouterLink],
     selector: 'app-summary',
     styleUrl: './summary.scss',
     templateUrl: './summary.html',
@@ -28,6 +29,14 @@ export class Summary {
     /** Number of all tasks on the board. */
     boardCount = computed(() => this.taskService.tasks().length);
 
+    /** Number of tasks that are not done and have the priority urgent. */
+    urgentCount = computed(
+        () =>
+            this.taskService
+                .tasks()
+                .filter((task) => task.status != 'done' && task.priority == 'urgent').length,
+    );
+
     /** Tasks that are not done and are due today or later. */
     private upcomingTasks = computed(() =>
         this.taskService
@@ -40,11 +49,6 @@ export class Summary {
         const dates = this.upcomingTasks().map((task) => task.dueDate);
         return dates.sort()[0] ?? '';
     });
-
-    /** Number of upcoming tasks that are due on the next deadline. */
-    deadlineCount = computed(
-        () => this.upcomingTasks().filter((task) => task.dueDate == this.nextDeadline()).length,
-    );
 
     /** Counts the tasks that have the given status. */
     private countByStatus(status: TaskStatus): number {
