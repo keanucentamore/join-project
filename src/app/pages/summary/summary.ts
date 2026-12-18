@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { TaskStatus } from '../../interfaces/task';
 import { TaskService } from '../../shared/services/task.service';
 
-/** Shows key numbers about all tasks at a glance. */
+/** Shows key numbers about all tasks at a glance and greets the user. */
 @Component({
     imports: [DatePipe, RouterLink],
     selector: 'app-summary',
@@ -13,6 +13,18 @@ import { TaskService } from '../../shared/services/task.service';
 })
 export class Summary {
     private taskService = inject(TaskService);
+
+    /** True once the summary was opened, so the mobile greeting only shows the first time. */
+    private static introShown = false;
+
+    /** True if the full screen greeting is shown on mobile this time. */
+    showIntro = !Summary.introShown;
+
+    /** Greeting that fits the current time of day. */
+    greeting = this.getDaytimeGreeting();
+
+    /** Name of the logged in user, empty for guests; filled from the AuthService later. */
+    userName = '';
 
     /** Number of tasks in the To do column. */
     todoCount = computed(() => this.countByStatus('todo'));
@@ -50,6 +62,11 @@ export class Summary {
         return dates.sort()[0] ?? '';
     });
 
+    /** Remembers that the summary was opened, so the mobile greeting is not shown again. */
+    constructor() {
+        Summary.introShown = true;
+    }
+
     /** Counts the tasks that have the given status. */
     private countByStatus(status: TaskStatus): number {
         return this.taskService.tasks().filter((task) => task.status == status).length;
@@ -61,5 +78,17 @@ export class Summary {
         const month = String(today.getMonth() + 1).padStart(2, '0');
         const day = String(today.getDate()).padStart(2, '0');
         return `${today.getFullYear()}-${month}-${day}`;
+    }
+
+    /** Returns Good morning, Good afternoon or Good evening depending on the current hour. */
+    private getDaytimeGreeting(): string {
+        const hour = new Date().getHours();
+        if (hour >= 5 && hour < 12) {
+            return 'Good morning';
+        }
+        if (hour >= 12 && hour < 18) {
+            return 'Good afternoon';
+        }
+        return 'Good evening';
     }
 }
