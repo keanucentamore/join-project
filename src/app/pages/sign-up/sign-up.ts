@@ -1,7 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
-
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../shared/services/auth.service';
+import { ContactService } from '../../shared/services/contact.service';
 /** Names of the four input fields of the sign up form. */
 type SignUpField = 'name' | 'email' | 'password' | 'confirmPassword';
 
@@ -15,6 +16,9 @@ type SignUpField = 'name' | 'email' | 'password' | 'confirmPassword';
 export class SignUp {
     /** Values of the four input fields and the privacy policy checkbox. */
     formData = { name: '', email: '', password: '', confirmPassword: '', acceptPrivacy: false };
+    authService = inject(AuthService);
+    contactService = inject(ContactService);
+    private router = inject(Router);
 
     /** State of the sign up: running, failed or done; locks the button and shows the toast. */
     status = signal<'idle' | 'loading' | 'error' | 'success'>('idle');
@@ -60,10 +64,26 @@ export class SignUp {
         return acceptPrivacy && values.every((value) => value.trim() != '');
     }
 
-    /** Checks the fields before signing up; connected to the AuthService later. */
-    onSignUp() {
-        if (!this.validateAll()) {
+    /** Checks the fields, registers the user, creates the own contact and shows the toast. */
+    async onSignUp() {
+        if (this.status() == 'loading' || !this.validateAll()) {
             return;
+        }
+        this.status.set('loading');
+        const name = this.formData.name.trim();
+        const email = this.formData.email.trim();
+        const userId = await this.authService.signUp(name, email, this.formData.password);
+        if (userId) {
+            await this.contactService.addContact(name, email, '', userId);
+        }
+        this.finishSignUp(userId != null);
+    }
+
+    /** Shows the toast and goes to the login on success, otherwise shows the error. */
+    private finishSignUp(success: boolean) {
+        this.status.set(success ? 'success' : 'error');
+        if (success) {
+            setTimeout(() => this.router.navigateByUrl('/login'), 1500);
         }
     }
 

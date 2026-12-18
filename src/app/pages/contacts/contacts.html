@@ -24,7 +24,12 @@
                         {{ contactService.getInitials(contact.name) }}
                     </span>
                     <span class="contacts-info">
-                        <span class="contacts-name">{{ contact.name }}</span>
+                        <span class="contacts-name">
+                            {{ contact.name }}
+                            @if (isOwnContact(contact)) {
+                                (You)
+                            }
+                        </span>
                         <span class="contacts-email">{{ contact.email }}</span>
                     </span>
                 </button>
@@ -52,7 +57,12 @@
                         {{ contactService.getInitials(contact.name) }}
                     </span>
                     <div class="contacts-detail-heading">
-                        <h2 class="contacts-detail-name">{{ contact.name }}</h2>
+                        <h2 class="contacts-detail-name">
+                            {{ contact.name }}
+                            @if (isOwnContact(contact)) {
+                                (You)
+                            }
+                        </h2>
                         <div class="contacts-detail-actions">
                             <button
                                 class="contacts-detail-action"
@@ -62,14 +72,16 @@
                                 <img src="assets/icons/edit.svg" alt="" />
                                 Edit
                             </button>
-                            <button
-                                class="contacts-detail-action"
-                                type="button"
-                                (click)="deleteSelectedContact()"
-                            >
-                                <img src="assets/icons/delete.svg" alt="" />
-                                Delete
-                            </button>
+                            @if (!isSelectedOwn()) {
+                                <button
+                                    class="contacts-detail-action"
+                                    type="button"
+                                    (click)="deleteSelectedContact()"
+                                >
+                                    <img src="assets/icons/delete.svg" alt="" />
+                                    Delete
+                                </button>
+                            }
                         </div>
                     </div>
                 </div>
@@ -102,14 +114,16 @@
                         <img src="assets/icons/edit.svg" alt="" />
                         Edit
                     </button>
-                    <button
-                        class="contacts-options-item"
-                        type="button"
-                        (click)="closeOptionsMenu(); deleteSelectedContact()"
-                    >
-                        <img src="assets/icons/delete.svg" alt="" />
-                        Delete
-                    </button>
+                    @if (!isSelectedOwn()) {
+                        <button
+                            class="contacts-options-item"
+                            type="button"
+                            (click)="closeOptionsMenu(); deleteSelectedContact()"
+                        >
+                            <img src="assets/icons/delete.svg" alt="" />
+                            Delete
+                        </button>
+                    }
                 </div>
             }
         }
@@ -119,6 +133,7 @@
     <app-contact-form
         [mode]="mode"
         [contact]="selectedContact()"
+        [canDelete]="!isSelectedOwn()"
         (closed)="closeForm()"
         (saved)="showToast($event)"
         (deleted)="deleteSelectedContact()"

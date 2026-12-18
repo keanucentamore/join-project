@@ -45,16 +45,20 @@ export class ContactService {
             this.status.set('error');
             return;
         }
-        this.contacts.set(data);
+        this.contacts.set(data.map((row) => this.toContact(row)));
         this.status.set('idle');
     }
 
-    /** Saves a new contact in Supabase and reloads the contacts. */
-    async addContact(name: string, email: string, phone: string) {
+    /** Saves a new contact in Supabase, optionally linked to an account, and reloads the contacts. */
+    async addContact(name: string, email: string, phone: string, userId: string | null = null) {
         this.status.set('loading');
-        const { error } = await this.supabaseService.client
-            .from('contacts')
-            .insert({ name: name, email: email, phone: phone, color: this.getNextColor() });
+        const { error } = await this.supabaseService.client.from('contacts').insert({
+            name: name,
+            email: email,
+            phone: phone,
+            color: this.getNextColor(),
+            user_id: userId,
+        });
         if (error) {
             this.status.set('error');
             return;
@@ -93,6 +97,12 @@ export class ContactService {
         const firstInitial = nameParts[0].charAt(0);
         const lastInitial = nameParts.length > 1 ? nameParts[nameParts.length - 1].charAt(0) : '';
         return (firstInitial + lastInitial).toUpperCase();
+    }
+
+    /** Turns a row from Supabase into a contact and renames user_id to userId. */
+    private toContact(row: Omit<Contact, 'userId'> & { user_id: string | null }): Contact {
+        const { user_id, ...contact } = row;
+        return { ...contact, userId: user_id };
     }
 
     /** Returns the avatar color for the next new contact. */

@@ -22,6 +22,9 @@ export class ContactForm implements OnInit {
     /** Contact that is being edited, only set in edit mode. */
     contact = input<Contact>();
 
+    /** False for the own contact; hides the delete button in edit mode. */
+    canDelete = input(true);
+
     /** Values the user types into the three input fields. */
     formData = {
         name: '',

@@ -62,10 +62,12 @@
                         <img src="assets/icons/check.svg" alt="" />
                     </button>
                     } @else {
+                    @if (canDelete()) {
                     <button class="contact-form-button-secondary" type="button" [disabled]="isSaving()"
                         (click)="deleted.emit()">
                         Delete
                     </button>
+                    }
                     <button class="contact-form-button-primary" type="submit" [disabled]="isSaving()">
                         Save
                         <img src="assets/icons/check.svg" alt="" />
