@@ -1,0 +1,38 @@
+<section class="login-page">
+    <img class="login-logo" src="assets/icons/logo.svg" alt="Join" />
+
+    <div class="login-sign-up">
+        <span>Not a Join user?</span>
+        <a class="login-sign-up-button" routerLink="/sign-up">Sign up</a>
+    </div>
+
+    <form class="login-card" novalidate (ngSubmit)="onLogin()">
+        <h1 class="login-title">Log in</h1>
+        <span class="login-line"></span>
+
+        <div class="login-fields">
+            <label class="login-field">
+                <input type="email" name="email" placeholder="Email" autocomplete="email"
+                    [(ngModel)]="formData.email" />
+                <img src="assets/icons/mail.svg" alt="" />
+            </label>
+            <label class="login-field">
+                <input type="password" name="password" placeholder="Password"
+                    autocomplete="current-password" [(ngModel)]="formData.password" />
+                <img src="assets/icons/lock.svg" alt="" />
+            </label>
+        </div>
+
+        <div class="login-buttons">
+            <button class="login-button-primary" type="submit">Log in</button>
+            <button class="login-button-secondary" type="button" (click)="onGuestLogin()">
+                Guest Log in
+            </button>
+        </div>
+    </form>
+
+    <nav class="login-legal">
+        <a routerLink="/privacy-policy">Privacy Policy</a>
+        <a routerLink="/legal-notice">Legal notice</a>
+    </nav>
+</section>

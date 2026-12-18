@@ -1,0 +1,212 @@
+@use '../../join_style/variables' as v;
+
+/* ---------- Seite ---------- */
+
+.login-page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 160px 16px 120px;
+}
+
+.login-logo {
+    position: absolute;
+    top: 80px;
+    left: 77px;
+    width: 100px;
+}
+
+/* ---------- Sign up oben rechts ---------- */
+
+.login-sign-up {
+    position: absolute;
+    top: 67px;
+    right: 122px;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    font-size: v.$font-size-t6;
+}
+
+.login-sign-up-button {
+    padding: 15px 16px;
+    border-radius: 8px;
+    background-color: v.$color-primary;
+    color: v.$color-white;
+    font-size: v.$font-size-body;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 100ms;
+}
+
+.login-sign-up-button:hover {
+    background-color: v.$color-accent-dark;
+}
+
+/* ---------- Karte ---------- */
+
+.login-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 652px;
+    max-width: 100%;
+    padding: 48px 115px;
+    border-radius: 30px;
+    background-color: v.$color-white;
+    box-shadow: v.$shadow-card;
+}
+
+.login-title {
+    font-size: v.$font-size-t1;
+    font-weight: 700;
+}
+
+/* blauer Strich unter der Überschrift */
+.login-line {
+    width: 150px;
+    height: 3px;
+    margin: 16px 0 32px;
+    background-color: v.$color-accent;
+}
+
+/* ---------- Felder ---------- */
+
+.login-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+}
+
+.login-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 21px;
+    border: 1px solid v.$color-border;
+    border-radius: 10px;
+    background-color: v.$color-white;
+    transition: border-color 100ms;
+}
+
+.login-field:focus-within {
+    border-color: v.$color-accent;
+}
+
+.login-field>input {
+    flex-grow: 1;
+    min-width: 0;
+    outline: none;
+    font-size: v.$font-size-t6;
+}
+
+.login-field>input::placeholder {
+    color: v.$color-border;
+}
+
+/* ---------- Buttons ---------- */
+
+.login-buttons {
+    display: flex;
+    gap: 35px;
+    margin-top: 32px;
+}
+
+.login-button-primary,
+.login-button-secondary {
+    height: 48px;
+    padding: 0 24px;
+    border: 1px solid v.$color-primary;
+    border-radius: 8px;
+    font-size: v.$font-size-t6;
+    font-weight: 700;
+    transition: background-color 100ms, border-color 100ms, color 100ms;
+}
+
+.login-button-primary {
+    background-color: v.$color-primary;
+    color: v.$color-white;
+}
+
+.login-button-primary:hover {
+    border-color: v.$color-accent-dark;
+    background-color: v.$color-accent-dark;
+}
+
+.login-button-secondary {
+    background-color: v.$color-white;
+    color: v.$color-primary;
+}
+
+.login-button-secondary:hover {
+    border-color: v.$color-accent-dark;
+    color: v.$color-accent-dark;
+}
+
+/* ---------- Rechtliche Links unten ---------- */
+
+.login-legal {
+    position: absolute;
+    bottom: 40px;
+    display: flex;
+    gap: 16px;
+}
+
+.login-legal>a {
+    padding: 8px;
+    color: v.$color-divider;
+    text-decoration: none;
+    transition: color 100ms;
+}
+
+.login-legal>a:hover {
+    color: v.$color-accent;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-tablet) {
+    .login-page {
+        justify-content: flex-start;
+        padding: 140px 16px 24px;
+    }
+
+    .login-logo {
+        top: 37px;
+        left: 38px;
+        width: 64px;
+    }
+
+    // „Not a Join user?“ rutscht unter die Karte
+    .login-sign-up {
+        position: static;
+        order: 1;
+        gap: 20px;
+        margin-top: 32px;
+        font-size: v.$font-size-body;
+    }
+
+    .login-card {
+        padding: 32px 16px;
+    }
+
+    .login-title {
+        font-size: v.$font-size-t2;
+    }
+
+    .login-buttons {
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+    }
+
+    .login-legal {
+        position: static;
+        order: 2;
+        margin-top: 24px;
+    }
+}
