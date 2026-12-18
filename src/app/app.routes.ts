@@ -6,6 +6,7 @@ import { Login } from './pages/login/login';
 import { SignUp } from './pages/sign-up/sign-up';
 import { Summary } from './pages/summary/summary';
 import { Help } from './pages/help/help';
+import { LegalNotice } from './pages/legal-notice/legal-notice';
 
 /** Lists all pages of the app with their path. */
 export const routes: Routes = [
@@ -15,6 +16,7 @@ export const routes: Routes = [
     { path: 'board', component: Board },
     { path: 'add-task', component: AddTask },
     { path: 'help', component: Help },
+    { path: 'legal-notice', component: LegalNotice },
     { path: 'login', component: Login },
     { path: 'sign-up', component: SignUp },
 ];
