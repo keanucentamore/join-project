@@ -74,6 +74,12 @@ export class AuthService {
         return error == null;
     }
 
+    /** Asks Supabase whether somebody is logged in, also right after a reload. */
+    async isLoggedIn() {
+        const { data } = await this.supabaseService.client.auth.getSession();
+        return data.session != null;
+    }
+
     /**
      * Turns a user from Supabase into a user of the app.
      * @param supabaseUser - User as Supabase stores it.
