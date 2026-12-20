@@ -58,6 +58,22 @@ export class AuthService {
         return error == null;
     }
 
+    /** Logs in as a guest without an account and returns true if it worked. */
+    async logInAsGuest() {
+        this.status.set('loading');
+        const { error } = await this.supabaseService.client.auth.signInAnonymously();
+        this.status.set(error ? 'error' : 'idle');
+        return error == null;
+    }
+
+    /** Logs the current user out and returns true if it worked. */
+    async logOut() {
+        this.status.set('loading');
+        const { error } = await this.supabaseService.client.auth.signOut();
+        this.status.set(error ? 'error' : 'idle');
+        return error == null;
+    }
+
     /**
      * Turns a user from Supabase into a user of the app.
      * @param supabaseUser - User as Supabase stores it.
