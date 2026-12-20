@@ -1,0 +1,77 @@
+<section class="sign-up-page">
+    <img class="sign-up-logo" src="assets/icons/logo.svg" alt="Join" />
+
+    <form class="sign-up-card" novalidate (ngSubmit)="onSignUp()">
+        <a class="sign-up-back" routerLink="/login">
+            <img src="assets/icons/arrow-left.svg" alt="Back to login" />
+        </a>
+        <h1 class="sign-up-title">Sign up</h1>
+        <span class="sign-up-line"></span>
+
+        <div class="sign-up-fields">
+            <label class="sign-up-field" [class.sign-up-field-error]="errors().name">
+                <input type="text" name="name" placeholder="Name" autocomplete="name" [(ngModel)]="formData.name"
+                    (ngModelChange)="revalidateField('name')" (blur)="validateField('name')" />
+                <img src="assets/icons/person.svg" alt="" />
+                @if (errors().name) {
+                <span class="sign-up-error">{{ errors().name }}</span>
+                }
+            </label>
+            <label class="sign-up-field" [class.sign-up-field-error]="errors().email">
+                <input type="email" name="email" placeholder="Email" autocomplete="email" [(ngModel)]="formData.email"
+                    (ngModelChange)="revalidateField('email')" (blur)="validateField('email')" />
+                <img src="assets/icons/mail.svg" alt="" />
+                @if (errors().email) {
+                <span class="sign-up-error">{{ errors().email }}</span>
+                }
+            </label>
+            <label class="sign-up-field" [class.sign-up-field-error]="errors().password">
+                <input type="password" name="password" placeholder="Password" autocomplete="new-password"
+                    [(ngModel)]="formData.password" (ngModelChange)="
+                        revalidateField('password'); revalidateField('confirmPassword')
+                    " (blur)="validateField('password')" />
+                <img src="assets/icons/lock.svg" alt="" />
+                @if (errors().password) {
+                <span class="sign-up-error">{{ errors().password }}</span>
+                }
+            </label>
+            <label class="sign-up-field" [class.sign-up-field-error]="errors().confirmPassword">
+                <input type="password" name="confirmPassword" placeholder="Confirm Password" autocomplete="new-password"
+                    [(ngModel)]="formData.confirmPassword" (ngModelChange)="revalidateField('confirmPassword')"
+                    (blur)="validateField('confirmPassword')" />
+                <img src="assets/icons/lock.svg" alt="" />
+                @if (errors().confirmPassword) {
+                <span class="sign-up-error">{{ errors().confirmPassword }}</span>
+                }
+            </label>
+        </div>
+
+        <label class="sign-up-privacy">
+            <input type="checkbox" name="acceptPrivacy" [(ngModel)]="formData.acceptPrivacy" />
+            <img [src]="
+                    formData.acceptPrivacy
+                        ? 'assets/icons/checkbox-checked.svg'
+                        : 'assets/icons/checkbox.svg'
+                " alt="" />
+            <span>I accept the <a routerLink="/privacy-policy">Privacy policy</a></span>
+        </label>
+
+        <button class="sign-up-button" type="submit"
+            [disabled]="!isComplete() || status() == 'loading' || status() == 'success'">
+            Sign up
+        </button>
+        @if (status() == 'error') {
+        <p class="sign-up-save-error">
+            Sign up did not work. Maybe this email is already registered.
+        </p>
+        }
+    </form>
+
+    <nav class="sign-up-legal">
+        <a routerLink="/privacy-policy">Privacy Policy</a>
+        <a routerLink="/legal-notice">Legal notice</a>
+    </nav>
+    @if (status() == 'success') {
+    <div class="sign-up-toast" role="status">You Signed Up successfully</div>
+    }
+</section>

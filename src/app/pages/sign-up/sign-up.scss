@@ -1,0 +1,272 @@
+@use '../../join_style/variables' as v;
+
+/* ---------- Seite ---------- */
+
+.sign-up-page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 140px 16px 100px;
+}
+
+.sign-up-logo {
+    position: absolute;
+    top: 80px;
+    left: 77px;
+    width: 100px;
+}
+
+/* ---------- Karte ---------- */
+
+.sign-up-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 652px;
+    max-width: 100%;
+    padding: 48px 115px;
+    border-radius: 30px;
+    background-color: v.$color-white;
+    box-shadow: v.$shadow-card;
+}
+
+.sign-up-back {
+    position: absolute;
+    top: 64px;
+    left: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: background-color 100ms;
+}
+
+.sign-up-back:hover {
+    background-color: v.$color-hover-background;
+}
+
+.sign-up-title {
+    font-size: v.$font-size-t1;
+    font-weight: 700;
+}
+
+/* blauer Strich unter der Überschrift */
+.sign-up-line {
+    width: 150px;
+    height: 3px;
+    margin: 16px 0 32px;
+    background-color: v.$color-accent;
+}
+
+/* ---------- Felder ---------- */
+
+.sign-up-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+}
+
+.sign-up-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 21px;
+    border: 1px solid v.$color-border;
+    border-radius: 10px;
+    background-color: v.$color-white;
+    transition: border-color 100ms;
+}
+
+.sign-up-field:focus-within {
+    border-color: v.$color-accent;
+}
+
+.sign-up-field > input {
+    flex-grow: 1;
+    min-width: 0;
+    outline: none;
+    font-size: v.$font-size-t6;
+}
+
+.sign-up-field > input::placeholder {
+    color: v.$color-border;
+}
+
+.sign-up-field-error,
+.sign-up-field-error:focus-within {
+    border-color: v.$color-error;
+}
+
+/* Fehlermeldung schwebt unter dem Feld, damit nichts verrutscht */
+.sign-up-error {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    color: v.$color-error;
+    font-size: v.$font-size-hint;
+}
+
+/* ---------- Datenschutz-Häkchen ---------- */
+
+.sign-up-privacy {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    cursor: pointer;
+}
+
+/* echte Checkbox unsichtbar, das Bild daneben zeigt den Zustand */
+.sign-up-privacy > input {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+/* Rahmen ums Bild, wenn die Checkbox per Tastatur ausgewählt ist */
+.sign-up-privacy > input:focus-visible + img {
+    outline: 2px solid v.$color-accent;
+    border-radius: 3px;
+}
+
+.sign-up-privacy a {
+    color: v.$color-accent;
+    text-decoration: none;
+    transition: color 100ms;
+}
+
+.sign-up-privacy a:hover {
+    color: v.$color-accent-dark;
+}
+
+/* ---------- Button ---------- */
+
+.sign-up-button {
+    height: 48px;
+    margin-top: 32px;
+    padding: 0 24px;
+    border: 1px solid v.$color-primary;
+    border-radius: 8px;
+    background-color: v.$color-primary;
+    color: v.$color-white;
+    font-size: v.$font-size-t6;
+    font-weight: 700;
+    transition:
+        background-color 100ms,
+        border-color 100ms;
+}
+
+.sign-up-button:hover:not(:disabled) {
+    border-color: v.$color-accent-dark;
+    background-color: v.$color-accent-dark;
+}
+
+.sign-up-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.sign-up-save-error {
+    margin-top: 16px;
+    color: v.$color-error;
+    font-size: v.$font-size-hint;
+    text-align: center;
+}
+
+/* ---------- Toast ---------- */
+
+// Steht fest unten in der Mitte über allem; transform setzt seine Mitte auf die Bildschirmmitte
+.sign-up-toast {
+    position: fixed;
+    bottom: 64px;
+    left: 50%;
+    z-index: 200;
+    max-width: calc(100% - 32px);
+    padding: 25px 50px;
+    border-radius: 20px;
+    background-color: v.$color-primary;
+    color: v.$color-white;
+    font-size: v.$font-size-t6;
+    text-align: center;
+    box-shadow: v.$shadow-overlay;
+    transform: translateX(-50%);
+    animation: sign-up-toast-in 300ms ease-out;
+}
+
+/* schiebt den Toast von unten herein */
+@keyframes sign-up-toast-in {
+    from {
+        transform: translate(-50%, 200px);
+    }
+}
+
+/* ---------- Rechtliche Links unten ---------- */
+
+.sign-up-legal {
+    position: absolute;
+    bottom: 40px;
+    display: flex;
+    gap: 16px;
+}
+
+.sign-up-legal > a {
+    padding: 8px;
+    color: v.$color-divider;
+    text-decoration: none;
+    transition: color 100ms;
+}
+
+.sign-up-legal > a:hover {
+    color: v.$color-accent;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-tablet) {
+    .sign-up-page {
+        justify-content: flex-start;
+        padding: 140px 16px 24px;
+    }
+
+    .sign-up-logo {
+        top: 37px;
+        left: 38px;
+        width: 64px;
+    }
+
+    .sign-up-card {
+        padding: 32px 16px;
+    }
+
+    .sign-up-back {
+        top: 36px;
+        left: 16px;
+    }
+
+    .sign-up-title {
+        font-size: v.$font-size-t3;
+    }
+
+    .sign-up-privacy {
+        font-size: v.$font-size-hint;
+    }
+
+    .sign-up-button {
+        width: 100%;
+    }
+
+    .sign-up-legal {
+        position: static;
+        margin-top: 24px;
+    }
+}

@@ -10,4 +10,7 @@ export interface Contact {
     phone: string;
     /** Hex color of the circle with the initials of the contact. */
     color: string;
+    /** Id of the account this contact belongs to, null for contacts added by hand. */
+    userId: string | null;
+
 }
