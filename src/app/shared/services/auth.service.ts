@@ -12,11 +12,50 @@ export class AuthService {
     /** The user who is logged in, null if nobody is. */
     user = signal<User | null>(null);
 
+    /** Tells whether a request is running or the last request has failed. */
+    status = signal<'idle' | 'loading' | 'error'>('idle');
+
     /** Updates the user at the start and after every login and logout. */
     constructor() {
         this.supabaseService.client.auth.onAuthStateChange((event, session) => {
             this.user.set(session ? this.toUser(session.user) : null);
         });
+    }
+
+    /**
+     * Creates an account and returns its id, or null if it failed.
+     * @param name - First and last name, stored with the account.
+     * @param email - Email address of the new account.
+     * @param password - Password of the new account.
+     */
+    async signUp(name: string, email: string, password: string) {
+        this.status.set('loading');
+        const { data, error } = await this.supabaseService.client.auth.signUp({
+            email: email,
+            password: password,
+            options: { data: { name: name } },
+        });
+        if (error || !data.user) {
+            this.status.set('error');
+            return null;
+        }
+        this.status.set('idle');
+        return data.user.id;
+    }
+
+    /**
+     * Logs in with email and password and returns true if it worked.
+     * @param email - Email address of the account.
+     * @param password - Password of the account.
+     */
+    async logIn(email: string, password: string) {
+        this.status.set('loading');
+        const { error } = await this.supabaseService.client.auth.signInWithPassword({
+            email: email,
+            password: password,
+        });
+        this.status.set(error ? 'error' : 'idle');
+        return error == null;
     }
 
     /**
