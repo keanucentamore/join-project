@@ -4,13 +4,14 @@ import { Board } from './pages/board/board';
 import { AddTask } from './pages/add-task/add-task';
 import { Login } from './pages/login/login';
 import { SignUp } from './pages/sign-up/sign-up';
+import { authGuard } from './shared/guards/auth.guard';
 
 /** Lists all pages of the app with their path. */
 export const routes: Routes = [
-    { path: '', redirectTo: 'contacts', pathMatch: 'full' },
-    { path: 'contacts', component: Contacts },
-    { path: 'board', component: Board },
-    { path: 'add-task', component: AddTask },
+    { path: '', redirectTo: 'summary', pathMatch: 'full' },
+    { path: 'contacts', component: Contacts, canActivate: [authGuard] },
+    { path: 'board', component: Board, canActivate: [authGuard] },
+    { path: 'add-task', component: AddTask, canActivate: [authGuard] },
     { path: 'login', component: Login },
     { path: 'sign-up', component: SignUp },
 ];
