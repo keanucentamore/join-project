@@ -1,0 +1,339 @@
+@use '../../join_style/variables' as v;
+
+/* ---------- Seite ---------- */
+
+// Abstand zum Header und zur Sidebar wie im Figma
+.summary {
+    padding: 110px v.$content-padding 48px;
+}
+
+/* ---------- Überschrift ---------- */
+
+// Titel, Strich und Untertitel nebeneinander
+.summary-headline {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.summary-title {
+    font-size: v.$font-size-t1;
+    font-weight: 700;
+    color: v.$color-black;
+}
+
+// Hellblauer Strich zwischen Titel und Untertitel
+.summary-headline-line {
+    width: 3px;
+    height: 59px;
+    background-color: v.$color-accent;
+}
+
+.summary-subtitle {
+    font-size: v.$font-size-t5;
+    color: v.$color-primary;
+}
+
+/* ---------- Inhalt ---------- */
+
+// Kacheln links, Begrüßung rechts daneben
+.summary-content {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    margin-top: 56px;
+}
+
+/* ---------- Kennzahlen ---------- */
+
+// Drei Reihen untereinander, so breit wie im Figma
+.summary-metrics {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 32px;
+    width: 560px;
+}
+
+// Verteilt die Kacheln einer Reihe auf die ganze Breite
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.summary-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    height: 168px;
+    border-radius: 30px;
+    background-color: v.$color-white;
+    box-shadow: v.$shadow-no-tasks;
+    color: v.$color-black;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color 100ms ease-in-out,
+        color 100ms ease-in-out,
+        box-shadow 100ms ease-in-out;
+}
+
+// Hover: Kachel dunkel, Schrift weiß
+.summary-card:hover {
+    background-color: v.$color-primary;
+    color: v.$color-white;
+    box-shadow: v.$shadow-floating;
+}
+
+.summary-card-small {
+    width: 264px;
+}
+
+.summary-card-wide {
+    gap: 48px;
+}
+
+.summary-card-square {
+    width: 168px;
+}
+
+/* ---------- Icons ---------- */
+
+// Dunkler Kreis um das Icon
+.summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 69px;
+    height: 69px;
+    border-radius: 50%;
+    background-color: v.$color-primary;
+    transition: background-color 100ms ease-in-out;
+}
+
+.summary-icon > img {
+    width: 32px;
+}
+
+// Beim Hover wird der Kreis weiß und zeigt das dunkle Icon
+.summary-card:hover .summary-icon {
+    background-color: v.$color-white;
+}
+
+.summary-icon-hover {
+    display: none;
+}
+
+.summary-card:hover .summary-icon-default {
+    display: none;
+}
+
+.summary-card:hover .summary-icon-hover {
+    display: block;
+}
+
+// Urgent-Kreis bleibt auch beim Hover orange
+.summary-icon-urgent {
+    background-color: v.$color-priority-urgent;
+}
+
+.summary-card:hover .summary-icon-urgent {
+    background-color: v.$color-priority-urgent;
+}
+
+/* ---------- Zahlen und Beschriftungen ---------- */
+
+// Zahl mit Beschriftung darunter
+.summary-value {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.summary-number {
+    font-size: v.$font-size-t1;
+    font-weight: 700;
+}
+
+.summary-label {
+    font-size: v.$font-size-t6;
+}
+
+.summary-card-wide .summary-label {
+    font-size: v.$font-size-body;
+}
+
+/* ---------- Deadline ---------- */
+
+// Grauer Strich zwischen Urgent und Datum
+.summary-divider {
+    width: 2px;
+    height: 102px;
+    background-color: v.$color-divider;
+}
+
+.summary-deadline {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.summary-date {
+    font-size: v.$font-size-t6;
+    font-weight: 700;
+}
+
+/* ---------- Begrüßung ---------- */
+
+// „Good morning,“ und der Name untereinander
+.summary-greeting {
+    display: flex;
+    flex-direction: column;
+}
+
+.summary-greeting-text {
+    font-size: v.$font-size-t2;
+    color: v.$color-primary;
+}
+
+.summary-greeting-name {
+    font-size: v.$font-size-t1;
+    font-weight: 700;
+    color: v.$color-accent-dark;
+}
+
+// Begrüßung am Handy: steht kurz bildschirmfüllend da und blendet dann aus
+@keyframes summary-greeting-fade {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-mobile) {
+    .summary {
+        padding: 32px v.$content-padding-mobile;
+    }
+
+    // Am Handy stehen Titel, Untertitel und Strich untereinander
+    .summary-headline {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .summary-title {
+        font-size: v.$font-size-t2;
+    }
+
+    .summary-subtitle {
+        font-size: v.$font-size-t6;
+    }
+
+    // Strich waagerecht unter dem Untertitel statt senkrecht dazwischen
+    .summary-headline-line {
+        order: 1;
+        width: 90px;
+        height: 3px;
+    }
+
+    .summary-content {
+        display: block;
+        margin-top: 32px;
+    }
+
+    // Kacheln füllen die Breite, werden aber nicht breiter als am Desktop
+    .summary-metrics {
+        width: 100%;
+        max-width: 560px;
+        gap: 16px;
+    }
+
+    .summary-row {
+        gap: 16px;
+    }
+
+    .summary-card {
+        gap: 12px;
+        height: 112px;
+        border-radius: 20px;
+    }
+
+    .summary-card-small {
+        flex: 1;
+        width: auto;
+    }
+
+    .summary-card-wide {
+        gap: 24px;
+    }
+
+    .summary-card-square {
+        flex: 1;
+        width: auto;
+        height: 120px;
+    }
+
+    .summary-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .summary-icon > img {
+        width: 18px;
+    }
+
+    .summary-number {
+        font-size: v.$font-size-t2;
+    }
+
+    .summary-label {
+        font-size: v.$font-size-hint;
+    }
+
+    .summary-card-wide .summary-label {
+        font-size: v.$font-size-hint;
+    }
+
+    .summary-divider {
+        height: 70px;
+    }
+
+    .summary-date {
+        font-size: v.$font-size-body;
+    }
+
+    // Neben den Kacheln ist am Handy kein Platz, die Begrüßung kommt nur als Vollbild
+    .summary-greeting {
+        display: none;
+    }
+
+    // Vollbild zwischen Header und Menüleiste, blendet nach 1,5 Sekunden aus
+    .summary-greeting-intro {
+        position: fixed;
+        top: v.$header-height-mobile;
+        bottom: v.$mobile-menu-height;
+        left: 0;
+        right: 0;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background-color: v.$color-background;
+        animation: summary-greeting-fade 500ms ease-in-out 1500ms forwards;
+    }
+
+    .summary-greeting-text {
+        font-size: v.$font-size-t5;
+    }
+
+    .summary-greeting-name {
+        font-size: v.$font-size-t3;
+    }
+}
