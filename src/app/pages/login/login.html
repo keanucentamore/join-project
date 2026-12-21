@@ -11,7 +11,10 @@
         <span class="login-line"></span>
 
         <div class="login-fields">
-            <label class="login-field" [class.login-field-error]="errors().email">
+            <label
+                class="login-field"
+                [class.login-field-error]="errors().email || status() == 'wrong-data'"
+            >
                 <input
                     type="email"
                     name="email"
@@ -26,7 +29,10 @@
                     <span class="login-error">{{ errors().email }}</span>
                 }
             </label>
-            <label class="login-field" [class.login-field-error]="errors().password">
+            <label
+                class="login-field"
+                [class.login-field-error]="errors().password || status() == 'wrong-data'"
+            >
                 <input
                     type="password"
                     name="password"
@@ -39,16 +45,32 @@
                 <img src="assets/icons/lock.svg" alt="" />
                 @if (errors().password) {
                     <span class="login-error">{{ errors().password }}</span>
+                } @else if (status() == 'wrong-data') {
+                    <span class="login-error"
+                        >Check your email and password. Please try again.</span
+                    >
                 }
             </label>
         </div>
 
         <div class="login-buttons">
-            <button class="login-button-primary" type="submit">Log in</button>
-            <button class="login-button-secondary" type="button" (click)="onGuestLogin()">
+            <button class="login-button-primary" type="submit" [disabled]="status() == 'loading'">
+                Log in
+            </button>
+            <button
+                class="login-button-secondary"
+                type="button"
+                [disabled]="status() == 'loading'"
+                (click)="onGuestLogin()"
+            >
                 Guest Log in
             </button>
         </div>
+        @if (status() == 'guest-error') {
+            <p class="login-guest-error">
+                Guest login is not possible right now. Please try again.
+            </p>
+        }
     </form>
 
     <nav class="login-legal">

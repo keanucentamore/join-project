@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../shared/services/auth.service';
 
 /** Names of the two input fields of the login form. */
 type LoginField = 'email' | 'password';
@@ -15,6 +16,12 @@ type LoginField = 'email' | 'password';
 export class Login {
     /** Values of the email and password fields. */
     formData = { email: '', password: '' };
+
+    authService = inject(AuthService);
+    private router = inject(Router);
+
+    /** State of the login: running, wrong email or password, or failed guest login. */
+    status = signal<'idle' | 'loading' | 'wrong-data' | 'guest-error'>('idle');
 
     /** Error message of each field, empty while the field is valid. */
     errors = signal({ email: '', password: '' });
@@ -42,15 +49,34 @@ export class Login {
         return this.errors().email == '' && this.errors().password == '';
     }
 
-    /** Checks the fields before logging in; connected to the AuthService later. */
-    onLogin() {
-        if (!this.validateAll()) {
+    /** Checks the fields, logs in with email and password and opens the app on success. */
+    async onLogin() {
+        if (this.status() == 'loading' || !this.validateAll()) {
             return;
         }
+        this.status.set('loading');
+        const email = this.formData.email.trim();
+        const success = await this.authService.logIn(email, this.formData.password);
+        this.finishLogin(success, 'wrong-data');
     }
 
-    /** Logs in as guest; connected to the AuthService later. */
-    onGuestLogin() {}
+    /** Logs in as guest and opens the app on success. */
+    async onGuestLogin() {
+        if (this.status() == 'loading') {
+            return;
+        }
+        this.status.set('loading');
+        this.finishLogin(await this.authService.logInAsGuest(), 'guest-error');
+    }
+
+    /** Opens the app after a successful login, otherwise shows the matching error. */
+    private finishLogin(success: boolean, failure: 'wrong-data' | 'guest-error') {
+        if (success) {
+            this.router.navigateByUrl('/board');
+            return;
+        }
+        this.status.set(failure);
+    }
 
     /** Returns the error message for a field, or an empty text if the value is valid. */
     private getErrorMessage(field: LoginField): string {
