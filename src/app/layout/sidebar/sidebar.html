@@ -1,7 +1,7 @@
 <aside class="sidebar">
     <img class="sidebar-logo" src="assets/icons/logo-white.svg" alt="Join" />
     <nav class="sidebar-nav">
-        <a class="sidebar-link">
+        <a class="sidebar-link" routerLink="/summary" routerLinkActive="sidebar-link-active">
             <img src="assets/icons/summary.svg" alt="" />
             Summary
         </a>
@@ -19,7 +19,17 @@
         </a>
     </nav>
     <div class="sidebar-legal">
-        <a class="sidebar-legal-link">Privacy Policy</a>
-        <a class="sidebar-legal-link">Legal notice</a>
+        <a
+            class="sidebar-legal-link"
+            routerLink="/privacy-policy"
+            routerLinkActive="sidebar-legal-link-active"
+            >Privacy Policy</a
+        >
+        <a
+            class="sidebar-legal-link"
+            routerLink="/legal-notice"
+            routerLinkActive="sidebar-legal-link-active"
+            >Legal notice</a
+        >
     </div>
 </aside>
