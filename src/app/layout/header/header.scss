@@ -35,17 +35,91 @@
     gap: 16px;
 }
 
-// Kreis mit den Initialen des Users
+// Link zur Hilfe-Seite, die Fläche bleibt beim Hover gleich groß
+.header-help {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+}
+
+// Die Datei ist 32px groß, das Zeichen darin 20px
+.header-help-icon {
+    width: 32px;
+    height: 32px;
+    transition: transform 100ms ease;
+}
+
+// Im Figma wächst das Zeichen beim Hover von 20 auf 24px
+.header-help:hover .header-help-icon {
+    transform: scale(1.2);
+}
+
+// Kreis mit den Initialen des Users, öffnet als Button das Menü
 .header-initials {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 56px;
     height: 56px;
+    padding: 0;
     border: 3px solid v.$color-primary;
     border-radius: 50%;
+    background-color: v.$color-white;
     color: v.$color-accent-dark;
+    font-family: inherit;
     font-size: v.$font-size-t6;
+    cursor: pointer;
+}
+
+/* ---------- Menü des Users ---------- */
+
+// Bezugspunkt für das Menü, damit es unter dem Kreis hängt
+.header-user {
+    position: relative;
+}
+
+// Liegt über dem Seiteninhalt direkt unter dem Header, rechtsbündig mit dem Kreis;
+// 20px sind der Abstand vom Kreis bis zur Unterkante des Headers
+.header-menu {
+    position: absolute;
+    top: calc(100% + 20px);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    width: 150px;
+    padding: 10px;
+    border-radius: 20px 0 20px 20px;
+    background-color: v.$color-primary;
+    box-shadow: v.$shadow-overlay;
+}
+
+// Link und Button sehen gleich aus
+.header-menu-item {
+    display: flex;
+    align-items: center;
+    height: 46px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    color: v.$color-menu-text;
+    font-family: inherit;
+    font-size: v.$font-size-body;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 100ms ease;
+}
+
+.header-menu-item:hover {
+    background-color: v.$color-primary-hover;
+}
+
+// Hilfe steht am Desktop als Icon im Header, im Menü nur am Handy
+.header-menu-help {
+    display: none;
 }
 
 /* ---------- Responsive ---------- */
@@ -67,6 +141,10 @@
 
     .header-help {
         display: none;
+    }
+
+    .header-menu-help {
+        display: flex;
     }
 
     .header-initials {
