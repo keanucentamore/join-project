@@ -19,8 +19,15 @@
                 Contacts
             </a>
         </nav>
+    } @else {
+        <nav class="sidebar-nav">
+            <a class="sidebar-link" routerLink="/login">
+                <img src="assets/icons/login.svg" alt="" />
+                Log In
+            </a>
+        </nav>
     }
-    <div class="sidebar-legal">
+    <div class="sidebar-legal" [class.sidebar-legal-external]="!authService.user()">
         <a
             class="sidebar-legal-link"
             routerLink="/privacy-policy"

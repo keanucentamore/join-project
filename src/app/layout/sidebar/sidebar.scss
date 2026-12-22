@@ -143,7 +143,25 @@
         border-radius: 16px;
     }
 
+    // Angemeldet stehen die Rechtslinks am Handy im Menü des Headers
     .sidebar-legal {
         display: none;
+    }
+
+    // Ohne Anmeldung stehen sie in der Menüleiste rechts neben dem Login
+    .sidebar-legal-external {
+        display: flex;
+        flex-direction: row;
+        margin-top: 0;
+    }
+
+    .sidebar-legal-link {
+        display: flex;
+        align-items: center;
+        height: 76px;
+        padding: 0 12px;
+        border-radius: 16px;
+        font-size: min(#{v.$font-size-body}, 4vw);
+        white-space: nowrap;
     }
 }
