@@ -1,23 +1,25 @@
 <aside class="sidebar">
     <img class="sidebar-logo" src="assets/icons/logo-white.svg" alt="Join" />
-    <nav class="sidebar-nav">
-        <a class="sidebar-link" routerLink="/summary" routerLinkActive="sidebar-link-active">
-            <img src="assets/icons/summary.svg" alt="" />
-            Summary
-        </a>
-        <a class="sidebar-link" routerLink="/add-task" routerLinkActive="sidebar-link-active">
-            <img src="assets/icons/add-task.svg" alt="" />
-            Add Task
-        </a>
-        <a class="sidebar-link" routerLink="/board" routerLinkActive="sidebar-link-active">
-            <img src="assets/icons/board.svg" alt="" />
-            Board
-        </a>
-        <a class="sidebar-link" routerLink="/contacts" routerLinkActive="sidebar-link-active">
-            <img src="assets/icons/contacts.svg" alt="" />
-            Contacts
-        </a>
-    </nav>
+    @if (authService.user()) {
+        <nav class="sidebar-nav">
+            <a class="sidebar-link" routerLink="/summary" routerLinkActive="sidebar-link-active">
+                <img src="assets/icons/summary.svg" alt="" />
+                Summary
+            </a>
+            <a class="sidebar-link" routerLink="/add-task" routerLinkActive="sidebar-link-active">
+                <img src="assets/icons/add-task.svg" alt="" />
+                Add Task
+            </a>
+            <a class="sidebar-link" routerLink="/board" routerLinkActive="sidebar-link-active">
+                <img src="assets/icons/board.svg" alt="" />
+                Board
+            </a>
+            <a class="sidebar-link" routerLink="/contacts" routerLinkActive="sidebar-link-active">
+                <img src="assets/icons/contacts.svg" alt="" />
+                Contacts
+            </a>
+        </nav>
+    }
     <div class="sidebar-legal">
         <a
             class="sidebar-legal-link"
