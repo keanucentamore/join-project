@@ -1,0 +1,114 @@
+@use '../../join_style/variables' as v;
+
+/* ---------- Seite ---------- */
+
+// Absätze untereinander mit gleichmäßigem Abstand
+.help {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 110px v.$content-padding 48px;
+}
+
+/* ---------- Kopf ---------- */
+
+// Titel links, Zurück-Pfeil rechts
+.help-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.help-title {
+    font-size: v.$font-size-t1;
+    font-weight: 700;
+}
+
+// Runder Button um den Pfeil, beim Hover grau hinterlegt
+.help-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: transparent;
+    transition: background-color 100ms ease-in-out;
+}
+
+.help-back:hover {
+    background-color: v.$color-hover-background;
+}
+
+.help-back > img {
+    width: 24px;
+}
+
+/* ---------- Text ---------- */
+
+// Mehr Abstand über Überschriften, damit die Abschnitte klar getrennt sind
+.help-heading {
+    margin-top: 12px;
+    font-size: v.$font-size-t5;
+    font-weight: 700;
+}
+
+.help-text {
+    font-size: v.$font-size-body;
+}
+
+// Farbig hervorgehobenes „Join“ im Fließtext
+.help-join {
+    color: v.$color-accent-dark;
+}
+
+/* ---------- Schritte ---------- */
+
+.help-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+// Zahl links, Titel und Text rechts daneben
+.help-step {
+    display: flex;
+    gap: 24px;
+}
+
+// Feste Breite, damit die Texte aller Schritte bündig untereinander starten
+.help-step-number {
+    flex-shrink: 0;
+    width: 40px;
+    font-size: v.$font-size-t5;
+    font-weight: 700;
+}
+
+.help-step-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.help-step-title {
+    font-size: v.$font-size-t6;
+    font-weight: 700;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-mobile) {
+    .help {
+        padding: 32px v.$content-padding-mobile;
+    }
+
+    .help-title {
+        font-size: v.$font-size-t2;
+    }
+
+    .help-step {
+        gap: 16px;
+    }
+}

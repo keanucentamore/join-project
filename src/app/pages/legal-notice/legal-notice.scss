@@ -1,0 +1,103 @@
+@use '../../join_style/variables' as v;
+
+/* ---------- Seite ---------- */
+
+// Abschnitte untereinander, Abstand wie im Figma
+.legal {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 110px v.$content-padding 48px;
+}
+
+/* ---------- Kopf ---------- */
+
+// Titel links, Zurück-Pfeil rechts (nur am Handy sichtbar)
+.legal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.legal-title {
+    font-size: v.$font-size-t1;
+    font-weight: 700;
+}
+
+// Am Desktop führt die Sidebar zurück, darum ist der Pfeil dort ausgeblendet
+.legal-back {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: transparent;
+    transition: background-color 100ms ease-in-out;
+}
+
+.legal-back:hover {
+    background-color: v.$color-hover-background;
+}
+
+.legal-back > img {
+    width: 24px;
+}
+
+/* ---------- Text ---------- */
+
+// Überschrift und Text eines Abschnitts direkt untereinander
+.legal-section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.legal-subtitle {
+    font-size: v.$font-size-t5;
+    font-weight: 700;
+}
+
+.legal-heading {
+    font-size: v.$font-size-t6;
+    font-weight: 700;
+}
+
+.legal-text {
+    font-size: v.$font-size-body;
+}
+
+// Zweiter Absatz im selben Abschnitt bekommt eine Leerzeile Abstand
+.legal-text + .legal-text {
+    margin-top: 16px;
+}
+
+// Aufzählung im Impressum mit Punkten und Einrückung
+.legal-list {
+    padding-left: 24px;
+    font-size: v.$font-size-body;
+}
+
+// Farbig hervorgehobene Namen im Fließtext
+.legal-highlight {
+    color: v.$color-accent-dark;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: v.$breakpoint-mobile) {
+    .legal {
+        padding: 32px v.$content-padding-mobile;
+    }
+
+    .legal-title {
+        font-size: v.$font-size-t2;
+    }
+
+    // Am Handy gibt es keine Sidebar, darum hier der Pfeil zurück
+    .legal-back {
+        display: flex;
+    }
+}
