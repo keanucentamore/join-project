@@ -1,6 +1,7 @@
-import { Service, inject, signal } from '@angular/core';
+import { Service, effect, inject, signal } from '@angular/core';
 import { Subtask } from '../../interfaces/subtask';
 import { Task, TaskCategory, TaskPriority, TaskStatus } from '../../interfaces/task';
+import { AuthService } from './auth.service';
 import { SupabaseService } from './supabase.service';
 
 /** One row of the tasks table with the column names of the database. */
@@ -21,15 +22,24 @@ interface TaskRow {
 export class TaskService {
     private supabaseService = inject(SupabaseService);
 
+    /** Knows whether somebody is logged in. */
+    private authService = inject(AuthService);
+
     /** All tasks that the app currently shows. */
     tasks = signal<Task[]>([]);
 
     /** Tells whether a request is running or the last request has failed. */
     status = signal<'idle' | 'loading' | 'error'>('idle');
 
-    /** Loads the tasks as soon as the service is created. */
+    /** Loads the tasks after every login and removes them after a logout. */
     constructor() {
-        this.loadTasks();
+        effect(() => {
+            if (this.authService.userId()) {
+                this.loadTasks();
+            } else {
+                this.tasks.set([]);
+            }
+        });
     }
 
     /** Loads all tasks from Supabase and stores them in the tasks signal. */
