@@ -7,7 +7,7 @@ Join is a Kanban project management tool. It is a group project from the fronten
 - Angular 22 with standalone components
 - TypeScript
 - SCSS
-- Supabase as database
+- Supabase as database and for the login
 
 ## Getting started
 
@@ -47,7 +47,8 @@ src/
     pages/               one component per route, for example pages/contacts/
     shared/
       components/        components used on more than one page
-      services/          supabase.service.ts, contact.service.ts, task.service.ts
+      guards/            auth.guard.ts, sends visitors without a login to the login page
+      services/          supabase, auth, contact and task service
     interfaces/          one interface per file, for example contact.ts
     join_style/
       _index.scss        forwards the other partials
@@ -80,6 +81,8 @@ A folder is created together with its first file, so not all of them exist yet.
 | `legal-notice`   | `pages/legal-notice/`   |
 | `privacy-policy` | `pages/privacy-policy/` |
 
+Only `login`, `sign-up`, `legal-notice` and `privacy-policy` open without a login. All other pages are protected by `authGuard`.
+
 ## Supabase
 
 The app stores its data in a [Supabase](https://supabase.com) project that the whole team shares.
@@ -101,6 +104,28 @@ export const environment = {
 
 Git ignores `environment.ts`, so the values never get into the repository. Never use the secret key (`secret` or `service_role`) in the app.
 
+### Login
+
+`AuthService` handles the login with Supabase Auth and holds the current user in the signal `user`.
+
+- **Account:** sign up with name, email and password. The confirmation email is switched off in Supabase, so the account works at once.
+- **Guest:** the guest login is an anonymous login of Supabase, so there is no guest password in the code. Every guest login creates a new anonymous user.
+
+Tasks and contacts are loaded after the login and removed from the app after the logout.
+
+### Access rules
+
+Row Level Security is switched on for the tables `contacts` and `tasks`. The policies apply to the role `authenticated`, which includes guests:
+
+| Table      | Read | Add | Change | Delete                           |
+| ---------- | ---- | --- | ------ | -------------------------------- |
+| `contacts` | yes  | yes | yes    | only contacts without an account |
+| `tasks`    | yes  | yes | yes    | yes                              |
+
+- Everybody who is logged in sees the same data.
+- Without a login (role `anon`) there is no access to either table.
+- Supabase reports no error when the policy blocks deleting a contact. It just deletes no row.
+
 ### Table `contacts`
 
 | Column       | Type        | Content                                   |
@@ -111,8 +136,8 @@ Git ignores `environment.ts`, so the values never get into the repository. Never
 | `email`      | text        | email address                             |
 | `phone`      | text        | phone number                              |
 | `color`      | text        | hex color of the circle with the initials |
+| `user_id`    | uuid        | account the contact belongs to, or null   |
 
-- Row Level Security is switched on. Four policies allow reading, adding, changing and deleting without a login.
 - Realtime is switched on for the table, so that changes show up in the app at once.
 
 ## Team rules
