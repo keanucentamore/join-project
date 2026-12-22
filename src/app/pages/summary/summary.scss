@@ -205,7 +205,24 @@
     color: v.$color-accent-dark;
 }
 
-// Begrüßung am Handy: steht kurz bildschirmfüllend da und blendet dann aus
+// Begrüßung nach dem Login: füllt den Bereich neben Sidebar und unter dem Header,
+// blendet nach 1,5 Sekunden aus
+.summary-intro {
+    position: fixed;
+    top: v.$header-height;
+    bottom: 0;
+    left: v.$sidebar-width;
+    right: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: v.$color-background;
+    animation: summary-greeting-fade 500ms ease-in-out 1500ms forwards;
+}
+
 @keyframes summary-greeting-fade {
     to {
         opacity: 0;
@@ -313,20 +330,11 @@
         display: none;
     }
 
-    // Vollbild zwischen Header und Menüleiste, blendet nach 1,5 Sekunden aus
-    .summary-greeting-intro {
-        position: fixed;
+    // Vollbild zwischen Header und Menüleiste
+    .summary-intro {
         top: v.$header-height-mobile;
         bottom: v.$mobile-menu-height;
         left: 0;
-        right: 0;
-        z-index: 40;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        background-color: v.$color-background;
-        animation: summary-greeting-fade 500ms ease-in-out 1500ms forwards;
     }
 
     .summary-greeting-text {

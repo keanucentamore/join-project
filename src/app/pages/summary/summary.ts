@@ -1,13 +1,13 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TaskStatus } from '../../interfaces/task';
 import { AuthService } from '../../shared/services/auth.service';
 import { TaskService } from '../../shared/services/task.service';
 
 /** Shows key numbers about all tasks at a glance and greets the user. */
 @Component({
-    imports: [DatePipe, RouterLink],
+    imports: [DatePipe, NgTemplateOutlet, RouterLink],
     selector: 'app-summary',
     styleUrl: './summary.scss',
     templateUrl: './summary.html',
@@ -15,12 +15,10 @@ import { TaskService } from '../../shared/services/task.service';
 export class Summary {
     private taskService = inject(TaskService);
     private authService = inject(AuthService);
+    private router = inject(Router);
 
-    /** True once the summary was opened, so the mobile greeting only shows the first time. */
-    private static introShown = false;
-
-    /** True if the full screen greeting is shown on mobile this time. */
-    showIntro = !Summary.introShown;
+    /** True if the full screen greeting is shown, only right after logging in. */
+    showIntro = this.router.currentNavigation()?.extras.state?.['greet'] == true;
 
     /** Greeting that fits the current time of day. */
     greeting = this.getDaytimeGreeting();
@@ -66,11 +64,6 @@ export class Summary {
         const dates = this.upcomingTasks().map((task) => task.dueDate);
         return dates.sort()[0] ?? '';
     });
-
-    /** Remembers that the summary was opened, so the mobile greeting is not shown again. */
-    constructor() {
-        Summary.introShown = true;
-    }
 
     /** Counts the tasks that have the given status. */
     private countByStatus(status: TaskStatus): number {

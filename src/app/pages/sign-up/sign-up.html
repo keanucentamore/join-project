@@ -26,20 +26,36 @@
                 }
             </label>
             <label class="sign-up-field" [class.sign-up-field-error]="errors().password">
-                <input type="password" name="password" placeholder="Password" autocomplete="new-password"
+                <input [type]="shownPasswords().password ? 'text' : 'password'" name="password" placeholder="Password" autocomplete="new-password"
                     [(ngModel)]="formData.password" (ngModelChange)="
                         revalidateField('password'); revalidateField('confirmPassword')
                     " (blur)="validateField('password')" />
+                @if (formData.password == '') {
                 <img src="assets/icons/lock.svg" alt="" />
+                } @else {
+                <button class="sign-up-eye" type="button"
+                    [attr.aria-label]="shownPasswords().password ? 'Hide password' : 'Show password'"
+                    (mousedown)="$event.preventDefault()" (click)="togglePassword('password')">
+                    <img [src]="shownPasswords().password ? 'assets/icons/visibility.svg' : 'assets/icons/visibility-off.svg'" alt="" />
+                </button>
+                }
                 @if (errors().password) {
                 <span class="sign-up-error">{{ errors().password }}</span>
                 }
             </label>
             <label class="sign-up-field" [class.sign-up-field-error]="errors().confirmPassword">
-                <input type="password" name="confirmPassword" placeholder="Confirm Password" autocomplete="new-password"
+                <input [type]="shownPasswords().confirmPassword ? 'text' : 'password'" name="confirmPassword" placeholder="Confirm Password" autocomplete="new-password"
                     [(ngModel)]="formData.confirmPassword" (ngModelChange)="revalidateField('confirmPassword')"
                     (blur)="validateField('confirmPassword')" />
+                @if (formData.confirmPassword == '') {
                 <img src="assets/icons/lock.svg" alt="" />
+                } @else {
+                <button class="sign-up-eye" type="button"
+                    [attr.aria-label]="shownPasswords().confirmPassword ? 'Hide password' : 'Show password'"
+                    (mousedown)="$event.preventDefault()" (click)="togglePassword('confirmPassword')">
+                    <img [src]="shownPasswords().confirmPassword ? 'assets/icons/visibility.svg' : 'assets/icons/visibility-off.svg'" alt="" />
+                </button>
+                }
                 @if (errors().confirmPassword) {
                 <span class="sign-up-error">{{ errors().confirmPassword }}</span>
                 }

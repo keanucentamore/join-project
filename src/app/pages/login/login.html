@@ -1,5 +1,5 @@
-<section class="login-page">
-    <img class="login-logo" src="assets/icons/logo.svg" alt="Join" />
+<section class="login-page" [class.login-intro]="playIntro">
+    <img class="login-logo" src="assets/icons/logo.svg" alt="Join" (animationend)="endIntro()" />
 
     <div class="login-sign-up">
         <span>Not a Join user?</span>
@@ -34,7 +34,7 @@
                 [class.login-field-error]="errors().password || status() == 'wrong-data'"
             >
                 <input
-                    type="password"
+                    [type]="showPassword() ? 'text' : 'password'"
                     name="password"
                     placeholder="Password"
                     autocomplete="current-password"
@@ -42,7 +42,26 @@
                     (ngModelChange)="revalidateField('password')"
                     (blur)="validateField('password')"
                 />
-                <img src="assets/icons/lock.svg" alt="" />
+                @if (formData.password == '') {
+                    <img src="assets/icons/lock.svg" alt="" />
+                } @else {
+                    <button
+                        class="login-eye"
+                        type="button"
+                        [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                        (mousedown)="$event.preventDefault()"
+                        (click)="togglePassword()"
+                    >
+                        <img
+                            [src]="
+                                showPassword()
+                                    ? 'assets/icons/visibility.svg'
+                                    : 'assets/icons/visibility-off.svg'
+                            "
+                            alt=""
+                        />
+                    </button>
+                }
                 @if (errors().password) {
                     <span class="login-error">{{ errors().password }}</span>
                 } @else if (status() == 'wrong-data') {

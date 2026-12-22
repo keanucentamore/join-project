@@ -26,8 +26,22 @@ export class Login {
     /** Error message of each field, empty while the field is valid. */
     errors = signal({ email: '', password: '' });
 
+    /** True while the password is shown as plain text. */
+    showPassword = signal(false);
+
     /** Email address with text before and after the @ and a domain ending like .de. */
     private emailPattern = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+
+    /** True once the login page was opened, so the logo animation only plays the first time. */
+    private static introPlayed = false;
+
+    /** True if the logo moves from the middle to the top left corner this time. */
+    playIntro = !Login.introPlayed;
+
+    /** Remembers that the logo animation was played, so it is not shown again. */
+    endIntro() {
+        Login.introPlayed = true;
+    }
 
     /** Checks one field and stores its error message in the errors signal. */
     validateField(field: LoginField) {
@@ -69,10 +83,15 @@ export class Login {
         this.finishLogin(await this.authService.logInAsGuest(), 'guest-error');
     }
 
+    /** Shows or hides the password as plain text. */
+    togglePassword() {
+        this.showPassword.update((shown) => !shown);
+    }
+
     /** Opens the app after a successful login, otherwise shows the matching error. */
     private finishLogin(success: boolean, failure: 'wrong-data' | 'guest-error') {
         if (success) {
-            this.router.navigateByUrl('/summary');
+            this.router.navigateByUrl('/summary', { state: { greet: true } });
             return;
         }
         this.status.set(failure);

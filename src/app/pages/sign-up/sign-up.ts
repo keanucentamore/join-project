@@ -31,6 +31,9 @@ export class SignUp {
         confirmPassword: '',
     });
 
+    /** Which password fields are shown as plain text. */
+    shownPasswords = signal({ password: false, confirmPassword: false });
+
     /** First and last name: at least two words, only letters, hyphens and apostrophes. */
     private namePattern = /^[a-zA-ZÀ-ÖØ-öø-ÿ'-]+(\s+[a-zA-ZÀ-ÖØ-öø-ÿ'-]+)+$/;
 
@@ -48,6 +51,11 @@ export class SignUp {
         if (this.errors()[field]) {
             this.validateField(field);
         }
+    }
+
+    /** Shows or hides one password field as plain text. */
+    togglePassword(field: 'password' | 'confirmPassword') {
+        this.shownPasswords.update((shown) => ({ ...shown, [field]: !shown[field] }));
     }
 
     /** Checks all four fields and returns true if the whole form is valid. */
