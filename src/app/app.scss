@@ -20,6 +20,11 @@
     max-width: calc(1440px - #{v.$sidebar-width});
 }
 
+// Login und Sign-up ohne Sidebar: die Seite begrenzt sich selbst
+.app-content-auth > main {
+    max-width: none;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: v.$breakpoint-mobile) {
@@ -31,5 +36,10 @@
     // Ohne Sidebar links braucht der Inhalt keine Begrenzung, sonst bleibt rechts ein Streifen
     .app-content > main {
         max-width: none;
+    }
+
+    // Login und Sign-up haben keine Menüleiste unten
+    .app-content-auth {
+        padding-bottom: 0;
     }
 }

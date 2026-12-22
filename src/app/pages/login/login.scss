@@ -8,7 +8,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    max-width: 1440px;
     min-height: 100vh;
+    margin: 0 auto;
     padding: 160px 16px 120px;
 }
 
@@ -109,6 +111,20 @@
     color: v.$color-border;
 }
 
+/* Auge zum Ein- und Ausblenden des Passworts */
+.login-eye {
+    display: flex;
+    padding: 0;
+    border: unset;
+    background: none;
+    cursor: pointer;
+    transition: opacity 100ms;
+}
+
+.login-eye:hover {
+    opacity: 0.7;
+}
+
 .login-field-error,
 .login-field-error:focus-within {
     border-color: v.$color-error;
@@ -197,6 +213,37 @@
 
 .login-legal > a:hover {
     color: v.$color-accent;
+}
+
+/* ---------- Start-Animation ---------- */
+
+// Logo steht kurz groß in der Mitte und fährt dann an seinen Platz oben links
+.login-intro > .login-logo {
+    animation: login-logo-move 1000ms ease-in-out both;
+}
+
+// Karte, Sign-up-Box und Links erscheinen erst, wenn das Logo angekommen ist
+.login-intro > .login-sign-up,
+.login-intro > .login-card,
+.login-intro > .login-legal {
+    animation: login-fade-in 400ms ease-in 800ms both;
+}
+
+// Nur der Startpunkt ist festgelegt, das Ziel ist die normale Position des Logos
+@keyframes login-logo-move {
+    0%,
+    30% {
+        top: 50vh;
+        left: 50%;
+        width: 200px;
+        transform: translate(-50%, -50%);
+    }
+}
+
+@keyframes login-fade-in {
+    from {
+        opacity: 0;
+    }
 }
 
 /* ---------- Responsive ---------- */

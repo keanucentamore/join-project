@@ -1,13 +1,13 @@
-@if (isAuthPage()) {
-<router-outlet />
-} @else {
 <div class="app-layout">
-    <app-sidebar />
-    <div class="app-content">
-        <app-header />
+    @if (!isAuthPage()) {
+        <app-sidebar />
+    }
+    <div class="app-content" [class.app-content-auth]="isAuthPage()">
+        @if (!isAuthPage()) {
+            <app-header />
+        }
         <main>
             <router-outlet />
         </main>
     </div>
 </div>
-}
