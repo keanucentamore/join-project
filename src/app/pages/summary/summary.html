@@ -76,9 +76,9 @@
         </div>
 
         <div class="summary-greeting" [class.summary-greeting-intro]="showIntro">
-            @if (userName) {
+            @if (userName()) {
                 <p class="summary-greeting-text">{{ greeting }},</p>
-                <p class="summary-greeting-name">{{ userName }}</p>
+                <p class="summary-greeting-name">{{ userName() }}</p>
             } @else {
                 <p class="summary-greeting-text">{{ greeting }}!</p>
             }

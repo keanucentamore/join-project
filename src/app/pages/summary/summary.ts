@@ -2,6 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TaskStatus } from '../../interfaces/task';
+import { AuthService } from '../../shared/services/auth.service';
 import { TaskService } from '../../shared/services/task.service';
 
 /** Shows key numbers about all tasks at a glance and greets the user. */
@@ -13,6 +14,7 @@ import { TaskService } from '../../shared/services/task.service';
 })
 export class Summary {
     private taskService = inject(TaskService);
+    private authService = inject(AuthService);
 
     /** True once the summary was opened, so the mobile greeting only shows the first time. */
     private static introShown = false;
@@ -23,8 +25,11 @@ export class Summary {
     /** Greeting that fits the current time of day. */
     greeting = this.getDaytimeGreeting();
 
-    /** Name of the logged in user, empty for guests; filled from the AuthService later. */
-    userName = '';
+    /** Name of the logged in user, empty for guests so they only see the greeting. */
+    userName = computed(() => {
+        const user = this.authService.user();
+        return user && !user.isGuest ? user.name : '';
+    });
 
     /** Number of tasks in the To do column. */
     todoCount = computed(() => this.countByStatus('todo'));

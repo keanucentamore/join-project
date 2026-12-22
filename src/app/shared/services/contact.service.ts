@@ -1,11 +1,15 @@
-import { Service, inject, signal } from '@angular/core';
+import { Service, effect, inject, signal } from '@angular/core';
 import { Contact } from '../../interfaces/contact';
+import { AuthService } from './auth.service';
 import { SupabaseService } from './supabase.service';
 
 /** Reads and writes contacts in Supabase. */
 @Service()
 export class ContactService {
     private supabaseService = inject(SupabaseService);
+
+    /** Knows whether somebody is logged in. */
+    private authService = inject(AuthService);
 
     /** All contacts that the app currently shows. */
     contacts = signal<Contact[]>([]);
@@ -32,9 +36,15 @@ export class ContactService {
         '#ffbb2b',
     ];
 
-    /** Loads the contacts as soon as the service is created. */
+    /** Loads the contacts after every login and removes them after a logout. */
     constructor() {
-        this.loadContacts();
+        effect(() => {
+            if (this.authService.userId()) {
+                this.loadContacts();
+            } else {
+                this.contacts.set([]);
+            }
+        });
     }
 
     /** Loads all contacts from Supabase and stores them in the contacts signal. */
@@ -51,6 +61,7 @@ export class ContactService {
 
     /** Saves a new contact in Supabase, optionally linked to an account, and reloads the contacts. */
     async addContact(name: string, email: string, phone: string, userId: string | null = null) {
+        await this.loadContacts();
         this.status.set('loading');
         const { error } = await this.supabaseService.client.from('contacts').insert({
             name: name,

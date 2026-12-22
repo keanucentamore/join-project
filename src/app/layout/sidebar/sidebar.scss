@@ -66,17 +66,27 @@
     flex-direction: column;
     gap: 4px;
     margin-top: auto;
-    padding-left: 52px;
 }
 
 .sidebar-legal-link {
-    padding: 8px;
+    padding: 8px 8px 8px 60px;
     color: v.$color-menu-text;
+    text-decoration: none;
     transition: color 100ms;
 }
 
 .sidebar-legal-link:hover {
     color: v.$color-accent-dark;
+}
+
+// Rechtsseite, die gerade offen ist: dunkle Fläche wie bei den Menüpunkten
+.sidebar-legal-link-active {
+    background-color: v.$color-primary-pressed;
+}
+
+// Auf der dunklen Fläche bleibt die Schrift beim Hover hell
+.sidebar-legal-link-active:hover {
+    color: v.$color-menu-text;
 }
 
 /* ---------- Responsive ---------- */
@@ -133,7 +143,25 @@
         border-radius: 16px;
     }
 
+    // Angemeldet stehen die Rechtslinks am Handy im Menü des Headers
     .sidebar-legal {
         display: none;
+    }
+
+    // Ohne Anmeldung stehen sie in der Menüleiste rechts neben dem Login
+    .sidebar-legal-external {
+        display: flex;
+        flex-direction: row;
+        margin-top: 0;
+    }
+
+    .sidebar-legal-link {
+        display: flex;
+        align-items: center;
+        height: 76px;
+        padding: 0 12px;
+        border-radius: 16px;
+        font-size: min(#{v.$font-size-body}, 4vw);
+        white-space: nowrap;
     }
 }

@@ -1,8 +1,38 @@
 <header class="header">
     <img class="header-logo" src="assets/icons/logo.svg" alt="Join" />
     <p class="header-title">Kanban Project Management Tool</p>
-    <div class="header-actions">
-        <img class="header-help" src="assets/icons/help.svg" alt="Help" />
-        <span class="header-initials">SM</span>
-    </div>
+    @if (authService.user()) {
+        <div class="header-actions">
+            <a class="header-help" routerLink="/help">
+                <img class="header-help-icon" src="assets/icons/help.svg" alt="Help" />
+            </a>
+            <div class="header-user" (click)="$event.stopPropagation()">
+                <button class="header-initials" type="button" (click)="toggleMenu()">
+                    {{ getInitials() }}
+                </button>
+                @if (isMenuOpen()) {
+                    <nav class="header-menu">
+                        <a
+                            class="header-menu-item header-menu-help"
+                            routerLink="/help"
+                            (click)="closeMenu()"
+                            >Help</a
+                        >
+                        <a class="header-menu-item" routerLink="/legal-notice" (click)="closeMenu()"
+                            >Legal Notice</a
+                        >
+                        <a
+                            class="header-menu-item"
+                            routerLink="/privacy-policy"
+                            (click)="closeMenu()"
+                            >Privacy Policy</a
+                        >
+                        <button class="header-menu-item" type="button" (click)="logOut()">
+                            Log out
+                        </button>
+                    </nav>
+                }
+            </div>
+        </div>
+    }
 </header>
