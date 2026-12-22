@@ -72,7 +72,7 @@ export class Login {
     /** Opens the app after a successful login, otherwise shows the matching error. */
     private finishLogin(success: boolean, failure: 'wrong-data' | 'guest-error') {
         if (success) {
-            this.router.navigateByUrl('/board');
+            this.router.navigateByUrl('/summary');
             return;
         }
         this.status.set(failure);
