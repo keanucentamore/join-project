@@ -75,13 +75,23 @@
             </div>
         </div>
 
-        <div class="summary-greeting" [class.summary-greeting-intro]="showIntro">
-            @if (userName()) {
-                <p class="summary-greeting-text">{{ greeting }},</p>
-                <p class="summary-greeting-name">{{ userName() }}</p>
-            } @else {
-                <p class="summary-greeting-text">{{ greeting }}!</p>
-            }
+        <div class="summary-greeting">
+            <ng-container [ngTemplateOutlet]="greetingText" />
         </div>
     </div>
+
+    @if (showIntro) {
+        <div class="summary-intro">
+            <ng-container [ngTemplateOutlet]="greetingText" />
+        </div>
+    }
 </section>
+
+<ng-template #greetingText>
+    @if (userName()) {
+        <p class="summary-greeting-text">{{ greeting }},</p>
+        <p class="summary-greeting-name">{{ userName() }}</p>
+    } @else {
+        <p class="summary-greeting-text">{{ greeting }}!</p>
+    }
+</ng-template>
