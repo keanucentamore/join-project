@@ -35,6 +35,27 @@
     gap: 16px;
 }
 
+// Link zur Hilfe-Seite, die Fläche bleibt beim Hover gleich groß
+.header-help {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+}
+
+// Die Datei ist 32px groß, das Zeichen darin 20px
+.header-help-icon {
+    width: 32px;
+    height: 32px;
+    transition: transform 100ms ease;
+}
+
+// Im Figma wächst das Zeichen beim Hover von 20 auf 24px
+.header-help:hover .header-help-icon {
+    transform: scale(1.2);
+}
+
 // Kreis mit den Initialen des Users, öffnet als Button das Menü
 .header-initials {
     display: flex;

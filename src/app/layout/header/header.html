@@ -2,7 +2,9 @@
     <img class="header-logo" src="assets/icons/logo.svg" alt="Join" />
     <p class="header-title">Kanban Project Management Tool</p>
     <div class="header-actions">
-        <img class="header-help" src="assets/icons/help.svg" alt="Help" />
+        <a class="header-help" routerLink="/help">
+            <img class="header-help-icon" src="assets/icons/help.svg" alt="Help" />
+        </a>
         <div class="header-user" (click)="$event.stopPropagation()">
             <button class="header-initials" type="button" (click)="toggleMenu()">
                 {{ getInitials() }}
