@@ -1,4 +1,4 @@
-import { Service, inject, signal } from '@angular/core';
+import { Service, computed, inject, signal } from '@angular/core';
 import { User as SupabaseUser } from '@supabase/supabase-js';
 import { User } from '../../interfaces/user';
 import { SupabaseService } from './supabase.service';
@@ -11,6 +11,9 @@ export class AuthService {
 
     /** The user who is logged in, null if nobody is. */
     user = signal<User | null>(null);
+
+    /** Id of the logged in user, only changes when somebody logs in or out. */
+    userId = computed(() => this.user()?.id);
 
     /** Tells whether a request is running or the last request has failed. */
     status = signal<'idle' | 'loading' | 'error'>('idle');
