@@ -286,8 +286,10 @@
         width: auto;
     }
 
+    // Innenabstand, damit Icon und Datum bei 16 px Schrift nicht am Rand kleben
     .summary-card-wide {
-        gap: 24px;
+        gap: 16px;
+        padding: 0 16px;
     }
 
     .summary-card-square {
@@ -310,11 +312,11 @@
     }
 
     .summary-label {
-        font-size: v.$font-size-hint;
+        font-size: v.$font-size-body;
     }
 
     .summary-card-wide .summary-label {
-        font-size: v.$font-size-hint;
+        font-size: v.$font-size-body;
     }
 
     .summary-divider {

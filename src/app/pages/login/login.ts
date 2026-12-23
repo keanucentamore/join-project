@@ -104,7 +104,7 @@ export class Login {
             return 'This field is required';
         }
         if (field == 'email' && !this.emailPattern.test(value)) {
-            return 'Please enter a valid email address';
+            return 'Please enter a valid email';
         }
         return '';
     }

@@ -127,7 +127,7 @@
 
 .login-field-error,
 .login-field-error:focus-within {
-    border-color: v.$color-error;
+    border-color: v.$color-error-strong;
 }
 
 /* Fehlermeldung schwebt unter dem Feld, damit nichts verrutscht */
@@ -135,8 +135,8 @@
     position: absolute;
     top: calc(100% + 4px);
     left: 0;
-    color: v.$color-error;
-    font-size: v.$font-size-hint;
+    color: v.$color-error-strong;
+    font-size: v.$font-size-body;
 }
 
 /* ---------- Buttons ---------- */
@@ -191,8 +191,8 @@
 /* Meldung, wenn der Gast-Login nicht klappt */
 .login-guest-error {
     margin-top: 16px;
-    color: v.$color-error;
-    font-size: v.$font-size-hint;
+    color: v.$color-error-strong;
+    font-size: v.$font-size-body;
 }
 
 /* ---------- Rechtliche Links unten ---------- */
@@ -277,10 +277,12 @@
         font-size: v.$font-size-t2;
     }
 
+    // mehr Abstand, damit eine zweizeilige Fehlermeldung nicht auf den Button rutscht
     .login-buttons {
         flex-direction: column;
         gap: 16px;
         width: 100%;
+        margin-top: 52px;
     }
 
     .login-legal {
