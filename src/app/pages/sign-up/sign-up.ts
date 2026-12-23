@@ -110,7 +110,7 @@ export class SignUp {
             return 'Please enter first and last name';
         }
         if (field == 'email' && !this.emailPattern.test(email.trim())) {
-            return 'Please enter a valid email address';
+            return 'Please enter a valid email';
         }
         if (field == 'password' && password.length < 6) {
             return 'Please use at least 6 characters';

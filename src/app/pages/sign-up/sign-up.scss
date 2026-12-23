@@ -116,7 +116,7 @@
 
 .sign-up-field-error,
 .sign-up-field-error:focus-within {
-    border-color: v.$color-error;
+    border-color: v.$color-error-strong;
 }
 
 /* Fehlermeldung schwebt unter dem Feld, damit nichts verrutscht */
@@ -124,8 +124,8 @@
     position: absolute;
     top: calc(100% + 4px);
     left: 0;
-    color: v.$color-error;
-    font-size: v.$font-size-hint;
+    color: v.$color-error-strong;
+    font-size: v.$font-size-body;
 }
 
 /* ---------- Datenschutz-Häkchen ---------- */
@@ -135,7 +135,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-top: 24px;
+    margin-top: 32px;
     cursor: pointer;
 }
 
@@ -192,8 +192,8 @@
 
 .sign-up-save-error {
     margin-top: 16px;
-    color: v.$color-error;
-    font-size: v.$font-size-hint;
+    color: v.$color-error-strong;
+    font-size: v.$font-size-body;
     text-align: center;
 }
 
@@ -269,10 +269,6 @@
 
     .sign-up-title {
         font-size: v.$font-size-t3;
-    }
-
-    .sign-up-privacy {
-        font-size: v.$font-size-hint;
     }
 
     .sign-up-button {

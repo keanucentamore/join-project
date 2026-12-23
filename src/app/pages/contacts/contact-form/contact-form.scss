@@ -164,7 +164,7 @@
 
 .contact-form-field-error,
 .contact-form-field-error:focus-within {
-    border-color: v.$color-error;
+    border-color: v.$color-error-strong;
 }
 
 /* Fehlermeldung schwebt unter dem Feld, damit nichts verrutscht */
@@ -172,8 +172,8 @@
     position: absolute;
     top: calc(100% + 4px);
     left: 0;
-    color: v.$color-error;
-    font-size: v.$font-size-hint;
+    color: v.$color-error-strong;
+    font-size: v.$font-size-body;
     line-height: 1.2;
 }
 
@@ -218,8 +218,8 @@
 }
 
 .contact-form-save-error {
-    color: v.$color-error;
-    font-size: v.$font-size-hint;
+    color: v.$color-error-strong;
+    font-size: v.$font-size-body;
 }
 
 .contact-form-button-primary:hover:not(:disabled) {

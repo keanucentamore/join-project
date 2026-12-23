@@ -141,13 +141,13 @@ export class ContactForm implements OnInit {
             return 'This field is required';
         }
         if (field == 'name' && !this.namePattern.test(value)) {
-            return 'Please enter first and last name without numbers';
+            return 'Enter first and last name';
         }
         if (field == 'email' && !this.emailPattern.test(value)) {
-            return 'Please enter a valid email address';
+            return 'Please enter a valid email';
         }
         if (field == 'phone' && !this.phonePattern.test(value)) {
-            return 'Please enter only numbers, optionally starting with +';
+            return 'Only numbers and + allowed';
         }
         return '';
     }
